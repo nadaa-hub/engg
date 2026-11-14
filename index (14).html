@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Virtual Lab – مختبر الفيزياء الافتراضي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0d1117; --panel:#11161e; --panel2:#161d27; --line:#232d3b; --line2:#2f3b4d;
+  --tx:#e7edf4; --mut:#8b98a8; --dim:#5d6a7b;
+  --acc:#2dd4bf; --acc2:#5eead4; --blue:#60a5fa; --amber:#f5b54a; --red:#f87171; --green:#4ade80; --violet:#a78bfa;
+  --r:14px; --font:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(45,212,191,.07),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(96,165,250,.06),transparent 60%),var(--bg)}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 22px;
+  background:rgba(7,9,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;color:var(--acc);display:grid;place-items:center;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
+.logo svg{width:28px;height:28px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:16px}.brand-txt small{color:var(--mut);font-size:11px;letter-spacing:.08em}
+.topnav{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mut)}
+.topnav a:hover{color:var(--tx)}
+main{flex:1;width:100%;max-width:1440px;margin:0 auto;padding:22px}
+.foot{color:var(--dim);font-size:12px;text-align:center;padding:18px;border-top:1px solid var(--line)}
+
+.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:9px 14px;border-radius:10px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;font-weight:500}
+.btn:hover{border-color:var(--acc);color:var(--acc2)}
+.btn.primary{background:var(--acc);color:#04211d;border-color:var(--acc)}
+.btn.primary:hover{background:var(--acc2);color:#04211d}
+.btn.warn{border-color:#5a3b1a;color:var(--amber)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:15px;height:15px}
+
+/* HOME */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:28px 6px 34px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:0 0 6px;line-height:1.15}
+.hero h1 span{color:var(--acc)}
+.hero .en-sub{font-family:var(--mono);color:var(--mut);font-size:13px;letter-spacing:.06em;margin-bottom:14px}
+.hero p{color:var(--mut);font-size:16px;line-height:1.8;max-width:620px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:12px;min-width:110px}
+.stat b{display:block;font-size:22px;color:var(--acc)}.stat small{color:var(--mut);font-size:12px}
+.hero-art{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:10px;aspect-ratio:16/11}
+.hero-art svg{width:100%;height:100%}
+.grid-title{display:flex;justify-content:space-between;align-items:end;margin:6px 4px 14px}
+.grid-title h2{margin:0;font-size:20px}.grid-title small{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));border-radius:18px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:var(--c,var(--acc));box-shadow:0 10px 40px -12px var(--c,var(--acc))}
+.card .art{height:150px;background:#0a0e14;border-bottom:1px solid var(--line);display:grid;place-items:center}
+.card .art svg{height:130px;width:auto}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .num{font-family:var(--mono);font-size:12px;color:var(--c,var(--acc))}
+.card h3{margin:0;font-size:18px}.card .en{font-size:12px;color:var(--mut);font-family:var(--mono)}
+.card p{margin:4px 0 8px;color:var(--mut);font-size:13.5px;line-height:1.7;flex:1}
+.card .go{align-self:flex-start;font-size:13px;color:var(--c,var(--acc));font-weight:600}
+
+/* EXPERIMENT */
+.exp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.exp-head .ttl{display:flex;align-items:center;gap:12px}
+.exp-head h1{margin:0;font-size:clamp(20px,2.6vw,28px)}
+.exp-head .en{color:var(--mut);font-size:13px}
+.badge{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);padding:4px 9px;border-radius:999px;color:var(--acc)}
+.pager{display:flex;gap:8px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden}
+.panel>h3,.panel-h{margin:0;padding:11px 14px;font-size:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel2)}
+.panel-h .sub{color:var(--mut);font-weight:400;font-size:12px}
+.pbody{padding:14px}
+.stage{position:relative;background:
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/26px 26px,
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/26px 26px,
+  radial-gradient(ellipse at 50% 0%,#141c27,#080b10 70%)}
+.stage svg.sim{display:block;width:100%;height:auto;direction:ltr;user-select:none;-webkit-user-select:none;touch-action:none}
+.stage .hint{position:absolute;top:10px;inset-inline-start:12px;font-size:12px;color:var(--mut);background:rgba(7,9,13,.7);padding:5px 9px;border-radius:8px;border:1px solid var(--line)}
+.infobox{position:absolute;bottom:12px;inset-inline:12px;background:rgba(13,17,23,.96);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;display:none;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.infobox.show{display:flex}
+.infobox .ic{width:58px;height:58px;flex:none;background:#0a0e14;border-radius:10px;border:1px solid var(--line)}
+.infobox b{display:block}.infobox .en{font-size:12.5px;color:var(--acc)}
+.infobox p{margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.7}
+.infobox .x{margin-inline-start:auto;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;line-height:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.toolbar .sp{flex:1}
+.lbl-part{cursor:pointer}
+.lbl-part:hover rect.lbg{stroke:var(--acc)}
+.side{display:flex;flex-direction:column;gap:16px}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:13.5px}
+.ctrl .top output{font-family:var(--mono);color:var(--acc);font-size:13px;white-space:nowrap}
+.ctrl select{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:8px 10px;font-size:14px}
+.ctrl .seg{display:flex;flex-wrap:wrap;gap:6px}
+.ctrl .seg button{flex:1;min-width:44px;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:7px 4px;font-family:var(--font);font-size:12.5px;cursor:pointer}
+.ctrl .seg button.on{background:var(--acc);color:#04211d;border-color:var(--acc);font-weight:600}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--line2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+input[type=range]:disabled{opacity:.4}
+.ctrl .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rd{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.rd small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd b{font-family:var(--mono);font-size:16px;color:var(--tx);direction:ltr;display:block;text-align:start}
+.rd b i{font-style:normal;color:var(--mut);font-size:12px;margin-inline-start:3px}
+.rd.hl{border-color:rgba(45,212,191,.5)} .rd.hl b{color:var(--acc)}
+.rd.wide{grid-column:1/-1}
+.calc{font-family:var(--mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:#c9d4e0;overflow-x:auto}
+.calc .eq{padding:6px 10px;border-inline-start:2px solid var(--acc);background:rgba(45,212,191,.05);border-radius:4px;margin-bottom:6px;white-space:nowrap}
+.calc .eq em{font-style:normal;color:var(--amber)}
+.calc .eq .c{color:var(--dim)}
+.state-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+
+.sections{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.prose{color:#c6d0dc;font-size:14.5px;line-height:1.9}
+.prose p{margin:0 0 8px}
+ol.steps{margin:0;padding-inline-start:22px;color:#c6d0dc;font-size:14px;line-height:1.85}
+ol.steps li{margin-bottom:4px}
+ol.steps li::marker{color:var(--acc);font-family:var(--mono)}
+.law{text-align:center;padding:14px;border-radius:12px;background:var(--bg2);border:1px dashed var(--line2);font-family:var(--mono);font-size:20px;color:var(--acc2);direction:ltr;margin-bottom:10px}
+.law small{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.vars{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;color:var(--mut)}
+.vars b{font-family:var(--mono);color:var(--tx);direction:ltr;text-align:end}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.tool{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:.15s}
+.tool:hover,.tool.flash{border-color:var(--acc)}
+.tool svg{width:64px;height:64px;flex:none;background:#0a0e14;border-radius:10px;border:1px solid var(--line)}
+.tool b{font-size:14px;display:block}.tool .en{font-size:12px;color:var(--acc)}
+.tool p{margin:3px 0 0;font-size:12.5px;color:var(--mut);line-height:1.6}
+.tbl-wrap{overflow:auto;max-height:340px}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{position:sticky;top:0;background:var(--panel2);color:var(--mut);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line2);white-space:nowrap}
+table.data td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;font-family:var(--mono);direction:ltr}
+table.data tr:hover td{background:rgba(255,255,255,.02)}
+table.data td.del{cursor:pointer;color:var(--dim)} table.data td.del:hover{color:var(--red)}
+.empty{color:var(--dim);text-align:center;padding:22px;font-size:13px}
+.chart-box{position:relative;height:300px}
+.chart-box canvas{direction:ltr;width:100%;height:100%;display:block}
+.results{display:grid;gap:8px}
+.res{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+.res b{font-family:var(--mono);color:var(--acc);direction:ltr;white-space:nowrap}
+.quiz .q{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px;font-size:14px;font-weight:500}
+.quiz .opts{display:grid;gap:6px}
+.quiz .opts button{text-align:start;background:var(--panel);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:8px 10px;cursor:pointer;font-size:13.5px}
+.quiz .opts button:hover{border-color:var(--blue)}
+.quiz .opts button.ok{border-color:var(--green);background:rgba(74,222,128,.1)}
+.quiz .opts button.no{border-color:var(--red);background:rgba(248,113,113,.1)}
+.quiz .fb{font-size:12.5px;margin-top:8px;color:var(--mut);display:none;line-height:1.7}
+.quiz .fb.show{display:block}
+.score{font-family:var(--mono);color:var(--acc);font-size:13px}
+.concl{border-inline-start:3px solid var(--acc);padding:4px 14px}
+.stopwatch{font-family:var(--mono)}
+
+@media (max-width:1100px){
+  .lab{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr 1fr}
+  .s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+}
+@media (max-width:720px){
+  main{padding:12px}
+  .hero{grid-template-columns:1fr;padding:10px 0 20px}
+  .side{display:flex}
+  .topbar{padding:8px 12px}
+  .brand-txt small{display:none}
+  .chart-box{height:240px}
+  .exp-head .pager .btn span{display:none}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="4" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-60 20 20)"/></svg></span>
+    <span class="brand-txt"><b data-i18n="brand"></b><small>Physics 101</small></span>
+  </a>
+  <nav class="topnav">
+    <a href="#home" data-i18n="navHome"></a>
+    <button id="langBtn" class="btn ghost" type="button">EN</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="foot"><span data-i18n="footer"></span></footer>
+
+<script>
+/* Interface strings (Arabic / English) */
+const UI = {
+  brand:{ar:'مختبر الفيزياء الافتراضي',en:'Physics Virtual Lab'},
+  navHome:{ar:'الرئيسية',en:'Home'},
+  footer:{ar:'Physics Virtual Lab – مختبر الفيزياء الافتراضي · محاكاة تعليمية لتجارب فيزياء 101',en:'Physics Virtual Lab – مختبر الفيزياء الافتراضي · Educational simulations for Physics 101'},
+  heroTitle:{ar:'مختبر <span>الفيزياء</span> الافتراضي',en:'Physics <span>Virtual</span> Lab'},
+  heroText:{ar:'أجري تجارب فيزياء 101 السبع بنفسك: غيّري المتغيرات، شاهدي الأجهزة تتحرك، سجّلي القراءات في الجدول، وارسمي العلاقة بيانيًا — كأنك داخل مختبر الجامعة. كل القيم محسوبة من معادلات فيزيائية حقيقية.',
+            en:'Run all seven Physics 101 experiments yourself: change the variables, watch the apparatus move, record readings in the table and plot the relationship — just like in the university lab. Every value is computed from real physics equations.'},
+  stExp:{ar:'تجارب',en:'Experiments'}, stTools:{ar:'أداة مخبرية',en:'Lab tools'}, stLang:{ar:'لغتان',en:'Languages'},
+  allExp:{ar:'التجارب المخبرية',en:'Lab experiments'}, chooseExp:{ar:'اختاري تجربة للبدء',en:'Choose an experiment to start'},
+  open:{ar:'ابدئي التجربة ←',en:'Start experiment →'},
+  exp:{ar:'تجربة',en:'Experiment'},
+  prev:{ar:'السابقة',en:'Previous'}, next:{ar:'التالية',en:'Next'},
+  simulation:{ar:'المحاكاة',en:'Simulation'}, clickPart:{ar:'اضغطي على اسم أي أداة لمعرفة وظيفتها',en:'Tap any tool label to see its function'},
+  start:{ar:'بدء',en:'Start'}, pause:{ar:'إيقاف',en:'Pause'}, reset:{ar:'إعادة ضبط',en:'Reset'}, record:{ar:'تسجيل القراءة',en:'Record reading'},
+  labels:{ar:'أسماء الأدوات',en:'Tool labels'},
+  controls:{ar:'أدوات التحكم',en:'Controls'}, readings:{ar:'القراءات المباشرة',en:'Live readings'}, calcs:{ar:'الحسابات التلقائية',en:'Live calculations'},
+  objective:{ar:'الهدف من التجربة',en:'Objective'}, tools:{ar:'الأدوات والأجهزة المستخدمة',en:'Apparatus & tools'},
+  law:{ar:'القانون الفيزيائي',en:'Physical law'}, steps:{ar:'خطوات إجراء التجربة',en:'Procedure'},
+  table:{ar:'جدول تسجيل القراءات',en:'Data table'}, chart:{ar:'الرسم البياني',en:'Graph'},
+  results:{ar:'النتائج النهائية',en:'Final results'}, quiz:{ar:'اختبري فهمك',en:'Check your understanding'},
+  conclusion:{ar:'الاستنتاج',en:'Conclusion'},
+  noRows:{ar:'لا توجد قراءات بعد — اضبطي القيم ثم اضغطي «تسجيل القراءة».',en:'No readings yet — set the values, then press “Record reading”.'},
+  needRows:{ar:'سجّلي قراءتين على الأقل لحساب النتائج من الرسم البياني.',en:'Record at least two readings to compute results from the graph.'},
+  clear:{ar:'مسح الجدول',en:'Clear table'}, autoFill:{ar:'تعبئة سلسلة قراءات',en:'Auto-record series'},
+  slope:{ar:'الميل',en:'Slope'}, correct:{ar:'إجابة صحيحة ✓',en:'Correct ✓'}, wrong:{ar:'إجابة غير صحيحة ✗',en:'Not quite ✗'},
+  score:{ar:'النتيجة',en:'Score'}, function:{ar:'الوظيفة',en:'Function'},
+  running:{ar:'قيد التشغيل',en:'Running'}, paused:{ar:'متوقفة',en:'Paused'},
+  theory:{ar:'نظري',en:'theory'}, measured:{ar:'مقاس',en:'measured'}, error:{ar:'نسبة الخطأ',en:'Percent error'},
+  recorded:{ar:'تم تسجيل القراءة',en:'Reading recorded'},
+};
+
+</script>
+<script>
+/* Lab tools library: bilingual names, function and a separate drawing (viewBox 0 0 80 80) */
+const MET='#9aa6b4', MET2='#5b6676', GLASS='rgba(147,197,253,.18)', GLS='#93c5fd', WATER='rgba(56,189,248,.45)';
+const TOOLS = {
+  archApp:{ar:'جهاز مبدأ أرخميدس',en:"Archimedes' Apparatus",
+    fa:'وعاء الإزاحة (الفيضان) مع مصب جانبي: عند غمر الجسم يفيض السائل المُزاح إلى المخبار لقياس حجمه.',
+    fe:'Overflow (Eureka) can with a side spout: when the body is immersed, the displaced liquid flows into the cylinder so its volume can be measured.',
+    icon:`<path d="M22 22h30v44H22z" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><rect x="23" y="34" width="28" height="31" fill="${WATER}"/><path d="M52 30l14 6v3l-14-5" fill="none" stroke="${GLS}" stroke-width="2"/><path d="M64 40v10" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 3"/>`},
+  springBalance:{ar:'ميزان زنبركي',en:'Spring Balance',
+    fa:'يقيس القوة (الوزن) بالنيوتن من خلال استطالة نابض داخلي ومؤشر على تدريج.',
+    fe:'Measures force (weight) in newtons from the extension of an internal spring and a pointer on a scale.',
+    icon:`<circle cx="40" cy="8" r="4" fill="none" stroke="${MET}" stroke-width="2"/><rect x="31" y="12" width="18" height="50" rx="3" fill="#1f2937" stroke="${MET}" stroke-width="2"/><g stroke="#cbd5e1" stroke-width="1">${[0,1,2,3,4,5,6,7,8].map(i=>`<line x1="34" x2="${i%2?38:41}" y1="${17+i*5}" y2="${17+i*5}"/>`).join('')}</g><rect x="38" y="36" width="9" height="3" fill="#f87171"/><path d="M40 62v8m-4 0a4 4 0 0 0 8 0" fill="none" stroke="${MET}" stroke-width="2"/>`},
+  metalObject:{ar:'جسم معدني',en:'Metal Object',
+    fa:'الجسم الذي يُغمر في السائل؛ نقيس وزنه في الهواء ثم وزنه الظاهري داخل السائل.',
+    fe:'The body immersed in the liquid; its weight is measured in air and then its apparent weight in the liquid.',
+    icon:`<path d="M40 10v16" stroke="#cbd5e1"/><rect x="24" y="26" width="32" height="38" rx="3" fill="url(#gm)" stroke="#e5e7eb" stroke-width="1"/><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#6b7280"/><stop offset=".5" stop-color="#d1d5db"/><stop offset="1" stop-color="#4b5563"/></linearGradient></defs>`},
+  gradCyl:{ar:'مخبار مدرج',en:'Graduated Cylinder',
+    fa:'يجمع السائل المُزاح ويقيس حجمه بالـ mL (cm³).',
+    fe:'Collects the displaced liquid and measures its volume in mL (cm³).',
+    icon:`<path d="M30 10h20M32 10v56h16V10" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><rect x="33" y="40" width="14" height="25" fill="${WATER}"/><path d="M26 68h28" stroke="${GLS}" stroke-width="3"/><g stroke="#e2e8f0" stroke-width="1">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<line x1="32" x2="${i%2?36:39}" y1="${16+i*5}" y2="${16+i*5}"/>`).join('')}</g>`},
+  beaker:{ar:'كأس زجاجي',en:'Beaker',
+    fa:'وعاء لحفظ السائل ونقله، وفيه يُغمر الجسم.',
+    fe:'Container for holding and pouring liquid; the body can be immersed in it.',
+    icon:`<path d="M20 16h40l-2 4v46a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3V20z" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><path d="M23 40h34v26a2 2 0 0 1-2 2H25a2 2 0 0 1-2-2z" fill="${WATER}"/><g stroke="#e2e8f0">${[0,1,2].map(i=>`<line x1="24" x2="32" y1="${30+i*10}" y2="${30+i*10}"/>`).join('')}</g>`},
+  liquid:{ar:'ماء / سائل تجريبي',en:'Water / Test Liquid',
+    fa:'السائل الذي يؤثر بقوة الطفو؛ تتغير قوة الطفو بتغير كثافته.',
+    fe:'The fluid that exerts the buoyant force; buoyancy changes with its density.',
+    icon:`<path d="M40 12C30 30 22 40 22 50a18 18 0 0 0 36 0c0-10-8-20-18-38z" fill="${WATER}" stroke="#38bdf8" stroke-width="2"/><path d="M32 52a8 8 0 0 0 8 8" stroke="#e0f2fe" stroke-width="2" fill="none"/>`},
+  retortStand:{ar:'حامل معدني',en:'Retort Stand',
+    fa:'قاعدة ثقيلة وعمود رأسي مع ماسك لتثبيت النابض أو البندول أو الأدوات.',
+    fe:'Heavy base with vertical rod and clamp to hold the spring, pendulum or other tools.',
+    icon:`<rect x="12" y="64" width="44" height="8" rx="2" fill="${MET2}"/><rect x="20" y="8" width="5" height="58" fill="${MET}"/><rect x="18" y="14" width="44" height="5" rx="2" fill="${MET}"/><rect x="17" y="12" width="11" height="9" rx="2" fill="#475569"/><path d="M58 19v6" stroke="#cbd5e1" stroke-width="2"/>`},
+  coilSpring:{ar:'نابض حلزوني',en:'Coil Spring',
+    fa:'يستطيل بمقدار يتناسب طرديًا مع القوة المؤثرة عليه (قانون هوك).',
+    fe:'Extends by an amount directly proportional to the applied force (Hooke’s law).',
+    icon:`<path d="M40 6v8 ${Array.from({length:10},(_,i)=>`L${i%2?30:50} ${17+i*5}`).join(' ')} L40 68v6" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>`},
+  weightHanger:{ar:'حامل أوزان',en:'Weight Hanger',
+    fa:'خطاف بقاعدة تُوضع عليها الكتل المشقوقة لتعليقها في النابض أو الخيط.',
+    fe:'Hook with a base on which slotted masses are stacked to hang them from the spring or string.',
+    icon:`<path d="M40 8a5 5 0 1 1-5 5" fill="none" stroke="${MET}" stroke-width="2.5"/><path d="M40 13v45" stroke="${MET}" stroke-width="3"/><ellipse cx="40" cy="62" rx="18" ry="5" fill="${MET2}" stroke="${MET}"/>`},
+  slottedMasses:{ar:'كتل معيارية مشقوقة',en:'Slotted Masses',
+    fa:'كتل معلومة القيمة (10 g ، 20 g ، 50 g …) تُضاف لتغيير القوة المؤثرة.',
+    fe:'Masses of known value (10 g, 20 g, 50 g …) added to change the applied force.',
+    icon:`${[0,1,2,3].map(i=>`<rect x="18" y="${20+i*12}" width="44" height="10" rx="4" fill="${['#b45309','#a16207','#b45309','#a16207'][i]}" stroke="#fbbf24" stroke-width="1"/><rect x="38" y="${20+i*12}" width="4" height="6" fill="#0a0e14"/>`).join('')}`},
+  ruler:{ar:'مسطرة مدرجة',en:'Graduated Ruler',
+    fa:'لقياس الأطوال والاستطالة والمسافات بدقة المليمتر.',
+    fe:'Measures lengths, extensions and distances to millimetre precision.',
+    icon:`<rect x="30" y="4" width="20" height="72" fill="#e8d9a8" stroke="#a78b46"/><g stroke="#3f3a2a">${Array.from({length:14},(_,i)=>`<line x1="30" x2="${i%5==0?42:36}" y1="${8+i*5}" y2="${8+i*5}"/>`).join('')}</g>`},
+  pointer:{ar:'مؤشر قياس الاستطالة',en:'Extension Pointer',
+    fa:'مؤشر أفقي مثبت أسفل النابض يشير إلى قراءة المسطرة ليُحدد الطول بدقة.',
+    fe:'Horizontal pointer fixed below the spring that points to the ruler reading to locate the length precisely.',
+    icon:`<rect x="52" y="6" width="14" height="68" fill="#e8d9a8" stroke="#a78b46"/><path d="M14 40h36l6-0" stroke="#f87171" stroke-width="3"/><path d="M50 35l8 5-8 5z" fill="#f87171"/>`},
+  viscometer:{ar:'جهاز قياس اللزوجة (سقوط الكرة)',en:'Falling-ball Viscometer',
+    fa:'أنبوب طويل مملوء بالسائل عليه علامتان؛ تُقاس سرعة سقوط الكرة بين العلامتين لحساب اللزوجة بقانون ستوكس.',
+    fe:'Tall liquid-filled tube with two marks; the ball’s fall speed between the marks gives the viscosity via Stokes’ law.',
+    icon:`<rect x="30" y="4" width="20" height="66" rx="3" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><rect x="31" y="10" width="18" height="59" fill="rgba(234,179,8,.35)"/><line x1="26" x2="54" y1="20" y2="20" stroke="#f87171" stroke-width="2"/><line x1="26" x2="54" y1="58" y2="58" stroke="#f87171" stroke-width="2"/><circle cx="40" cy="34" r="4" fill="#cbd5e1"/><rect x="22" y="70" width="36" height="6" fill="${MET2}"/>`},
+  glassTube:{ar:'أنبوب زجاجي',en:'Glass Tube',
+    fa:'أسطوانة زجاجية شفافة طويلة تحتوي على السائل اللزج وتسمح بمشاهدة الكرة.',
+    fe:'Long transparent glass cylinder that holds the viscous liquid so the ball can be seen.',
+    icon:`<ellipse cx="40" cy="10" rx="10" ry="3" fill="none" stroke="${GLS}" stroke-width="2"/><path d="M30 10v58a10 3 0 0 0 20 0V10" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/>`},
+  metalBall:{ar:'كرة معدنية',en:'Metal (Steel) Ball',
+    fa:'كرة فولاذية معلومة نصف القطر والكثافة تسقط داخل السائل.',
+    fe:'Steel ball of known radius and density that falls through the liquid.',
+    icon:`<defs><radialGradient id="gb" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#cbd5e1"/><stop offset="1" stop-color="#334155"/></radialGradient></defs><circle cx="40" cy="40" r="20" fill="url(#gb)"/>`},
+  viscousLiquid:{ar:'سائل لزج',en:'Viscous Liquid',
+    fa:'سائل كالجلسرين أو الزيت؛ تقاوم لزوجته حركة الكرة.',
+    fe:'A liquid such as glycerin or oil whose viscosity resists the ball’s motion.',
+    icon:`<path d="M24 20h32v48a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="rgba(234,179,8,.4)" stroke="#eab308" stroke-width="2"/><path d="M30 12c4 0 4 8 8 8s4-8 8-8" stroke="#eab308" stroke-width="3" fill="none"/>`},
+  stopwatch:{ar:'ساعة إيقاف',en:'Stopwatch',
+    fa:'لقياس الزمن بدقة جزء من مئة من الثانية.',
+    fe:'Measures time intervals to a hundredth of a second.',
+    icon:`<rect x="36" y="6" width="8" height="6" fill="${MET}"/><circle cx="40" cy="44" r="26" fill="#111827" stroke="${MET}" stroke-width="3"/><circle cx="40" cy="44" r="21" fill="none" stroke="#334155"/><path d="M40 44V26" stroke="#f87171" stroke-width="2.5"/><circle cx="40" cy="44" r="2.5" fill="#e5e7eb"/>`},
+  balance:{ar:'ميزان رقمي لقياس الكتلة',en:'Digital Balance',
+    fa:'يقيس كتلة الكرة أو الجسم بالجرام.',
+    fe:'Measures the mass of the ball or body in grams.',
+    icon:`<rect x="10" y="44" width="60" height="22" rx="4" fill="#1f2937" stroke="${MET}" stroke-width="2"/><rect x="20" y="50" width="26" height="10" rx="2" fill="#022c22"/><text x="33" y="58" font-size="7" fill="#4ade80" text-anchor="middle" font-family="monospace">0.53g</text><rect x="16" y="36" width="48" height="6" rx="2" fill="${MET}"/>`},
+  string:{ar:'خيط',en:'String',
+    fa:'خيط خفيف غير قابل للاستطالة يربط الكتلة بنقطة التعليق.',
+    fe:'Light, inextensible thread connecting the mass to the suspension point.',
+    icon:`<path d="M20 12c20 4 10 20 24 26s4 22 16 30" stroke="#e5e7eb" stroke-width="2" fill="none"/>`},
+  bob:{ar:'كرة البندول',en:'Pendulum Bob',
+    fa:'كتلة كروية صغيرة كثيفة في نهاية الخيط تعمل كنقطة مادية.',
+    fe:'Small dense sphere at the end of the string, acting as a point mass.',
+    icon:`<path d="M40 6v26" stroke="#e5e7eb" stroke-width="1.5"/><defs><radialGradient id="gbo" cx=".35" cy=".35"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#92400e"/></radialGradient></defs><circle cx="40" cy="48" r="16" fill="url(#gbo)"/>`},
+  meterRule:{ar:'مسطرة مترية',en:'Metre Rule',
+    fa:'لقياس طول الخيط من نقطة التعليق حتى مركز الكرة.',
+    fe:'Measures string length from the suspension point to the bob centre.',
+    icon:`<rect x="6" y="32" width="68" height="16" fill="#e8d9a8" stroke="#a78b46"/><g stroke="#3f3a2a">${Array.from({length:14},(_,i)=>`<line y1="32" y2="${i%5==0?42:37}" x1="${9+i*5}" x2="${9+i*5}"/>`).join('')}</g>`},
+  protractor:{ar:'منقلة',en:'Protractor',
+    fa:'لقياس زاوية إزاحة البندول عن الوضع الرأسي.',
+    fe:'Measures the pendulum’s angular displacement from the vertical.',
+    icon:`<path d="M8 56a32 32 0 0 1 64 0z" fill="rgba(147,197,253,.12)" stroke="${GLS}" stroke-width="2"/><g stroke="#e2e8f0">${Array.from({length:9},(_,i)=>{const a=Math.PI*i/8;return `<line x1="${40-28*Math.cos(a)}" y1="${56-28*Math.sin(a)}" x2="${40-32*Math.cos(a)}" y2="${56-32*Math.sin(a)}"/>`}).join('')}</g><circle cx="40" cy="56" r="2" fill="${GLS}"/>`},
+  inertiaApp:{ar:'جهاز عزم القصور الذاتي',en:'Rotational Inertia Apparatus',
+    fa:'جهاز دوار يتكون من قرص وقضيب وكتل منزلقة وبكرة؛ تُدوّره كتلة ساقطة لقياس عزم القصور الذاتي.',
+    fe:'Rotating apparatus of disk, rod, sliding masses and pulley, driven by a falling mass to measure moment of inertia.',
+    icon:`<ellipse cx="40" cy="34" rx="30" ry="10" fill="#334155" stroke="${MET}" stroke-width="2"/><rect x="8" y="30" width="64" height="4" fill="${MET}"/><rect x="12" y="25" width="8" height="10" fill="#b45309"/><rect x="60" y="25" width="8" height="10" fill="#b45309"/><rect x="37" y="36" width="6" height="30" fill="${MET2}"/><rect x="24" y="66" width="32" height="6" fill="${MET2}"/>`},
+  disk:{ar:'قرص دوار',en:'Rotating Disk',
+    fa:'قرص معدني يدور حول محور رأسي، له عزم قصور ذاتي I = ½MR².',
+    fe:'Metal disk spinning about a vertical axis, with moment of inertia I = ½MR².',
+    icon:`<ellipse cx="40" cy="40" rx="32" ry="12" fill="#475569" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="40" cy="40" rx="4" ry="2" fill="#0a0e14"/><path d="M60 26a30 12 0 0 1 10 8" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#a)"/>`},
+  axis:{ar:'محور الدوران',en:'Rotation Axis',
+    fa:'العمود الذي يدور حوله القرص؛ يُلف عليه الخيط بنصف قطر r.',
+    fe:'The shaft about which the disk turns; the string is wound on it at radius r.',
+    icon:`<rect x="36" y="6" width="8" height="64" fill="${MET}"/><path d="M26 22a16 5 0 1 0 28 0" stroke="#2dd4bf" stroke-width="2" fill="none"/><path d="M54 22l-4-4m4 4l-5 2" stroke="#2dd4bf" stroke-width="2"/>`},
+  pulley:{ar:'خيط وبكرة',en:'String & Pulley',
+    fa:'البكرة تغيّر اتجاه الخيط ليحوّل وزن الكتلة الساقطة إلى عزم يدوّر المحور.',
+    fe:'The pulley redirects the string so the falling weight produces a torque that turns the axle.',
+    icon:`<circle cx="44" cy="24" r="14" fill="#334155" stroke="${MET}" stroke-width="3"/><circle cx="44" cy="24" r="3" fill="${MET}"/><path d="M6 10h38" stroke="#e5e7eb" stroke-width="1.5"/><path d="M58 24v32" stroke="#e5e7eb" stroke-width="1.5"/><rect x="52" y="56" width="12" height="14" fill="#b45309"/>`},
+  frictionApp:{ar:'جهاز الاحتكاك',en:'Friction Apparatus',
+    fa:'لوح أفقي مع بكرة أو ميزان زنبركي لسحب الكتلة الخشبية وقياس قوة الاحتكاك.',
+    fe:'Horizontal board with a pulley or spring balance to pull the wooden block and measure friction.',
+    icon:`<rect x="4" y="52" width="66" height="8" fill="#78350f"/><rect x="14" y="36" width="24" height="16" fill="#b45309" stroke="#f59e0b"/><path d="M38 44h22" stroke="#e5e7eb"/><circle cx="66" cy="52" r="7" fill="#334155" stroke="${MET}" stroke-width="2"/>`},
+  surface:{ar:'سطح أفقي',en:'Horizontal Surface',
+    fa:'السطح الذي ينزلق عليه الجسم؛ نوعه يحدد معامل الاحتكاك.',
+    fe:'The surface the block slides on; its type determines the coefficient of friction.',
+    icon:`<path d="M4 46h72v14H4z" fill="#57534e"/><path d="M4 46h72" stroke="#a8a29e" stroke-width="2"/><g fill="#78716c">${Array.from({length:12},(_,i)=>`<circle cx="${8+i*6}" cy="${50+(i%3)*3}" r="1.2"/>`).join('')}</g>`},
+  woodBlock:{ar:'كتلة خشبية',en:'Wooden Block',
+    fa:'الجسم المنزلق الذي نقيس الاحتكاك بينه وبين السطح؛ مزوّد بخطاف للسحب.',
+    fe:'Sliding body whose friction with the surface is measured; fitted with a hook for pulling.',
+    icon:`<path d="M12 34l12-10h44l-12 10z" fill="#d97706"/><path d="M56 34l12-10v22l-12 10z" fill="#92400e"/><rect x="12" y="34" width="44" height="22" fill="#b45309"/><path d="M16 40h36M16 46h36M16 51h30" stroke="#92400e"/>`},
+  surfaces:{ar:'أسطح مختلفة للاحتكاك',en:'Different Friction Surfaces',
+    fa:'ألواح من الخشب والزجاج والمطاط وورق الصنفرة لمقارنة معاملات الاحتكاك.',
+    fe:'Boards of wood, glass, rubber and sandpaper to compare coefficients of friction.',
+    icon:`<rect x="6" y="14" width="68" height="12" fill="#b45309"/><rect x="6" y="30" width="68" height="12" fill="rgba(147,197,253,.4)"/><rect x="6" y="46" width="68" height="12" fill="#1f2937"/><rect x="6" y="62" width="68" height="12" fill="#a8a29e"/>`},
+  boyleApp:{ar:'جهاز قانون بويل',en:"Boyle's Law Apparatus",
+    fa:'أسطوانة محكمة بها غاز محصور ومكبس ومقياس ضغط لدراسة العلاقة بين الضغط والحجم عند ثبوت درجة الحرارة.',
+    fe:'Sealed cylinder of trapped gas with a piston and pressure gauge to study pressure–volume at constant temperature.',
+    icon:`<rect x="14" y="20" width="22" height="50" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><rect x="15" y="30" width="20" height="4" fill="#64748b"/><rect x="23" y="6" width="4" height="24" fill="${MET}"/><circle cx="58" cy="30" r="14" fill="#f8fafc" stroke="${MET}" stroke-width="3"/><path d="M58 30l7-6" stroke="#ef4444" stroke-width="2"/><path d="M36 62h22V44" stroke="#64748b" stroke-width="3" fill="none"/>`},
+  gasCyl:{ar:'أسطوانة الغاز',en:'Gas Cylinder (Syringe)',
+    fa:'أسطوانة شفافة مدرجة يُحصر فيها مقدار ثابت من الهواء.',
+    fe:'Transparent graduated cylinder in which a fixed amount of air is trapped.',
+    icon:`<rect x="26" y="10" width="28" height="60" rx="2" fill="${GLASS}" stroke="${GLS}" stroke-width="2"/><g fill="#93c5fd">${[[34,40],[44,52],[38,60],[48,44],[32,56]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')}</g><rect x="27" y="30" width="26" height="5" fill="#64748b"/>`},
+  piston:{ar:'مكبس متحرك',en:'Movable Piston',
+    fa:'يتحرك داخل الأسطوانة بإحكام ليغيّر حجم الغاز المحصور.',
+    fe:'Moves tightly inside the cylinder to change the volume of trapped gas.',
+    icon:`<rect x="38" y="4" width="5" height="40" fill="${MET}"/><rect x="28" y="2" width="25" height="5" rx="2" fill="${MET}"/><rect x="24" y="44" width="33" height="10" rx="2" fill="#475569" stroke="#cbd5e1"/><rect x="24" y="47" width="33" height="2" fill="#0f172a"/>`},
+  gauge:{ar:'مقياس الضغط',en:'Pressure Gauge',
+    fa:'مقياس بوردون ذو مؤشر يبيّن ضغط الغاز المحصور بالكيلوباسكال.',
+    fe:'Bourdon dial gauge whose needle shows the trapped gas pressure in kPa.',
+    icon:`<circle cx="40" cy="40" r="28" fill="#f8fafc" stroke="${MET}" stroke-width="4"/>${Array.from({length:11},(_,i)=>{const a=(-225+27*i)*Math.PI/180;return `<line x1="${40+22*Math.cos(a)}" y1="${40+22*Math.sin(a)}" x2="${40+26*Math.cos(a)}" y2="${40+26*Math.sin(a)}" stroke="#111"/>`}).join('')}<path d="M40 40l14-10" stroke="#dc2626" stroke-width="2.5"/><circle cx="40" cy="40" r="3" fill="#111"/>`},
+  tube:{ar:'أنبوب توصيل',en:'Connecting Tube',
+    fa:'أنبوب مرن يصل الأسطوانة بمقياس الضغط دون تسرب للهواء.',
+    fe:'Flexible tube connecting the cylinder to the gauge without air leaks.',
+    icon:`<path d="M10 60c20 0 10-40 30-40s16 30 30 30" stroke="#64748b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M10 60c20 0 10-40 30-40s16 30 30 30" stroke="#94a3b8" stroke-width="2" fill="none"/>`},
+  volScale:{ar:'تدريج قياس الحجم',en:'Volume Scale',
+    fa:'تدريج على الأسطوانة يُقرأ منه حجم الغاز بالـ mL.',
+    fe:'Scale on the cylinder from which the gas volume is read in mL.',
+    icon:`<rect x="30" y="6" width="20" height="68" fill="${GLASS}" stroke="${GLS}"/><g stroke="#e2e8f0">${Array.from({length:13},(_,i)=>`<line x1="30" x2="${i%2?36:42}" y1="${10+i*5}" y2="${10+i*5}"/>`).join('')}</g><text x="54" y="14" font-size="8" fill="#e2e8f0" font-family="monospace">60</text><text x="54" y="72" font-size="8" fill="#e2e8f0" font-family="monospace">0</text>`},
+};
+function toolIcon(key){return `<svg viewBox="0 0 80 80">${TOOLS[key].icon}</svg>`;}
+
+</script>
+<script>
+/* Lightweight canvas chart (scatter + least-squares line + optional curve / live trace) */
+function linFit(pts){
+  const n=pts.length; if(n<2) return null;
+  let sx=0,sy=0,sxx=0,sxy=0,syy=0;
+  for(const p of pts){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y;syy+=p.y*p.y;}
+  const d=n*sxx-sx*sx; if(Math.abs(d)<1e-12) return null;
+  const m=(n*sxy-sx*sy)/d, b=(sy-m*sx)/n;
+  const ssTot=syy-sy*sy/n; let ssRes=0; for(const p of pts){const e=p.y-(m*p.x+b);ssRes+=e*e;}
+  return {m,b,r2: ssTot>0?1-ssRes/ssTot:1};
+}
+function niceStep(range,count){const raw=range/count;const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p;}
+function fmtTick(v,step){const d=Math.max(0,-Math.floor(Math.log10(step))+ (step/Math.pow(10,Math.floor(Math.log10(step)))<1.5?0:0));return (+v.toFixed(Math.min(6,d))).toString();}
+
+function drawChart(canvas,o){
+  const dpr=window.devicePixelRatio||1; const W=canvas.clientWidth, H=canvas.clientHeight;
+  if(!W||!H) return;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  const c=canvas.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const font='12px "IBM Plex Sans Arabic",system-ui,sans-serif', mono='11px "JetBrains Mono",monospace';
+  const all=[]; (o.series||[]).forEach(s=>s.points.forEach(p=>all.push(p)));
+  if(o.curve) for(let i=0;i<=60;i++){const x=o.curve.x0+(o.curve.x1-o.curve.x0)*i/60;all.push({x,y:o.curve.f(x)});}
+  let x0=o.xMin??Infinity,x1=o.xMax??-Infinity,y0=o.yMin??Infinity,y1=o.yMax??-Infinity;
+  all.forEach(p=>{if(o.xMin==null)x0=Math.min(x0,p.x);if(o.xMax==null)x1=Math.max(x1,p.x);if(o.yMin==null)y0=Math.min(y0,p.y);if(o.yMax==null)y1=Math.max(y1,p.y);});
+  if(!isFinite(x0)){x0=0;x1=1;y0=0;y1=1;}
+  if(o.zero!==false){x0=Math.min(0,x0);y0=Math.min(0,y0);}
+  if(x1-x0<1e-9){x1=x0+1;} if(y1-y0<1e-9){y1=y0+1;}
+  const xs=niceStep(x1-x0,6), ys=niceStep(y1-y0,5);
+  x0=Math.floor(x0/xs)*xs; x1=Math.ceil(x1/xs)*xs; y0=Math.floor(y0/ys)*ys; y1=Math.ceil(y1/ys)*ys;
+  const L=58,R=16,T=16,B=44, pw=W-L-R, ph=H-T-B;
+  const X=x=>L+(x-x0)/(x1-x0)*pw, Y=y=>T+ph-(y-y0)/(y1-y0)*ph;
+  c.strokeStyle='#1c2531'; c.lineWidth=1; c.font=mono; c.fillStyle='#7d8a9b';
+  c.textAlign='center'; c.textBaseline='top';
+  for(let v=x0;v<=x1+xs*1e-6;v+=xs){const px=X(v);c.beginPath();c.moveTo(px,T);c.lineTo(px,T+ph);c.stroke();c.fillText(fmtTick(v,xs),px,T+ph+6);}
+  c.textAlign='right'; c.textBaseline='middle';
+  for(let v=y0;v<=y1+ys*1e-6;v+=ys){const py=Y(v);c.beginPath();c.moveTo(L,py);c.lineTo(L+pw,py);c.stroke();c.fillText(fmtTick(v,ys),L-6,py);}
+  c.strokeStyle='#3a4757'; c.beginPath(); c.moveTo(L,T); c.lineTo(L,T+ph); c.lineTo(L+pw,T+ph); c.stroke();
+  c.fillStyle='#aab6c4'; c.font=font; c.textAlign='center'; c.textBaseline='bottom'; c.fillText(o.xLabel||'',L+pw/2,H-4);
+  c.save(); c.translate(13,T+ph/2); c.rotate(-Math.PI/2); c.textBaseline='middle'; c.fillText(o.yLabel||'',0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,pw,ph); c.clip();
+  if(o.curve){c.strokeStyle=o.curve.color||'#a78bfa'; c.setLineDash([5,4]); c.lineWidth=1.6; c.beginPath();
+    for(let i=0;i<=120;i++){const x=o.curve.x0+(o.curve.x1-o.curve.x0)*i/120; const y=o.curve.f(x); i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));} c.stroke(); c.setLineDash([]);}
+  (o.series||[]).forEach(s=>{
+    if(s.fit && s.points.length>=2){const f=linFit(s.points); if(f){c.strokeStyle=s.color; c.globalAlpha=.6; c.lineWidth=1.8; c.beginPath(); c.moveTo(X(x0),Y(f.m*x0+f.b)); c.lineTo(X(x1),Y(f.m*x1+f.b)); c.stroke(); c.globalAlpha=1;}}
+    if(s.line){c.strokeStyle=s.color; c.lineWidth=2; c.beginPath(); s.points.forEach((p,i)=>i?c.lineTo(X(p.x),Y(p.y)):c.moveTo(X(p.x),Y(p.y))); c.stroke();}
+    if(!s.noDots) s.points.forEach(p=>{c.fillStyle=s.color; c.beginPath(); c.arc(X(p.x),Y(p.y),4.5,0,7); c.fill(); c.strokeStyle='#07090d'; c.lineWidth=1.5; c.stroke();});
+  });
+  c.restore();
+  // legend
+  const leg=(o.series||[]).filter(s=>s.name).concat(o.curve&&o.curve.name?[{name:o.curve.name,color:o.curve.color||'#a78bfa',dash:1}]:[]);
+  c.font=font; let lx=L+10, ly=T+8; c.textAlign='left'; c.textBaseline='middle';
+  leg.forEach(s=>{c.fillStyle=s.color; if(s.dash){c.fillRect(lx,ly-1,14,2);}else{c.beginPath();c.arc(lx+7,ly,4,0,7);c.fill();} c.fillStyle='#c9d4e0'; c.fillText(s.name,lx+20,ly); ly+=18;});
+}
+
+</script>
+<script>
+/* Core: router, page builder, controls, table, chart, quiz, labels */
+const g = 9.8;
+const App = { lang:'ar', exps:[], byId:{}, st:{}, cur:null, sim:null, running:false, raf:0, last:0, acc:0 };
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function L(o){ if(o==null) return ''; if(typeof o==='string'||typeof o==='number') return o; return o[App.lang] ?? o.ar; }
+function fx(v,d=2){ return (v==null||!isFinite(v)) ? '—' : (+v).toFixed(d); }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+App.register = d => { d.num = App.exps.length+1; App.exps.push(d); App.byId[d.id]=d; };
+
+/* ---------- SVG helpers shared by experiments ---------- */
+const SV = {
+  defs: () => `<defs>
+    <linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#4b5563"/><stop offset=".45" stop-color="#d1d5db"/><stop offset=".6" stop-color="#9ca3af"/><stop offset="1" stop-color="#374151"/></linearGradient>
+    <linearGradient id="gMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset=".5" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+    <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#1f2937"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="rgba(186,230,253,.22)"/><stop offset=".15" stop-color="rgba(186,230,253,.06)"/><stop offset=".8" stop-color="rgba(186,230,253,.05)"/><stop offset="1" stop-color="rgba(186,230,253,.25)"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48a3a"/><stop offset="1" stop-color="#8a4f17"/></linearGradient>
+    <linearGradient id="gBrass" x1="0" x2="1"><stop offset="0" stop-color="#78350f"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+    <radialGradient id="gBall" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#cbd5e1"/><stop offset="1" stop-color="#334155"/></radialGradient>
+    <radialGradient id="gBob" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></radialGradient>
+    <pattern id="pHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="8" stroke="#334155" stroke-width="3"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>`,
+  /* labelled tool: leader from part point (px,py) to box at (tx,ty). side: 'r' box to right, 'l' box to left */
+  label(key,px,py,tx,ty,side='r'){
+    const t=TOOLS[key]; const ar=t.ar, en=t.en;
+    const w=Math.max(ar.length*7.1, en.length*6.3)+18, h=38;
+    const bx = side==='r'? tx : tx-w;
+    return `<g class="lbl-part" data-k="${key}" id="lb-${key}">
+      <line class="ll" x1="${px}" y1="${py}" x2="${side==='r'?bx:bx+w}" y2="${ty}" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="3 3" opacity=".8"/>
+      <circle class="ld" cx="${px}" cy="${py}" r="3.2" fill="#2dd4bf"/>
+      <g class="lbox" transform="translate(${bx},${ty-h/2})"><rect class="lbg" width="${w}" height="${h}" rx="7" fill="rgba(10,14,20,.9)" stroke="#2f3b4d"/>
+      <text x="${w/2}" y="16" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e7edf4" font-family="IBM Plex Sans Arabic,system-ui">${esc(ar)}</text>
+      <text x="${w/2}" y="30" text-anchor="middle" font-size="10.5" fill="#5eead4" font-family="JetBrains Mono,monospace">${esc(en)}</text></g></g>`;
+  },
+  moveLabel(key,px,py){ const gr=document.getElementById('lb-'+key); if(!gr) return; const l=gr.querySelector('.ll'), d=gr.querySelector('.ld'); l.setAttribute('x1',px); l.setAttribute('y1',py); d.setAttribute('cx',px); d.setAttribute('cy',py); },
+  stopwatch(x,y,id,scale=1){
+    return `<g transform="translate(${x},${y}) scale(${scale})" id="${id}"><rect x="-8" y="-50" width="16" height="10" rx="2" fill="#9ca3af"/><rect x="-26" y="-44" width="8" height="8" rx="2" fill="#6b7280" transform="rotate(-35 -22 -40)"/>
+      <circle r="44" fill="#111827" stroke="url(#gMetal)" stroke-width="6"/><circle r="37" fill="#0b1220" stroke="#1f2937"/>
+      ${Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180;const r1=i%5?33:30;return `<line x1="${r1*Math.sin(a)}" y1="${-r1*Math.cos(a)}" x2="${36*Math.sin(a)}" y2="${-36*Math.cos(a)}" stroke="#64748b" stroke-width="${i%5?0.7:1.4}"/>`}).join('')}
+      <rect x="-25" y="6" width="50" height="16" rx="3" fill="#022c22" stroke="#065f46"/>
+      <text class="swt" x="0" y="18.5" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono,monospace" fill="#4ade80">00.00 s</text>
+      <line class="swh" x1="0" y1="0" x2="0" y2="-31" stroke="#f87171" stroke-width="2" stroke-linecap="round"/><circle r="3" fill="#e5e7eb"/></g>`;
+  },
+  setStopwatch(id,t){ const gr=document.getElementById(id); if(!gr) return; gr.querySelector('.swt').textContent=(t<10?'0':'')+t.toFixed(2)+' s'; gr.querySelector('.swh').setAttribute('transform',`rotate(${(t%60)*6})`); },
+  /* vertical ruler: x, y at zero, pixels per cm, length cm, numbers every n cm, side 'r'|'l' ticks direction */
+  vRuler(x,y0,ppc,lenCm,every=5,side='r',dir=1,w=34){
+    let s=`<rect x="${side==='r'?x:x-w}" y="${Math.min(y0,y0+dir*lenCm*ppc)-8}" width="${w}" height="${lenCm*ppc+16}" rx="3" fill="#e8d9a8" stroke="#a78b46"/>`;
+    const mm = ppc>=14;
+    for(let i=0;i<=lenCm*(mm?10:2);i++){
+      const cm=i/(mm?10:2), y=y0+dir*cm*ppc, isCm=Math.abs(cm-Math.round(cm))<1e-6, big=isCm&&Math.round(cm)%every===0;
+      const len= big?14: isCm?9:(mm&&i%5===0?7:4);
+      const xa= side==='r'?x:x, xb= side==='r'?x+len:x-len;
+      s+=`<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="#2b2616" stroke-width="${big?1.3:.7}"/>`;
+      if(big) s+=`<text x="${side==='r'?x+w-4:x-w+4}" y="${y+3.5}" font-size="10" text-anchor="${side==='r'?'end':'start'}" font-family="JetBrains Mono,monospace" fill="#2b2616">${Math.round(cm)}</text>`;
+    }
+    return s;
+  },
+  hRuler(x0,y,ppc,lenCm,every=10,w=26){
+    let s=`<rect x="${x0-8}" y="${y}" width="${lenCm*ppc+16}" height="${w}" rx="3" fill="#e8d9a8" stroke="#a78b46"/>`;
+    for(let i=0;i<=lenCm*2;i++){const cm=i/2,x=x0+cm*ppc,isCm=i%2===0,big=isCm&&cm%every===0;
+      s+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${y+(big?12:isCm?8:4)}" stroke="#2b2616" stroke-width="${big?1.2:.7}"/>`;
+      if(big) s+=`<text x="${x}" y="${y+w-3}" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono,monospace" fill="#2b2616">${cm}</text>`;}
+    return s;
+  },
+  stand(x,yBase,top,armTo){ // retort stand: base at yBase, rod up to top, arm to armTo (x)
+    return `<rect x="${x-70}" y="${yBase}" width="170" height="18" rx="4" fill="url(#gBase)" stroke="#6b7280"/>
+      <rect x="${x-6}" y="${top}" width="12" height="${yBase-top}" fill="url(#gMetal)"/>
+      <rect x="${Math.min(x,armTo)-4}" y="${top+14}" width="${Math.abs(armTo-x)+10}" height="9" rx="3" fill="url(#gMetalV)"/>
+      <rect x="${x-14}" y="${top+8}" width="28" height="22" rx="4" fill="#374151" stroke="#6b7280"/><circle cx="${x+18}" cy="${top+19}" r="5" fill="#6b7280"/><rect x="${x+18}" y="${top+16}" width="14" height="6" rx="2" fill="#6b7280"/>`;
+  },
+  arrow(id,color,w=3){return `<line id="${id}" x1="0" y1="0" x2="0" y2="0" stroke="${color}" stroke-width="${w}" marker-end="url(#arr)" stroke-linecap="round"/>`;},
+  setLine(id,x1,y1,x2,y2,show=true){const e=document.getElementById(id); if(!e) return; e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2); e.style.display=show?'':'none';},
+  at(id,attrs){const e=document.getElementById(id); if(!e) return e; for(const k in attrs) e.setAttribute(k,attrs[k]); return e;},
+  txt(id,s){const e=document.getElementById(id); if(e) e.textContent=s;},
+};
+
+/* ---------- Boot & routing ---------- */
+App.boot = function(){
+  try{ App.lang = localStorage.getItem('pvl-lang') || 'ar'; }catch(e){}
+  $('#langBtn').onclick = ()=>{ App.lang = App.lang==='ar'?'en':'ar'; try{localStorage.setItem('pvl-lang',App.lang);}catch(e){} App.route(); };
+  window.addEventListener('hashchange', ()=>App.route());
+  window.addEventListener('resize', ()=>{ App.drawChart(); });
+  App.route();
+};
+App.applyLang = function(){
+  document.documentElement.lang = App.lang; document.documentElement.dir = App.lang==='ar'?'rtl':'ltr';
+  $('#langBtn').textContent = App.lang==='ar'?'English':'العربية';
+  $$('[data-i18n]').forEach(e=> e.innerHTML = L(UI[e.dataset.i18n]));
+};
+App.route = function(){
+  cancelAnimationFrame(App.raf); App.running=false; App.sim=null;
+  App.applyLang();
+  const id = (location.hash||'#home').slice(1);
+  const d = App.byId[id];
+  if(d) App.renderExp(d); else App.renderHome();
+  window.scrollTo(0,0);
+};
+
+/* ---------- Home ---------- */
+App.renderHome = function(){
+  document.title = 'Physics Virtual Lab – مختبر الفيزياء الافتراضي';
+  const nTools = new Set(App.exps.flatMap(d=>d.tools)).size;
+  $('#app').innerHTML = `
+  <section class="hero">
+    <div><h1>${L(UI.heroTitle)}</h1><div class="en-sub">PHYSICS VIRTUAL LAB · PHYS 101</div><p>${L(UI.heroText)}</p>
+      <div class="hero-stats"><div class="stat"><b>${App.exps.length}</b><small>${L(UI.stExp)}</small></div><div class="stat"><b>${nTools}</b><small>${L(UI.stTools)}</small></div><div class="stat"><b>2</b><small>${L(UI.stLang)}</small></div></div></div>
+    <div class="hero-art">${heroArt()}</div>
+  </section>
+  <div class="grid-title"><h2>${L(UI.allExp)}</h2><small>${L(UI.chooseExp)}</small></div>
+  <section class="cards">${App.exps.map(d=>`
+    <a class="card" href="#${d.id}" style="--c:${d.color}">
+      <div class="art"><svg viewBox="0 0 200 140">${SV.defs()}${d.thumb}</svg></div>
+      <div class="body"><span class="num">${L(UI.exp)} ${String(d.num).padStart(2,'0')}</span><h3>${d.title.ar}</h3><span class="en">${d.title.en}</span>
+      <p>${L(d.desc)}</p><span class="go">${L(UI.open)}</span></div></a>`).join('')}
+  </section>`;
+};
+function heroArt(){
+  return `<svg viewBox="0 0 480 330">${SV.defs()}
+  <g opacity=".9"><rect x="20" y="300" width="440" height="10" rx="3" fill="#1f2937"/>
+  <rect x="70" y="40" width="8" height="260" fill="url(#gMetal)"/><rect x="40" y="290" width="90" height="12" rx="3" fill="url(#gBase)"/><rect x="70" y="50" width="120" height="7" rx="3" fill="url(#gMetalV)"/>
+  <g style="transform-origin:180px 57px;animation:sw 2.2s ease-in-out infinite alternate"><line x1="180" y1="57" x2="180" y2="230" stroke="#e5e7eb" stroke-width="1.5"/><circle cx="180" cy="240" r="14" fill="url(#gBob)"/></g>
+  <rect x="270" y="80" width="46" height="210" rx="6" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".6"/><rect x="272" y="100" width="42" height="188" rx="4" fill="rgba(234,179,8,.28)"/>
+  <circle cx="293" cy="160" r="7" fill="url(#gBall)"><animate attributeName="cy" values="110;280" dur="4s" repeatCount="indefinite"/></circle>
+  <circle cx="400" cy="140" r="46" fill="#f8fafc" stroke="url(#gMetal)" stroke-width="7"/>
+  ${Array.from({length:11},(_,i)=>{const a=(-225+27*i)*Math.PI/180;return `<line x1="${400+36*Math.cos(a)}" y1="${140+36*Math.sin(a)}" x2="${400+42*Math.cos(a)}" y2="${140+42*Math.sin(a)}" stroke="#111" stroke-width="1.5"/>`}).join('')}
+  <line x1="400" y1="140" x2="400" y2="104" stroke="#dc2626" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-60 400 140;70 400 140;-60 400 140" dur="5s" repeatCount="indefinite"/></line><circle cx="400" cy="140" r="5" fill="#111"/>
+  <path d="M370 250h60v40h-60z" fill="url(#gWood)"/><text x="400" y="275" text-anchor="middle" font-size="12" fill="#fde68a" font-family="JetBrains Mono,monospace">μ</text></g>
+  <style>@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}</style></svg>`;
+}
+
+/* ---------- Experiment page ---------- */
+App.renderExp = function(d){
+  document.title = `${d.title.en} – ${d.title.ar} | Physics Virtual Lab`;
+  const S = App.st[d.id] || (App.st[d.id] = { P: Object.fromEntries(d.controls.filter(c=>c.key).map(c=>[c.key,c.value])), rows: [], labels:true });
+  App.cur = d;
+  const i = d.num-1, prev = App.exps[(i+App.exps.length-1)%App.exps.length], next = App.exps[(i+1)%App.exps.length];
+  const ar = App.lang==='ar';
+  $('#app').innerHTML = `
+  <div class="exp-head">
+    <div class="ttl"><span class="badge">${L(UI.exp)} ${String(d.num).padStart(2,'0')}</span><div><h1>${L(d.title)}</h1><div class="en">${ar?d.title.en:d.title.ar}</div></div></div>
+    <div class="pager"><a class="btn small" href="#${prev.id}">${ar?'→':'←'} <span>${L(UI.prev)}</span></a><a class="btn small" href="#home">${L(UI.navHome)}</a><a class="btn small" href="#${next.id}"><span>${L(UI.next)}</span> ${ar?'←':'→'}</a></div>
+  </div>
+  <div class="lab">
+    <div class="panel">
+      <div class="panel-h"><span>${L(UI.simulation)} <span class="sub" style="margin-inline-start:8px">💡 ${L(UI.clickPart)}</span></span><span class="sub" id="simStatus"></span></div>
+      <div class="stage"><svg class="sim" id="sim" viewBox="${d.view}">${SV.defs()}</svg>
+        <div class="infobox" id="info"></div></div>
+      <div class="toolbar">
+        <button class="btn primary" id="bStart">▶ ${L(UI.start)}</button>
+        <button class="btn" id="bPause">❚❚ ${L(UI.pause)}</button>
+        <button class="btn warn" id="bReset">↺ ${L(UI.reset)}</button>
+        <button class="btn" id="bRec">＋ ${L(UI.record)}</button>
+        <span class="sp"></span>
+        <label class="btn ghost small" style="cursor:pointer"><input type="checkbox" id="bLbl" ${S.labels?'checked':''}> ${L(UI.labels)}</label>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel"><div class="panel-h">${L(UI.controls)}</div><div class="pbody" id="ctrls"></div></div>
+      <div class="panel"><div class="panel-h">${L(UI.readings)}<span class="sub" id="runPill"></span></div><div class="pbody"><div class="readings" id="reads"></div></div></div>
+      <div class="panel"><div class="panel-h">${L(UI.calcs)}</div><div class="pbody calc" id="calcs"></div></div>
+    </div>
+  </div>
+  <div class="sections">
+    <div class="panel s5"><h3>🎯 ${L(UI.objective)}</h3><div class="pbody prose">${L(d.objective)}</div></div>
+    <div class="panel s7"><h3>📐 ${L(UI.law)}</h3><div class="pbody">${d.law.eqs.map(e=>`<div class="law">${e}</div>`).join('')}
+      <div class="prose" style="font-size:13.5px">${L(d.law.note)}</div><div class="vars">${d.law.vars.map(v=>`<b>${v[0]}</b><span>${L(v[1])}</span>`).join('')}</div></div></div>
+    <div class="panel s12"><h3>🧪 ${L(UI.tools)}</h3><div class="pbody tools">${d.tools.map(k=>`<div class="tool" data-k="${k}" id="tc-${k}">${toolIcon(k)}<div><b>${ar?TOOLS[k].ar:TOOLS[k].en}</b><span class="en">${ar?TOOLS[k].en:TOOLS[k].ar}</span><p>${ar?TOOLS[k].fa:TOOLS[k].fe}</p></div></div>`).join('')}</div></div>
+    <div class="panel s5"><h3>📝 ${L(UI.steps)}</h3><div class="pbody"><ol class="steps">${L(d.steps).map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
+    <div class="panel s7"><div class="panel-h"><span>📋 ${L(UI.table)}</span><span style="display:flex;gap:6px">${d.series?`<button class="btn small" id="bAuto">⚡ ${L(UI.autoFill)}</button>`:''}<button class="btn small warn" id="bClr">${L(UI.clear)}</button></span></div><div class="tbl-wrap" id="tbl"></div></div>
+    <div class="panel s7"><div class="panel-h"><span>📈 ${L(UI.chart)}</span><span class="sub" id="chSub"></span></div><div class="pbody"><div class="chart-box"><canvas id="chart"></canvas></div></div></div>
+    <div class="panel s5"><h3>✅ ${L(UI.results)}</h3><div class="pbody results" id="res"></div></div>
+    <div class="panel s7"><div class="panel-h"><span>❓ ${L(UI.quiz)}</span><span class="score" id="qscore"></span></div><div class="pbody quiz" id="quiz"></div></div>
+    <div class="panel s5"><h3>💡 ${L(UI.conclusion)}</h3><div class="pbody prose concl">${L(d.conclusion)}</div></div>
+  </div>`;
+
+  const svg = $('#sim');
+  const api = {
+    svg, P:S.P, d,
+    setParam(k,v){ S.P[k]=v; const c=d.controls.find(c=>c.key===k); const inp=$(`[data-key="${k}"]`); if(inp){ if(inp.type==='range'){inp.value=v;} else if(inp.tagName==='SELECT'){inp.value=v;} } else { $$(`[data-seg="${k}"] button`).forEach(b=>b.classList.toggle('on',b.dataset.v==v)); } App.syncOut(); },
+    pt(evt){ const p=svg.createSVGPoint(); const e=evt.touches?evt.touches[0]:evt; p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },
+    pause(){ App.running=false; App.syncRun(); },
+    play(){ App.running=true; App.syncRun(); },
+    running:()=>App.running,
+  };
+  App.api = api;
+  App.sim = d.create(api);
+  svg.querySelectorAll('.lbl-part').forEach(gr=> gr.parentNode.appendChild(gr)); // labels on top
+  App.buildControls(d,S);
+  // labels
+  const lblToggle = ()=>{ svg.querySelectorAll('.lbl-part').forEach(e=>e.style.display=S.labels?'':'none'); };
+  $('#bLbl').onchange = e=>{ S.labels=e.target.checked; lblToggle(); }; lblToggle();
+  svg.addEventListener('click', e=>{ const gEl=e.target.closest('.lbl-part'); if(gEl) App.info(gEl.dataset.k); });
+  $$('.tool').forEach(t=> t.onclick=()=>{ App.info(t.dataset.k); $('.stage').scrollIntoView({behavior:'smooth',block:'center'}); });
+  // buttons
+  $('#bStart').onclick = ()=>{ App.running=true; App.sim.start && App.sim.start(); App.syncRun(); };
+  $('#bPause').onclick = ()=>{ App.running=false; App.sim.pause && App.sim.pause(); App.syncRun(); };
+  $('#bReset').onclick = ()=>{ App.running=false; App.sim.reset(); App.syncRun(); };
+  $('#bRec').onclick = ()=>{ const r=App.sim.record(); if(r){ S.rows.push(r); App.refreshData(); App.toast(L(UI.recorded)); } };
+  $('#bClr').onclick = ()=>{ S.rows.length=0; App.refreshData(); };
+  if(d.series) $('#bAuto').onclick = ()=>{
+    const keep={...S.P}; const wasRun=App.running; App.running=false;
+    for(const s of d.series(S.P)){ Object.assign(S.P,s); App.sim.paramChanged('*'); const r=App.sim.record(true); if(r) S.rows.push(r); }
+    Object.assign(S.P,keep); App.sim.paramChanged('*'); App.running=wasRun; App.syncRun(); App.syncControls(); App.refreshData();
+  };
+  App.buildQuiz(d);
+  App.syncRun(); App.refreshData();
+  App.last = performance.now(); App.acc=0;
+  const loop = (now)=>{
+    const dt = Math.min(0.05,(now-App.last)/1000); App.last=now;
+    if(App.sim){ App.sim.frame(dt, App.running); App.acc+=dt; if(App.acc>0.08){ App.acc=0; App.updatePanels(); } }
+    App.raf = requestAnimationFrame(loop);
+  };
+  App.updatePanels();
+  App.raf = requestAnimationFrame(loop);
+};
+
+App.info = function(k){
+  const t=TOOLS[k], ar=App.lang==='ar', box=$('#info');
+  box.innerHTML = `<svg class="ic" viewBox="0 0 80 80">${t.icon}</svg><div><b>${ar?t.ar:t.en}</b><span class="en">${ar?t.en:t.ar}</span><p><b style="display:inline;color:#5eead4">${L(UI.function)}:</b> ${ar?t.fa:t.fe}</p></div><button class="x" aria-label="close">×</button>`;
+  box.classList.add('show'); box.querySelector('.x').onclick=()=>box.classList.remove('show');
+  $$('.tool').forEach(e=>e.classList.toggle('flash',e.dataset.k===k));
+};
+App.toast = function(msg){ const s=$('#simStatus'); if(!s) return; s.textContent='✓ '+msg; s.style.color='var(--green)'; clearTimeout(App._tt); App._tt=setTimeout(()=>{s.textContent='';},1500); };
+App.syncRun = function(){ const p=$('#runPill'); if(!p) return; p.innerHTML = App.running?`<span class="state-pill" style="background:rgba(74,222,128,.15);color:#4ade80">● ${L(UI.running)}</span>`:`<span class="state-pill" style="background:rgba(148,163,184,.12);color:#94a3b8">❚❚ ${L(UI.paused)}</span>`; };
+
+App.buildControls = function(d,S){
+  const box=$('#ctrls');
+  box.innerHTML = d.controls.map(c=>{
+    if(c.type==='range') return `<div class="ctrl" data-c="${c.key}"><div class="top"><span>${L(c.label)}</span><output id="o-${c.key}"></output></div><input type="range" data-key="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${S.P[c.key]}"></div>`;
+    if(c.type==='select') return `<div class="ctrl" data-c="${c.key}"><div class="top"><span>${L(c.label)}</span><output id="o-${c.key}"></output></div><select data-key="${c.key}">${c.options.map(o=>`<option value="${o.v}" ${o.v==S.P[c.key]?'selected':''}>${L(o.l)}</option>`).join('')}</select></div>`;
+    if(c.type==='seg') return `<div class="ctrl" data-c="${c.key}"><div class="top"><span>${L(c.label)}</span><output id="o-${c.key}"></output></div><div class="seg" data-seg="${c.key}">${c.options.map(o=>`<button type="button" data-v="${o.v}" class="${o.v==S.P[c.key]?'on':''}">${L(o.l)}</button>`).join('')}</div></div>`;
+    if(c.type==='check') return `<div class="ctrl" data-c="${c.key}"><label class="chk"><input type="checkbox" data-key="${c.key}" ${S.P[c.key]?'checked':''}> ${L(c.label)}</label></div>`;
+    if(c.type==='note') return `<div class="ctrl" style="font-size:12.5px;color:var(--mut);line-height:1.7">${L(c.text)}</div>`;
+    return '';
+  }).join('');
+  box.querySelectorAll('[data-key]').forEach(inp=>{
+    const c=d.controls.find(c=>c.key===inp.dataset.key);
+    const ev = inp.type==='range'?'input':'change';
+    inp.addEventListener(ev, ()=>{
+      let v = inp.type==='checkbox'? inp.checked : inp.type==='range'? parseFloat(inp.value) : (isNaN(+inp.value)?inp.value:+inp.value);
+      S.P[c.key]=v; App.sim.paramChanged(c.key); App.syncControls();
+    });
+  });
+  box.querySelectorAll('[data-seg]').forEach(sg=>{
+    const key=sg.dataset.seg;
+    sg.querySelectorAll('button').forEach(b=> b.onclick=()=>{ const v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v; S.P[key]=v; App.sim.paramChanged(key); App.syncControls(); });
+  });
+  App.syncControls();
+};
+App.syncControls = function(){
+  const d=App.cur, S=App.st[d.id];
+  d.controls.forEach(c=>{
+    if(!c.key) return;
+    const wrap=$(`[data-c="${c.key}"]`); if(!wrap) return;
+    const inp=wrap.querySelector('[data-key]');
+    if(inp){ if(inp.type==='checkbox') inp.checked=!!S.P[c.key]; else if(String(inp.value)!==String(S.P[c.key])) inp.value=S.P[c.key]; }
+    wrap.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on', b.dataset.v==S.P[c.key]));
+    const dis = c.dis? c.dis(S.P) : false;
+    wrap.style.opacity = dis?.45:1; wrap.querySelectorAll('input,select,button').forEach(e=>e.disabled=dis);
+  });
+  App.syncOut();
+};
+App.syncOut = function(){
+  const d=App.cur, S=App.st[d.id];
+  d.controls.forEach(c=>{ const o=$('#o-'+c.key); if(!o) return;
+    if(c.fmt) o.textContent=c.fmt(S.P[c.key],S.P);
+    else if(c.type==='range') o.textContent = (+S.P[c.key]).toFixed(c.dec??0)+' '+(c.unit||'');
+    else o.textContent=''; });
+};
+
+App.updatePanels = function(){
+  const sim=App.sim; if(!sim) return;
+  const R=sim.readings();
+  $('#reads').innerHTML = R.map(r=>`<div class="rd ${r.hl?'hl':''} ${r.wide?'wide':''}"><small>${L(r.l)}</small><b style="${r.c?`color:${r.c}`:''}">${r.v}<i>${r.u||''}</i></b></div>`).join('');
+  $('#calcs').innerHTML = sim.calcs().map(s=>`<div class="eq">${s}</div>`).join('');
+  if(sim.status){ const s=sim.status(); if(s && !App._tt) {} }
+  if(sim.live) App.drawChart();
+};
+
+App.refreshData = function(){
+  const d=App.cur, S=App.st[d.id];
+  const cols=d.table;
+  $('#tbl').innerHTML = S.rows.length? `<table class="data"><thead><tr><th>#</th>${cols.map(c=>`<th>${L(c.l)}${c.u?`<br><small style="font-family:var(--mono)">(${c.u})</small>`:''}</th>`).join('')}<th></th></tr></thead><tbody>${S.rows.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(c=>`<td>${typeof r[c.k]==='string'?esc(L(r[c.k])):(r[c.k]&&typeof r[c.k]==='object')?esc(L(r[c.k])):fx(r[c.k],c.d??2)}</td>`).join('')}<td class="del" data-i="${i}" title="delete">✕</td></tr>`).join('')}</tbody></table>` : `<div class="empty">${L(UI.noRows)}</div>`;
+  $$('#tbl td.del').forEach(td=> td.onclick=()=>{ S.rows.splice(+td.dataset.i,1); App.refreshData(); });
+  const res = d.results(S.rows, S.P);
+  $('#res').innerHTML = (res && res.length) ? res.map(r=> r.msg?`<div class="empty">${L(r.msg)}</div>`:`<div class="res"><span>${L(r.l)}</span><b>${r.v}</b></div>`).join('') : `<div class="empty">${L(UI.needRows)}</div>`;
+  App.drawChart();
+};
+App.drawChart = function(){
+  const d=App.cur; if(!d || !$('#chart')) return; const S=App.st[d.id];
+  const o = (App.sim && App.sim.live && App.sim.live()) || d.chart(S.rows,S.P);
+  $('#chSub').textContent = o.sub? L(o.sub):'';
+  o.xLabel=L(o.xLabel); o.yLabel=L(o.yLabel); (o.series||[]).forEach(s=>{ if(s.name) s.name=L(s.name); }); if(o.curve&&o.curve.name) o.curve.name=L(o.curve.name);
+  drawChart($('#chart'), o);
+};
+
+App.buildQuiz = function(d){
+  const box=$('#quiz'); let score=0, done=0;
+  box.innerHTML = d.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><p>${qi+1}. ${L(q.q)}</p><div class="opts">${L(q.o).map((o,oi)=>`<button type="button" data-o="${oi}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  const upd=()=> $('#qscore').textContent = `${L(UI.score)}: ${score}/${d.quiz.length}`; upd();
+  $$('.q',box).forEach(qe=>{ const q=d.quiz[+qe.dataset.q]; let answered=false;
+    $$('button',qe).forEach(b=> b.onclick=()=>{ if(answered) return; answered=true; done++;
+      const ok=+b.dataset.o===q.a; if(ok) score++;
+      b.classList.add(ok?'ok':'no'); if(!ok) $$('button',qe)[q.a].classList.add('ok');
+      const fb=$('.fb',qe); fb.innerHTML=`<b style="color:${ok?'var(--green)':'var(--red)'}">${L(ok?UI.correct:UI.wrong)}</b> — ${L(q.e)}`; fb.classList.add('show'); upd(); });
+  });
+};
+
+</script>
+<script>
+/* 1. Archimedes' Principle */
+App.register({
+  id:'archimedes', color:'#38bdf8', view:'0 0 900 640',
+  title:{ar:'مبدأ أرخميدس',en:"Archimedes' Principle"},
+  desc:{ar:'ميزان زنبركي يحمل جسمًا معدنيًا يُغمر في وعاء الإزاحة، ويُجمع السائل المُزاح في مخبار مدرج لحساب قوة الطفو.',en:'A spring balance holds a metal body lowered into an overflow can; displaced liquid is collected in a graduated cylinder to find the buoyant force.'},
+  thumb:`<rect x="20" y="128" width="60" height="7" rx="2" fill="url(#gBase)"/><rect x="36" y="8" width="5" height="122" fill="url(#gMetal)"/><rect x="36" y="12" width="56" height="5" fill="url(#gMetalV)"/>
+    <rect x="80" y="18" width="16" height="44" rx="3" fill="#1f2937" stroke="#9ca3af"/><line x1="88" y1="62" x2="88" y2="72" stroke="#cbd5e1"/><rect x="80" y="72" width="16" height="26" fill="url(#gMetal)"/>
+    <path d="M62 80h52v52H62z" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".7"/><rect x="63" y="86" width="50" height="45" fill="rgba(56,189,248,.35)"/><path d="M114 86l14 4" stroke="#93c5fd"/><path d="M140 96h14v36h-14z" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".7"/><rect x="141" y="118" width="12" height="13" fill="rgba(56,189,248,.45)"/>`,
+  tools:['archApp','springBalance','metalObject','gradCyl','beaker','liquid','retortStand'],
+  objective:{ar:'<p>التحقق من مبدأ أرخميدس: الجسم المغمور كليًا أو جزئيًا في سائل يتأثر بقوة دفع إلى أعلى (قوة الطفو) تساوي وزن السائل الذي يزيحه، ودراسة شرط طفو الأجسام أو غوصها.</p>',en:'<p>Verify Archimedes’ principle: a body wholly or partly immersed in a fluid experiences an upward (buoyant) force equal to the weight of the fluid it displaces, and study when bodies float or sink.</p>'},
+  law:{eqs:['F_b = ρ_f · V_sub · g','F_b = W − W′'],
+    note:{ar:'<p>W وزن الجسم في الهواء، و′W وزنه الظاهري (قراءة الميزان) داخل السائل. يطفو الجسم إذا كانت كثافته أقل من كثافة السائل، ويكون الجزء المغمور V_sub/V = ρ_o/ρ_f.</p>',en:'<p>W is the weight in air and W′ the apparent weight (balance reading) in the liquid. A body floats if its density is less than the fluid’s, with submerged fraction V_sub/V = ρ_o/ρ_f.</p>'},
+    vars:[['F_b',{ar:'قوة الطفو N',en:'Buoyant force, N'}],['ρ_f',{ar:'كثافة السائل kg/m³',en:'Fluid density, kg/m³'}],['V_sub',{ar:'حجم الجزء المغمور = حجم السائل المزاح m³',en:'Submerged volume = displaced volume, m³'}],['W , W′',{ar:'الوزن الحقيقي والظاهري N',en:'True and apparent weight, N'}],['ρ_o',{ar:'كثافة الجسم = m/V',en:'Object density = m/V'}]]},
+  steps:{ar:['املئي وعاء الإزاحة بالسائل حتى مستوى المصب، وضعي المخبار المدرج الفارغ تحت المصب.','علّقي الجسم المعدني في الميزان الزنبركي المثبت على الحامل، وسجّلي وزنه في الهواء W.','اضغطي «بدء» لإنزال الجسم تدريجيًا داخل السائل (أو استخدمي منزلق عمق الإنزال).','لاحظي نقص قراءة الميزان (الوزن الظاهري ′W) وتجمّع السائل المُزاح في المخبار.','سجّلي القراءات عند أعماق مختلفة، ثم احسبي قوة الطفو W − W′ وقارنيها بوزن السائل المُزاح.','غيّري كثافة السائل وكتلة الجسم ولاحظي متى يطفو الجسم ومتى يغوص.'],
+         en:['Fill the overflow can up to the spout and place the empty graduated cylinder under the spout.','Hang the metal body from the spring balance on the stand and record its weight in air W.','Press “Start” to lower the body gradually into the liquid (or use the lowering-depth slider).','Watch the balance reading drop (apparent weight W′) and the displaced liquid collect in the cylinder.','Record readings at several depths, compute the buoyant force W − W′ and compare it with the weight of displaced liquid.','Change the liquid density and the body’s mass and observe when it floats or sinks.']},
+  conclusion:{ar:'<p>قوة الطفو تساوي وزن السائل المُزاح وتتناسب طرديًا مع حجم الجزء المغمور وكثافة السائل، ولا تعتمد على عمق الجسم بعد غمره كليًا. يطفو الجسم عندما تكون كثافته أقل من كثافة السائل، ويغوص إذا كانت أكبر.</p>',en:'<p>The buoyant force equals the weight of the displaced liquid; it is proportional to the submerged volume and the fluid density and does not depend on depth once the body is fully immersed. A body floats when its density is less than the fluid’s and sinks when greater.</p>'},
+  quiz:[
+    {q:{ar:'جسم وزنه في الهواء 5 N ووزنه الظاهري في الماء 3 N. قوة الطفو تساوي:',en:'A body weighs 5 N in air and 3 N in water. The buoyant force is:'},o:{ar:['8 N','2 N','3 N','5 N'],en:['8 N','2 N','3 N','5 N']},a:1,e:{ar:'F_b = W − W′ = 5 − 3 = 2 N.',en:'F_b = W − W′ = 5 − 3 = 2 N.'}},
+    {q:{ar:'عند زيادة عمق جسم مغمور كليًا في الماء، قوة الطفو:',en:'Increasing the depth of a fully submerged body, the buoyant force:'},o:{ar:['تزداد','تقل','تبقى ثابتة','تنعدم'],en:['increases','decreases','stays constant','becomes zero']},a:2,e:{ar:'تعتمد على حجم السائل المزاح فقط، وهو ثابت بعد الغمر الكلي.',en:'It depends only on displaced volume, which is constant once fully immersed.'}},
+    {q:{ar:'يطفو الجسم على سطح السائل إذا كانت:',en:'A body floats on a liquid if:'},o:{ar:['كثافته أكبر من كثافة السائل','كثافته أقل من كثافة السائل','كتلته صغيرة فقط','حجمه كبير فقط'],en:['its density is greater than the liquid’s','its density is less than the liquid’s','its mass is small','its volume is large']},a:1,e:{ar:'شرط الطفو ρ_o < ρ_f.',en:'Floating condition: ρ_o < ρ_f.'}},
+    {q:{ar:'حجم السائل الذي تجمّع في المخبار يساوي:',en:'The liquid volume collected in the cylinder equals:'},o:{ar:['حجم الجسم كله دائمًا','حجم الجزء المغمور من الجسم','كتلة الجسم','حجم الوعاء'],en:['always the whole body volume','the submerged volume of the body','the body’s mass','the can volume']},a:1,e:{ar:'السائل المزاح يساوي حجم الجزء المغمور.',en:'Displaced liquid equals the submerged volume.'}},
+  ],
+  controls:[
+    {key:'V',type:'range',label:{ar:'حجم الجسم V',en:'Body volume V'},min:20,max:150,step:5,value:80,unit:'cm³'},
+    {key:'m',type:'range',label:{ar:'كتلة الجسم m',en:'Body mass m'},min:20,max:1000,step:10,value:400,unit:'g'},
+    {key:'fluid',type:'select',label:{ar:'السائل',en:'Liquid'},value:'water',options:[
+      {v:'water',l:{ar:'ماء (1000 kg/m³)',en:'Water (1000 kg/m³)'}},{v:'salt',l:{ar:'ماء مالح (1100 kg/m³)',en:'Salt water (1100 kg/m³)'}},{v:'alcohol',l:{ar:'كحول (790 kg/m³)',en:'Alcohol (790 kg/m³)'}},{v:'oil',l:{ar:'زيت (920 kg/m³)',en:'Oil (920 kg/m³)'}},{v:'glycerin',l:{ar:'جلسرين (1260 kg/m³)',en:'Glycerin (1260 kg/m³)'}},{v:'custom',l:{ar:'كثافة مخصصة',en:'Custom density'}}]},
+    {key:'rho',type:'range',label:{ar:'كثافة السائل المخصصة',en:'Custom liquid density'},min:600,max:2000,step:10,value:1000,unit:'kg/m³',dis:P=>P.fluid!=='custom'},
+    {key:'d',type:'range',label:{ar:'عمق إنزال الجسم (أسفل الجسم تحت السطح)',en:'Lowering depth (bottom below surface)'},min:0,max:16,step:0.1,value:0,unit:'cm',dec:1},
+  ],
+  table:[{k:'Vs',l:{ar:'الحجم المغمور',en:'Submerged V'},u:'cm³',d:1},{k:'W',l:{ar:'W (هواء)',en:'W (air)'},u:'N',d:3},{k:'Wa',l:{ar:'′W (ظاهري)',en:'W′ (apparent)'},u:'N',d:3},{k:'Fb',l:{ar:'F_b = W−W′',en:'F_b = W−W′'},u:'N',d:3},{k:'Vd',l:{ar:'حجم المزاح',en:'Displaced V'},u:'mL',d:1},{k:'Wl',l:{ar:'وزن المزاح',en:'Weight displaced'},u:'N',d:3}],
+  series:P=>{const H=P.V/10; return Array.from({length:7},(_,i)=>({d:+(H*i/6).toFixed(2)})).concat([{d:Math.min(16,H+2)}]);},
+  chart(rows,P){ return {xLabel:{ar:'الحجم المغمور V_sub (cm³)',en:'Submerged volume V_sub (cm³)'},yLabel:{ar:'القوة (N)',en:'Force (N)'},sub:{ar:'الميل = ρ_f g',en:'slope = ρ_f g'},
+    series:[{name:{ar:'قوة الطفو W−W′',en:'Buoyant force W−W′'},color:'#38bdf8',fit:true,points:rows.map(r=>({x:r.Vs,y:r.Fb}))},{name:{ar:'وزن السائل المزاح',en:'Weight of displaced liquid'},color:'#f5b54a',points:rows.map(r=>({x:r.Vd,y:r.Wl}))}]}; },
+  results(rows){
+    if(rows.length<2) return null; const f=linFit(rows.map(r=>({x:r.Vs,y:r.Fb})));
+    const rhoF=f.m/9.8*1e6; const last=rows[rows.length-1];
+    const full=rows.filter(r=>r.full); const out=[{l:{ar:'كثافة السائل من الميل',en:'Liquid density from slope'},v:fx(rhoF,0)+' kg/m³'},{l:{ar:'كثافة السائل المختار',en:'Chosen liquid density'},v:fx(last.rf,0)+' kg/m³'}];
+    if(full.length){const r=full[full.length-1]; out.push({l:{ar:'كثافة الجسم = ρ_f·W/(W−W′)',en:'Body density = ρ_f·W/(W−W′)'},v:fx(r.rf*r.W/r.Fb,0)+' kg/m³'});}
+    const dif=rows.reduce((s,r)=>s+Math.abs(r.Fb-r.Wl),0)/rows.length;
+    out.push({l:{ar:'متوسط الفرق |F_b − وزن المزاح|',en:'Mean |F_b − weight displaced|'},v:fx(dif,4)+' N'});
+    return out;
+  },
+  create(api){
+    const {svg,P}=api; const ppc=8, yS=462, A=10 /*cm² object section*/, canA=80 /*cm² can section*/;
+    const canX0=300, canX1=470, canBot=600, cyX=548, cyW=46, cyTop=330, cyBot=598, cyCap=200, cyPx=(cyBot-cyTop)/cyCap;
+    const FL={water:[1000,'rgba(56,189,248,.42)'],salt:[1100,'rgba(45,212,191,.42)'],alcohol:[790,'rgba(203,213,225,.25)'],oil:[920,'rgba(234,179,8,.42)'],glycerin:[1260,'rgba(196,181,253,.35)'],custom:[0,'rgba(96,165,250,.42)']};
+    let Fshow=0, coll=0, flowing=false;
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      <rect x="70" y="588" width="170" height="18" rx="4" fill="url(#gBase)" stroke="#6b7280"/><rect x="144" y="10" width="12" height="580" fill="url(#gMetal)"/>
+      <g id="ar-arm"></g>
+      <!-- overflow can -->
+      <rect id="ar-liq" x="${canX0+3}" width="${canX1-canX0-6}" fill="rgba(56,189,248,.42)"/>
+      <path d="M${canX0} 380V${canBot}a6 6 0 0 0 6 6H${canX1-6}a6 6 0 0 0 6-6V380" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".75" stroke-width="2.5"/>
+      <path d="M${canX1} ${yS-6}l48 14v8l-48 -12" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".75" stroke-width="2"/>
+      ${[0,1,2,3,4,5].map(i=>`<line x1="${canX0+4}" x2="${canX0+16}" y1="${600-i*25}" y2="${600-i*25}" stroke="#cbd5e1" stroke-opacity=".5"/>`).join('')}
+      <path id="ar-stream" stroke="rgba(56,189,248,.8)" stroke-width="3" fill="none" stroke-dasharray="5 4"/>
+      <!-- graduated cylinder -->
+      <rect id="ar-cyl" x="${cyX+2}" width="${cyW-4}" fill="rgba(56,189,248,.5)"/>
+      <path d="M${cyX-6} ${cyTop}h${cyW+12}M${cyX} ${cyTop}V${cyBot}h${cyW}V${cyTop}" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".75" stroke-width="2"/>
+      <rect x="${cyX-12}" y="${cyBot}" width="${cyW+24}" height="7" rx="2" fill="#93c5fd" fill-opacity=".35"/>
+      ${Array.from({length:21},(_,i)=>{const y=cyBot-i*10*cyPx;return `<line x1="${cyX}" x2="${cyX+(i%5?8:16)}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="${i%5?.7:1.2}"/>`+(i%5===0?`<text x="${cyX+cyW+6}" y="${y+3}" font-size="9.5" fill="#cbd5e1" font-family="JetBrains Mono,monospace">${i*10}</text>`:'');}).join('')}
+      <text x="${cyX+cyW/2}" y="${cyTop-8}" font-size="10" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono,monospace">mL</text>
+      <!-- reserve beaker -->
+      <path d="M700 500h80l-3 5v95H703v-95z" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".7" stroke-width="2"/><rect id="ar-res" x="704" y="530" width="72" height="70" fill="rgba(56,189,248,.42)"/>
+      <!-- balance + object -->
+      <g id="ar-bal"></g><path id="ar-str" stroke="#e5e7eb" stroke-width="1.6" fill="none"/>
+      <g id="ar-obj"></g>
+      <g id="ar-fb"><line id="ar-fbl" stroke="#4ade80" stroke-width="3.5" marker-end="url(#arr)"/><text id="ar-fbt" font-size="12" fill="#4ade80" font-family="JetBrains Mono,monospace"></text></g>
+      <g id="ar-wl"><line id="ar-wll" stroke="#f87171" stroke-width="3.5" marker-end="url(#arr)"/><text id="ar-wlt" font-size="12" fill="#f87171" font-family="JetBrains Mono,monospace"></text></g>
+      <text id="ar-state" x="385" y="628" text-anchor="middle" font-size="13" font-weight="600" font-family="IBM Plex Sans Arabic,system-ui,sans-serif"></text>
+      ${SV.label('retortStand',150,250,30,200,'r')}
+      ${SV.label('springBalance',400,120,560,90,'r')}
+      ${SV.label('metalObject',400,400,560,250,'r')}
+      ${SV.label('archApp',canX1-10,560,640,470,'r')}
+      ${SV.label('gradCyl',cyX+cyW,400,640,330,'r')}
+      ${SV.label('beaker',740,505,720,410,'r')}
+      ${SV.label('liquid',330,540,30,520,'r')}
+    `);
+    const rhoF=()=>P.fluid==='custom'?P.rho:FL[P.fluid][0];
+    function geom(){
+      const H=P.V/A, W=P.m/1000*g, rf=rhoF(), rhoO=P.m/P.V*1000;
+      const floats = rhoO<rf; const dF = floats? H*rhoO/rf : Infinity;
+      const dReq = Math.min(P.d, 16);
+      let dObj = Math.min(dReq, dF); // object bottom depth
+      const sub=Math.max(0,Math.min(dObj,H)); const Vs=sub*A; const Fb=rf*Vs*1e-6*g;
+      const slack = floats && dReq>dF;
+      const dHook = floats? Math.min(dReq, dF+2) : dReq;
+      return {H,W,rf,rhoO,floats,dObj,dHook,Vs,Fb,slack,Fbal:slack?0:Math.max(0,W-Fb)};
+    }
+    function render(G){
+      const H=G.H*ppc, objBot=yS+G.dObj*ppc, objTop=objBot-H, hookBot=yS+G.dHook*ppc-H; // where object top would be if hung
+      const hookY=hookBot-22, F=Fshow, ext=F*10, yc=hookY-180-ext;
+      // stand arm & clamp
+      document.getElementById('ar-arm').innerHTML=`<rect x="138" y="${yc-12}" width="26" height="22" rx="4" fill="#374151" stroke="#6b7280"/><rect x="156" y="${yc-6}" width="236" height="9" rx="3" fill="url(#gMetalV)"/><circle cx="385" cy="${yc+3}" r="5" fill="#475569"/>`;
+      // spring balance
+      const bx=385, by=yc+10; let s=`<circle cx="${bx}" cy="${by}" r="7" fill="none" stroke="#9ca3af" stroke-width="3"/>
+        <rect x="${bx-20}" y="${by+8}" width="40" height="152" rx="6" fill="#1f2937" stroke="url(#gMetal)" stroke-width="3"/><rect x="${bx-12}" y="${by+18}" width="24" height="124" rx="3" fill="#f1f5f9"/>`;
+      for(let i=0;i<=20;i++){const y=by+22+i*5; s+=`<line x1="${bx-12}" x2="${bx-12+(i%2?6:11)}" y1="${y}" y2="${y}" stroke="#111" stroke-width="${i%2?.7:1.2}"/>`; if(i%2===0) s+=`<text x="${bx+9}" y="${y+3}" font-size="7.5" text-anchor="end" fill="#111" font-family="JetBrains Mono,monospace">${i/2}</text>`;}
+      s+=`<text x="${bx}" y="${by+152}" font-size="8" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono,monospace">N</text>`;
+      s+=`<rect x="${bx-14}" y="${by+20+ext}" width="28" height="4" fill="#ef4444"/><rect x="${bx-2}" y="${by+24+ext}" width="4" height="${160-24}" fill="#9ca3af"/>`;
+      s+=`<path d="M${bx} ${hookY-6}v6a6 6 0 1 1 -6 6" fill="none" stroke="#9ca3af" stroke-width="2.5"/>`;
+      s+=`<rect x="${bx+26}" y="${by+20+ext-9}" width="62" height="18" rx="4" fill="#111827" stroke="#ef4444"/><text x="${bx+57}" y="${by+20+ext+4}" text-anchor="middle" font-size="11" fill="#fecaca" font-family="JetBrains Mono,monospace">${F.toFixed(2)} N</text>`;
+      document.getElementById('ar-bal').innerHTML=s;
+      // string
+      const sy0=hookY+6;
+      SV.at('ar-str',{d: G.slack? `M${bx} ${sy0} Q ${bx+22} ${(sy0+objTop)/2+10} ${bx} ${objTop}` : `M${bx} ${sy0}L${bx} ${objTop}`});
+      // object (metal cylinder)
+      const w=2*Math.sqrt(A/Math.PI)*ppc*1.6; // drawn a bit wider for visibility
+      const col = G.rhoO<1000? '#a16207':'url(#gMetal)';
+      document.getElementById('ar-obj').innerHTML=`<rect x="${bx-w/2}" y="${objTop}" width="${w}" height="${H}" rx="3" fill="${col}" stroke="#e5e7eb" stroke-opacity=".6"/><ellipse cx="${bx}" cy="${objTop}" rx="${w/2}" ry="3" fill="#e5e7eb" opacity=".5"/><circle cx="${bx}" cy="${objTop+4}" r="2.5" fill="#111"/>`;
+      SV.moveLabel('metalObject',bx+w/2,objTop+H/2); SV.moveLabel('springBalance',bx+20,by+60);
+      // liquid in can: level drops if more liquid collected than now displaced
+      const lack=Math.max(0,coll-G.Vs); const level=yS + lack/canA*ppc;
+      SV.at('ar-liq',{y:level,height:Math.max(0,canBot-level),fill:FL[P.fluid][1]}); SV.at('ar-res',{fill:FL[P.fluid][1]});
+      const cyH=Math.max(0,coll*cyPx); SV.at('ar-cyl',{y:cyBot-cyH,height:cyH,fill:FL[P.fluid][1]});
+      SV.at('ar-stream',{d:flowing?`M${canX1+46} ${yS+6} Q ${canX1+60} ${yS+10} ${cyX+cyW/2} ${cyBot-cyH}`:'M0 0'});
+      // force arrows
+      const cx=bx-w/2-26, mid=(objTop+objBot)/2; const fs=18;
+      SV.setLine('ar-wll',cx,mid,cx,mid+Math.max(8,G.W*fs), true); SV.at('ar-wlt',{x:cx-8,y:mid+Math.max(8,G.W*fs)+14,'text-anchor':'end'}).textContent='W='+G.W.toFixed(2)+'N';
+      SV.setLine('ar-fbl',cx-14,mid,cx-14,mid-Math.max(0,G.Fb*fs), G.Fb>0.005); SV.at('ar-fbt',{x:cx-20,y:mid-G.Fb*fs-6,'text-anchor':'end'}).textContent=G.Fb>0.005?'Fb='+G.Fb.toFixed(2)+'N':'';
+      const st=SV.at('ar-state',{});
+      if(G.Vs<=0){st.textContent=L({ar:'الجسم في الهواء',en:'Body in air'}); st.setAttribute('fill','#94a3b8');}
+      else if(G.slack){st.textContent=L({ar:'الجسم يطفو — الخيط مرتخٍ وقراءة الميزان صفر',en:'Body floats — string slack, balance reads zero'}); st.setAttribute('fill','#4ade80');}
+      else if(G.Vs>=P.V-1e-6){st.textContent=L({ar:G.floats?'مغمور كليًا بالقوة (سيطفو إن تُرك)':'مغمور كليًا — سيغوص إن تُرك',en:G.floats?'Fully immersed (would float if released)':'Fully immersed — would sink if released'}); st.setAttribute('fill',G.floats?'#4ade80':'#f87171');}
+      else {st.textContent=L({ar:'مغمور جزئيًا',en:'Partly immersed'}); st.setAttribute('fill','#38bdf8');}
+    }
+    const S={
+      frame(dt,run){
+        if(run){ const mx=Math.min(16,P.V/A+2); let d=P.d+1.5*dt; if(d>=mx){d=mx; api.pause();} api.setParam('d',+d.toFixed(2)); }
+        const G=geom(); Fshow+= (G.Fbal-Fshow)*Math.min(1,dt*8);
+        const target=Math.max(coll,G.Vs); flowing = target-coll>0.05; coll += Math.min(target-coll, 60*dt);
+        S.G=G; render(G);
+      },
+      start(){ const mx=Math.min(16,P.V/A+2); if(P.d>=mx-0.01) { api.setParam('d',0); } },
+      paramChanged(k){ if(k==='fluid'||k==='rho'||k==='V'||k==='m'||k==='*'){ coll=geom().Vs; } },
+      reset(){ api.setParam('d',0); coll=0; Fshow=geom().Fbal; },
+      readings(){ const G=S.G||geom(); return [
+        {l:{ar:'الوزن في الهواء W = mg',en:'Weight in air W = mg'},v:G.W.toFixed(3),u:'N'},{l:{ar:'قراءة الميزان ′W',en:'Balance reading W′'},v:Fshow.toFixed(3),u:'N',hl:1},
+        {l:{ar:'قوة الطفو F_b',en:'Buoyant force F_b'},v:G.Fb.toFixed(3),u:'N',hl:1},{l:{ar:'الحجم المغمور',en:'Submerged volume'},v:G.Vs.toFixed(1),u:'cm³'},
+        {l:{ar:'حجم السائل في المخبار',en:'Liquid in cylinder'},v:coll.toFixed(1),u:'mL'},{l:{ar:'كثافة الجسم ρ_o',en:'Body density ρ_o'},v:G.rhoO.toFixed(0),u:'kg/m³'},
+        {l:{ar:'كثافة السائل ρ_f',en:'Liquid density ρ_f'},v:G.rf.toFixed(0),u:'kg/m³'},{l:{ar:'الحالة',en:'Outcome'},v:G.floats?L({ar:'يطفو',en:'Floats'}):L({ar:'يغوص',en:'Sinks'}),c:G.floats?'#4ade80':'#f87171'}]; },
+      calcs(){ const G=S.G||geom(); return [
+        `W = m·g = ${(P.m/1000).toFixed(3)} × 9.8 = <em>${G.W.toFixed(3)} N</em>`,
+        `F_b = ρ_f·V_sub·g = ${G.rf} × ${(G.Vs*1e-6).toExponential(2)} × 9.8 = <em>${G.Fb.toFixed(3)} N</em>`,
+        `W′ = W − F_b = <em>${Math.max(0,G.W-G.Fb).toFixed(3)} N</em>${G.slack?' <span class="c">(floating → 0)</span>':''}`,
+        `ρ_o = m/V = ${P.m}/${P.V} = <em>${(P.m/P.V).toFixed(2)} g/cm³</em> ${G.floats?'&lt;':'&gt;'} ρ_f = ${(G.rf/1000).toFixed(2)}`]; },
+      record(instant){ const G=geom(); const Wa=G.Fbal; const Vd=G.Vs; // collected (fresh cylinder each reading)
+        return {Vs:G.Vs,W:G.W,Wa,Fb:G.W-Wa,Vd,Wl:G.rf*Vd*1e-6*g,rf:G.rf,full:G.Vs>=P.V-1e-6&&!G.slack}; },
+    };
+    Fshow=geom().Fbal; coll=geom().Vs; S.G=geom(); render(S.G); return S;
+  }
+});
+
+</script>
+<script>
+/* 2. Hooke's Law */
+App.register({
+  id:'hooke', color:'#60a5fa', view:'0 0 900 640',
+  title:{ar:'قانون هوك',en:"Hooke's Law"},
+  desc:{ar:'نابض رأسي على حامل معدني تُعلّق فيه كتل من 20 إلى 100 جرام، ومسطرة لقياس الاستطالة وحساب ثابت النابض.',en:'A vertical spring on a retort stand loaded with 20–100 g masses, with a ruler to measure extension and find the spring constant.'},
+  thumb:`<rect x="30" y="128" width="70" height="7" rx="2" fill="url(#gBase)"/><rect x="48" y="10" width="5" height="120" fill="url(#gMetal)"/><rect x="48" y="16" width="70" height="5" fill="url(#gMetalV)"/>
+    <path d="M110 21v6 l10 4 -20 6 20 6 -20 6 20 6 -20 6 20 6 -10 4v6" fill="none" stroke="#cbd5e1" stroke-width="2"/><path d="M110 82v6" stroke="#9ca3af" stroke-width="2"/>
+    ${[0,1,2,3].map(i=>`<rect x="96" y="${90+i*7}" width="28" height="6" rx="2" fill="url(#gBrass)"/>`).join('')}<rect x="140" y="18" width="16" height="110" fill="#e8d9a8"/><path d="M114 84h26" stroke="#f87171" stroke-width="2"/>`,
+  tools:['retortStand','coilSpring','weightHanger','slottedMasses','ruler','pointer'],
+  objective:{ar:'<p>التحقق من قانون هوك، أي أن استطالة النابض تتناسب طرديًا مع القوة المؤثرة عليه ضمن حد المرونة، وتعيين ثابت النابض k من ميل الخط البياني بين القوة والاستطالة.</p>',
+             en:'<p>Verify Hooke’s law — that a spring’s extension is directly proportional to the applied force within the elastic limit — and determine the spring constant k from the slope of the force–extension graph.</p>'},
+  law:{eqs:['F = k · ΔL','F = m · g ,  ΔL = L − L₀'],
+    note:{ar:'<p>القوة المؤثرة هي وزن الكتل المعلقة. يُحسب ثابت النابض من ميل الخط المستقيم في الرسم البياني (F مقابل ΔL).</p>',en:'<p>The applied force is the weight of the hanging masses. The spring constant equals the slope of the straight line on the F–ΔL graph.</p>'},
+    vars:[['F',{ar:'القوة (الوزن) بالنيوتن N',en:'Force (weight), N'}],['k',{ar:'ثابت النابض N/m',en:'Spring constant, N/m'}],['L₀',{ar:'الطول الأصلي للنابض',en:'Original length'}],['L',{ar:'الطول النهائي بعد التعليق',en:'Final (loaded) length'}],['ΔL',{ar:'الاستطالة بالمتر',en:'Extension, m'}],['g',{ar:'تسارع الجاذبية 9.8 m/s²',en:'Gravitational acceleration 9.8 m/s²'}]]},
+  steps:{ar:['ثبّتي النابض في ذراع الحامل المعدني رأسيًا، وضعي المسطرة بجانبه بحيث يكون صفرها عند نقطة التعليق.','سجّلي الطول الأصلي L₀ للنابض بدون أي حمل من المؤشر على المسطرة.','اختاري كتلة (تشمل حامل الأوزان 10 g) ثم اضغطي «بدء» وانتظري حتى يستقر النابض.','اقرئي الطول النهائي L عند المؤشر واحسبي الاستطالة ΔL = L − L₀.','اضغطي «تسجيل القراءة»، ثم كرري بزيادة الكتلة 10 g في كل مرة حتى 100 g.','ارسمي العلاقة بين F و ΔL، واحسبي ثابت النابض k من الميل.'],
+         en:['Clamp the spring vertically to the stand arm and place the ruler beside it with its zero at the suspension point.','Read the unloaded original length L₀ at the pointer.','Choose a mass (including the 10 g hanger), press “Start” and wait for the spring to settle.','Read the final length L at the pointer and compute ΔL = L − L₀.','Press “Record reading”, then repeat increasing the mass by 10 g each time up to 100 g.','Plot F against ΔL and find k from the slope.']},
+  conclusion:{ar:'<p>الخط البياني بين القوة والاستطالة خط مستقيم يمر بنقطة الأصل، مما يثبت أن الاستطالة تتناسب طرديًا مع القوة (قانون هوك) ضمن حد المرونة. ميل الخط يساوي ثابت النابض k، والنابض الأكثر صلابة له k أكبر واستطالة أقل لنفس الكتلة.</p>',
+              en:'<p>The force–extension graph is a straight line through the origin, confirming that extension is directly proportional to force (Hooke’s law) within the elastic limit. The slope equals the spring constant k; a stiffer spring has a larger k and stretches less for the same mass.</p>'},
+  quiz:[
+    {q:{ar:'إذا ضاعفنا الكتلة المعلقة في النابض (ضمن حد المرونة)، فإن الاستطالة:',en:'If the hanging mass is doubled (within the elastic limit), the extension:'},o:{ar:['تبقى ثابتة','تتضاعف','تقل للنصف','تزيد أربع مرات'],en:['stays the same','doubles','halves','quadruples']},a:1,e:{ar:'لأن ΔL = mg/k، فالاستطالة تتناسب طرديًا مع الكتلة.',en:'Since ΔL = mg/k, the extension is directly proportional to mass.'}},
+    {q:{ar:'وحدة ثابت النابض k هي:',en:'The unit of the spring constant k is:'},o:{ar:['N·m','N/m','kg/m','J'],en:['N·m','N/m','kg/m','J']},a:1,e:{ar:'k = F/ΔL أي نيوتن لكل متر.',en:'k = F/ΔL, i.e. newtons per metre.'}},
+    {q:{ar:'ماذا يمثل ميل الخط البياني (F على المحور الرأسي، ΔL على الأفقي)؟',en:'What does the slope of the graph (F vertical, ΔL horizontal) represent?'},o:{ar:['الكتلة','تسارع الجاذبية','ثابت النابض k','الطول الأصلي'],en:['mass','gravitational acceleration','spring constant k','original length']},a:2,e:{ar:'الميل = ΔF/ΔL = k.',en:'Slope = ΔF/ΔL = k.'}},
+    {q:{ar:'كتلة 50 g علقت في نابض ثابته 20 N/m. الاستطالة تقريبًا:',en:'A 50 g mass hangs on a 20 N/m spring. The extension is about:'},o:{ar:['2.45 cm','4.9 cm','0.245 cm','24.5 cm'],en:['2.45 cm','4.9 cm','0.245 cm','24.5 cm']},a:0,e:{ar:'ΔL = 0.05×9.8/20 = 0.0245 m = 2.45 cm.',en:'ΔL = 0.05×9.8/20 = 0.0245 m = 2.45 cm.'}},
+  ],
+  controls:[
+    {key:'spring',type:'seg',label:{ar:'النابض المستخدم',en:'Spring used'},value:'A',options:[{v:'A',l:{ar:'نابض A',en:'Spring A'}},{v:'B',l:{ar:'نابض B',en:'Spring B'}},{v:'C',l:{ar:'نابض C',en:'Spring C'}}]},
+    {key:'m',type:'seg',label:{ar:'الكتلة المعلقة (مع الحامل)',en:'Hanging mass (incl. hanger)'},value:50,options:[20,30,40,50,60,70,80,90,100].map(v=>({v,l:v+''})),fmt:v=>v+' g'},
+    {type:'note',text:{ar:'حامل الأوزان = 10 g، وكل قرص مشقوق = 10 g. غيّري الكتلة وراقبي النابض يهتز ثم يستقر.',en:'Hanger = 10 g, each slotted disc = 10 g. Change the mass and watch the spring oscillate then settle.'}},
+  ],
+  table:[{k:'m',l:{ar:'الكتلة m',en:'Mass m'},u:'g',d:0},{k:'F',l:{ar:'القوة F',en:'Force F'},u:'N',d:3},{k:'L',l:{ar:'الطول L',en:'Length L'},u:'cm',d:1},{k:'dL',l:{ar:'الاستطالة ΔL',en:'Extension ΔL'},u:'cm',d:1},{k:'k',l:{ar:'k = F/ΔL',en:'k = F/ΔL'},u:'N/m',d:2}],
+  series:()=>[20,30,40,50,60,70,80,90,100].map(m=>({m})),
+  chart(rows){ return {xLabel:{ar:'الاستطالة ΔL (m)',en:'Extension ΔL (m)'},yLabel:{ar:'القوة F (N)',en:'Force F (N)'},sub:{ar:'الميل = k',en:'slope = k'},
+    series:[{name:{ar:'القراءات',en:'Readings'},color:'#60a5fa',fit:true,points:rows.map(r=>({x:r.dL/100,y:r.F}))}]}; },
+  results(rows,P){
+    if(rows.length<2) return null; const f=linFit(rows.map(r=>({x:r.dL/100,y:r.F}))); const kT={A:10,B:20,C:40}[rows[rows.length-1].spring||P.spring];
+    const avg=rows.reduce((s,r)=>s+r.k,0)/rows.length;
+    return [{l:{ar:'ثابت النابض من الميل',en:'k from slope'},v:fx(f.m,2)+' N/m'},{l:{ar:'متوسط k من الجدول',en:'Mean k from table'},v:fx(avg,2)+' N/m'},{l:{ar:'معامل الارتباط R²',en:'Linearity R²'},v:fx(f.r2,4)},
+      {l:{ar:'القيمة المرجعية للنابض',en:'Reference value of spring'},v:kT+' N/m'},{l:UI.error,v:fx(Math.abs(f.m-kT)/kT*100,2)+' %'}];
+  },
+  create(api){
+    const {svg,P}=api; const K={A:10,B:20,C:40}; const L0=15, ppc=13, yTop=86, sx=460, rx=540;
+    let x=0, v=0; // extension (m), velocity
+    svg.insertAdjacentHTML('beforeend', `
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      ${SV.stand(170,588,30,sx)}
+      <rect x="${sx-10}" y="${yTop-24}" width="20" height="14" rx="3" fill="#475569"/><path d="M${sx} ${yTop-10}v10" stroke="#cbd5e1" stroke-width="3"/>
+      ${SV.vRuler(rx,yTop,ppc,35,5,'r',1,40)}
+      <rect x="${rx+4}" y="${yTop-28}" width="40" height="16" fill="#334155"/><text x="${rx+24}" y="${yTop-16}" font-size="10" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono,monospace">cm</text>
+      <path id="hk-spring" fill="none" stroke="#d1d5db" stroke-width="3" stroke-linejoin="round"/>
+      <path id="hk-spring2" fill="none" stroke="#6b7280" stroke-width="2" opacity=".7"/>
+      <g id="hk-load"></g>
+      <g id="hk-ptr"><line id="hk-pl" stroke="#f87171" stroke-width="2.5"/><path id="hk-pa" fill="#f87171"/></g>
+      <g id="hk-tag"><rect id="hk-tr" rx="5" fill="#111827" stroke="#f87171" width="88" height="22"/><text id="hk-tt" font-size="12" fill="#fecaca" font-family="JetBrains Mono,monospace" text-anchor="middle"></text></g>
+      <g transform="translate(700,120)"><text font-size="12" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">L₀ =</text><text id="hk-l0" x="34" font-size="12" fill="#e7edf4" font-family="JetBrains Mono,monospace">${L0.toFixed(1)} cm</text></g>
+      <line id="hk-l0line" x1="${sx-60}" x2="${rx}" y1="${yTop+L0*ppc}" y2="${yTop+L0*ppc}" stroke="#a78bfa" stroke-dasharray="4 4" opacity=".7"/>
+      <text x="${sx-64}" y="${yTop+L0*ppc+4}" font-size="11" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace">L₀</text>
+      <g id="hk-dim"><line id="hk-d1" stroke="#2dd4bf" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/><text id="hk-dt" font-size="12" fill="#5eead4" font-family="JetBrains Mono,monospace"></text></g>
+      ${SV.label('retortStand',176,350,40,300,'r')}
+      ${SV.label('coilSpring',sx+14,200,640,220,'r')}
+      ${SV.label('ruler',rx+40,500,640,520,'r')}
+      ${SV.label('pointer',rx-4,300,640,380,'r')}
+      ${SV.label('weightHanger',sx-14,450,300,470,'l')}
+      ${SV.label('slottedMasses',sx-30,500,300,540,'l')}
+    `);
+    const kNow=()=>K[P.spring], mNow=()=>P.m/1000;
+    function springPath(yA,yB){ // coil drawn as alternating front/back strokes
+      const n=16, top=yA+14, bot=yB-14, w=17; let f=`M${sx} ${yA}L${sx} ${top}`, b='';
+      for(let i=0;i<n;i++){const y0=top+(bot-top)*i/n, y1=top+(bot-top)*(i+.5)/n, y2=top+(bot-top)*(i+1)/n;
+        f+=` L${sx+w} ${y0+(y1-y0)*.5} L${sx-w} ${y1+(y2-y1)*.5}`; b+=`M${sx-w} ${y1+(y2-y1)*.5} L${sx+w} ${y2+(y2-y1)*0.1}`;}
+      f+=` L${sx} ${bot} L${sx} ${yB}`; return [f,b];
+    }
+    function drawLoad(yB){
+      const n=Math.round((P.m-10)/10); let s=`<path d="M${sx} ${yB} v8 a7 7 0 1 1 -7 -7" fill="none" stroke="#9ca3af" stroke-width="3"/>`;
+      const hy=yB+15; s+=`<rect x="${sx-2}" y="${hy}" width="4" height="${12+n*8+4}" fill="#9ca3af"/>`;
+      for(let i=0;i<n;i++){const y=hy+12+i*8; s+=`<rect x="${sx-26}" y="${y}" width="52" height="7" rx="3" fill="url(#gBrass)" stroke="#78350f" stroke-width=".6"/>`;}
+      const by=hy+12+n*8+4; s+=`<ellipse cx="${sx}" cy="${by+3}" rx="28" ry="5" fill="#6b7280" stroke="#9ca3af"/>`;
+      s+=`<text x="${sx+36}" y="${hy+20}" font-size="11" fill="#fcd34d" font-family="JetBrains Mono,monospace">${P.m} g</text>`;
+      document.getElementById('hk-load').innerHTML=s; SV.moveLabel('weightHanger',sx-3,hy+6); SV.moveLabel('slottedMasses',sx-26,hy+14+Math.max(0,n-1)*4);
+    }
+    function render(){
+      const Lcm=L0+x*100, yB=yTop+Lcm*ppc; const [f,b]=springPath(yTop,yB);
+      SV.at('hk-spring',{d:f}); SV.at('hk-spring2',{d:b}); drawLoad(yB);
+      SV.setLine('hk-pl',sx,yB,rx-2,yB); SV.at('hk-pa',{d:`M${rx-2} ${yB}l-10 -5v10z`});
+      SV.at('hk-tr',{x:rx+50,y:yB-11}); SV.at('hk-tt',{x:rx+94,y:yB+4}).textContent=Lcm.toFixed(1)+' cm';
+      const yl=yTop+L0*ppc; SV.setLine('hk-d1',sx-48,yl,sx-48,yB, (yB-yl)>8); SV.at('hk-dt',{x:sx-120,y:(yl+yB)/2+4}).textContent='ΔL='+(x*100).toFixed(1);
+      SV.moveLabel('coilSpring',sx+14,(yTop+yB)/2); SV.moveLabel('pointer',rx-14,yB);
+    }
+    const S={
+      frame(dt,run){ if(run){ const k=kNow(), m=mNow(), b=2*0.05*Math.sqrt(k*m); const n=8, h=dt/n; for(let i=0;i<n;i++){ const a=(m*g-k*x-b*v)/m; v+=a*h; x+=v*h; } } render(); },
+      paramChanged(){ api.play(); },
+      reset(){ x=0; v=0; render(); },
+      start(){},
+      settled:()=>Math.abs(v)<0.004 && Math.abs(x-mNow()*g/kNow())<0.0006,
+      readings(){ const F=mNow()*g, Lc=L0+x*100, dL=x*100, st=S.settled();
+        return [{l:{ar:'الطول الأصلي L₀',en:'Original length L₀'},v:L0.toFixed(1),u:'cm'},{l:{ar:'الطول النهائي L',en:'Final length L'},v:Lc.toFixed(1),u:'cm'},
+          {l:{ar:'الاستطالة ΔL',en:'Extension ΔL'},v:dL.toFixed(1),u:'cm',hl:1},{l:{ar:'قوة الوزن F = mg',en:'Weight F = mg'},v:F.toFixed(3),u:'N'},
+          {l:{ar:'ثابت النابض k = F/ΔL',en:'Spring constant k = F/ΔL'},v:dL>0.05?(F/(dL/100)).toFixed(2):'—',u:'N/m',hl:1},
+          {l:{ar:'حالة النابض',en:'Spring state'},v:st?L({ar:'مستقر',en:'Steady'}):L({ar:'يهتز…',en:'Oscillating…'}),c:st?'#4ade80':'#f5b54a'}]; },
+      calcs(){ const m=mNow(), F=m*g, dL=x; return [`F = m·g = ${m.toFixed(3)} × 9.8 = <em>${F.toFixed(3)} N</em>`,`ΔL = L − L₀ = ${(L0+dL*100).toFixed(1)} − ${L0.toFixed(1)} = <em>${(dL*100).toFixed(1)} cm</em>`,`k = F / ΔL = ${F.toFixed(3)} / ${dL.toFixed(4)} = <em>${dL>5e-4?(F/dL).toFixed(2):'—'} N/m</em>`]; },
+      record(instant){ const m=mNow(), xe=m*g/kNow(); const Lr=Math.round((L0+xe*100)*10)/10; // read to nearest mm
+        if(!instant && !S.settled()){ /* reading taken at the steady pointer position */ }
+        const dL=Lr-L0, F=m*g; return {m:P.m,F,L:Lr,dL,k:F/(dL/100),spring:P.spring}; },
+    };
+    render(); return S;
+  }
+});
+
+</script>
+<script>
+/* 3. Viscosity – falling-ball (Stokes) viscometer */
+App.register({
+  id:'viscosity', color:'#eab308', view:'0 0 900 640',
+  title:{ar:'اللزوجة',en:'Viscosity'},
+  desc:{ar:'جهاز سقوط الكرة: كرة فولاذية تسقط في أنبوب زجاجي مملوء بسائل لزج، نقيس زمن مرورها بين علامتين لحساب معامل اللزوجة بقانون ستوكس.',en:'Falling-ball viscometer: a steel ball falls through a glass tube of viscous liquid; timing it between two marks gives the viscosity via Stokes’ law.'},
+  thumb:`<rect x="70" y="128" width="60" height="7" rx="2" fill="url(#gBase)"/><rect x="88" y="8" width="24" height="122" rx="3" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".6"/><rect x="90" y="18" width="20" height="110" fill="rgba(234,179,8,.35)"/>
+    <rect x="86" y="40" width="28" height="3" fill="#ef4444"/><rect x="86" y="105" width="28" height="3" fill="#ef4444"/><circle cx="100" cy="70" r="5" fill="url(#gBall)"/><rect x="60" y="12" width="14" height="116" fill="#e8d9a8"/>
+    <circle cx="155" cy="50" r="18" fill="#111827" stroke="#9ca3af" stroke-width="3"/><line x1="155" y1="50" x2="161" y2="38" stroke="#ef4444" stroke-width="2"/>`,
+  tools:['viscometer','glassTube','metalBall','viscousLiquid','stopwatch','ruler','balance'],
+  objective:{ar:'<p>تعيين معامل اللزوجة η لسائل لزج بطريقة سقوط الكرة (طريقة ستوكس)، وذلك بقياس السرعة الحدية لكرات معدنية مختلفة الأقطار أثناء سقوطها خلال السائل.</p>',en:'<p>Determine the coefficient of viscosity η of a viscous liquid by the falling-ball (Stokes) method, by measuring the terminal velocity of steel balls of different radii falling through it.</p>'},
+  law:{eqs:['η = 2 r² (ρ_s − ρ_l) g / (9 v)','v = d / t'],
+    note:{ar:'<p>تتسارع الكرة في البداية ثم تصل إلى سرعة حدية ثابتة عندما تتوازن قوة الوزن مع قوة الطفو وقوة الاحتكاك اللزج (6πηrv). لذلك تُوضع العلامة العليا بعيدًا عن سطح السائل. القانون صالح عندما يكون عدد رينولدز صغيرًا (Re &lt; 1).</p>',en:'<p>The ball accelerates at first, then reaches a constant terminal velocity when weight balances buoyancy plus viscous drag (6πηrv) — which is why the upper mark is placed well below the surface. The law holds for small Reynolds number (Re &lt; 1).</p>'},
+    vars:[['η',{ar:'معامل اللزوجة Pa·s',en:'Viscosity, Pa·s'}],['r',{ar:'نصف قطر الكرة m',en:'Ball radius, m'}],['ρ_s , ρ_l',{ar:'كثافة الكرة والسائل kg/m³',en:'Ball and liquid densities, kg/m³'}],['v',{ar:'السرعة الحدية m/s',en:'Terminal velocity, m/s'}],['d , t',{ar:'المسافة بين العلامتين والزمن',en:'Distance between marks and time'}]]},
+  steps:{ar:['قيسي كتلة الكرة بالميزان ونصف قطرها، واحسبي كثافتها (الفولاذ ≈ 7800 kg/m³).','املئي الأنبوب الزجاجي بالسائل اللزج، وحددي علامتين A و B بينهما مسافة d بعيدًا عن السطح.','اضغطي «بدء» لإسقاط الكرة من مركز سطح السائل.','تبدأ ساعة الإيقاف عند مرور الكرة بالعلامة A وتتوقف عند العلامة B؛ سجّلي الزمن t.','احسبي السرعة الحدية v = d/t ثم معامل اللزوجة η.','كرري التجربة لكرات بأنصاف أقطار مختلفة، وارسمي v مقابل r² وأوجدي η من الميل.'],
+         en:['Weigh the ball on the balance and measure its radius; compute its density (steel ≈ 7800 kg/m³).','Fill the glass tube with the viscous liquid and set marks A and B a distance d apart, well below the surface.','Press “Start” to drop the ball at the centre of the liquid surface.','The stopwatch starts as the ball passes mark A and stops at mark B; record the time t.','Compute the terminal velocity v = d/t and then the viscosity η.','Repeat for balls of different radii, plot v against r² and find η from the slope.']},
+  conclusion:{ar:'<p>تصل الكرة إلى سرعة حدية ثابتة تتناسب طرديًا مع مربع نصف قطرها وعكسيًا مع لزوجة السائل. الخط البياني بين v و r² مستقيم، ومن ميله نحسب معامل اللزوجة. كلما زادت لزوجة السائل قلّت سرعة سقوط الكرة وزاد الزمن.</p>',en:'<p>The ball reaches a constant terminal velocity proportional to the square of its radius and inversely proportional to the liquid’s viscosity. The v–r² graph is a straight line whose slope gives η. The more viscous the liquid, the slower the ball falls.</p>'},
+  quiz:[
+    {q:{ar:'لماذا توضع العلامة العليا A على بعد من سطح السائل؟',en:'Why is the upper mark A placed some distance below the surface?'},o:{ar:['لتقليل الطفو','لكي تصل الكرة للسرعة الحدية قبل بدء القياس','لزيادة اللزوجة','لا يوجد سبب'],en:['to reduce buoyancy','so the ball reaches terminal velocity before timing starts','to increase viscosity','no reason']},a:1,e:{ar:'قانون ستوكس يُطبّق عند السرعة الحدية الثابتة.',en:'Stokes’ law applies at constant terminal velocity.'}},
+    {q:{ar:'إذا ضاعفنا نصف قطر الكرة فإن السرعة الحدية:',en:'If the ball radius is doubled, the terminal velocity:'},o:{ar:['تتضاعف','تزيد 4 مرات','تقل للنصف','لا تتغير'],en:['doubles','increases 4×','halves','is unchanged']},a:1,e:{ar:'v ∝ r²، إذن (2)² = 4.',en:'v ∝ r², so (2)² = 4.'}},
+    {q:{ar:'وحدة معامل اللزوجة في النظام الدولي:',en:'The SI unit of viscosity is:'},o:{ar:['N/m','Pa·s','kg/m³','m/s'],en:['N/m','Pa·s','kg/m³','m/s']},a:1,e:{ar:'Pa·s = N·s/m².',en:'Pa·s = N·s/m².'}},
+    {q:{ar:'عند السرعة الحدية تكون محصلة القوى على الكرة:',en:'At terminal velocity the net force on the ball is:'},o:{ar:['أكبر من الوزن','صفرًا','تساوي قوة الطفو','تساوي الوزن'],en:['greater than weight','zero','equal to buoyancy','equal to weight']},a:1,e:{ar:'الوزن = الطفو + الاحتكاك اللزج، فالتسارع صفر.',en:'Weight = buoyancy + drag, so acceleration is zero.'}},
+  ],
+  controls:[
+    {key:'liq',type:'select',label:{ar:'نوع السائل',en:'Liquid'},value:'glycerin',options:[
+      {v:'glycerin',l:{ar:'جلسرين (η=1.41 Pa·s)',en:'Glycerin (η=1.41 Pa·s)'}},{v:'castor',l:{ar:'زيت الخروع (η=0.99 Pa·s)',en:'Castor oil (η=0.99 Pa·s)'}},{v:'motor',l:{ar:'زيت محرك SAE 40 (η=0.32 Pa·s)',en:'Motor oil SAE 40 (η=0.32 Pa·s)'}},{v:'honey',l:{ar:'عسل (η=10 Pa·s)',en:'Honey (η=10 Pa·s)'}},{v:'custom',l:{ar:'سائل بلزوجة مخصصة',en:'Custom viscosity'}}]},
+    {key:'eta',type:'range',label:{ar:'اللزوجة المخصصة η',en:'Custom viscosity η'},min:0.1,max:12,step:0.05,value:2,unit:'Pa·s',dec:2,dis:P=>P.liq!=='custom'},
+    {key:'r',type:'range',label:{ar:'نصف قطر الكرة r',en:'Ball radius r'},min:0.5,max:5,step:0.25,value:2,unit:'mm',dec:2},
+    {key:'dist',type:'range',label:{ar:'المسافة بين العلامتين d',en:'Distance between marks d'},min:20,max:50,step:5,value:40,unit:'cm'},
+    {key:'spd',type:'seg',label:{ar:'سرعة عرض المحاكاة',en:'Playback speed'},value:1,options:[{v:1,l:'×1'},{v:5,l:'×5'},{v:20,l:'×20'},{v:100,l:'×100'}]},
+  ],
+  table:[{k:'r',l:{ar:'نصف القطر r',en:'Radius r'},u:'mm',d:2},{k:'r2',l:{ar:'r²',en:'r²'},u:'mm²',d:3},{k:'t',l:{ar:'الزمن t',en:'Time t'},u:'s',d:2},{k:'v',l:{ar:'السرعة v',en:'Velocity v'},u:'cm/s',d:3},{k:'eta',l:{ar:'اللزوجة η',en:'Viscosity η'},u:'Pa·s',d:3},{k:'Re',l:{ar:'رينولدز Re',en:'Reynolds Re'},u:'',d:3}],
+  series:()=>[1,1.5,2,2.5,3].map(r=>({r})),
+  chart(rows){ return {xLabel:{ar:'r² (mm²)',en:'r² (mm²)'},yLabel:{ar:'السرعة الحدية v (cm/s)',en:'Terminal velocity v (cm/s)'},sub:{ar:'الميل = 2(ρs−ρl)g/9η',en:'slope = 2(ρs−ρl)g/9η'},
+    series:[{name:{ar:'القراءات',en:'Readings'},color:'#eab308',fit:true,points:rows.map(r=>({x:r.r2,y:r.v}))}]}; },
+  results(rows){
+    if(rows.length<2) return null; const f=linFit(rows.map(r=>({x:r.r2*1e-6,y:r.v/100}))); const last=rows[rows.length-1];
+    const etaS=2*(7800-last.rl)*9.8/(9*f.m); const avg=rows.reduce((s,r)=>s+r.eta,0)/rows.length;
+    return [{l:{ar:'η من ميل الخط البياني',en:'η from graph slope'},v:fx(etaS,3)+' Pa·s'},{l:{ar:'متوسط η من الجدول',en:'Mean η from table'},v:fx(avg,3)+' Pa·s'},{l:{ar:'القيمة المرجعية',en:'Reference value'},v:fx(last.et,3)+' Pa·s'},{l:UI.error,v:fx(Math.abs(etaS-last.et)/last.et*100,2)+' %'},{l:{ar:'أكبر عدد رينولدز',en:'Largest Reynolds number'},v:fx(Math.max(...rows.map(r=>r.Re)),3)+(Math.max(...rows.map(r=>r.Re))>1?(App.lang==='ar'?' ⚠ خارج حدود ستوكس':' ⚠ beyond Stokes regime'):'')}];
+  },
+  create(api){
+    const {svg,P}=api; const LQ={glycerin:[1260,1.41,'rgba(186,230,253,.30)'],castor:[960,0.99,'rgba(250,204,21,.32)'],motor:[875,0.32,'rgba(180,83,9,.45)'],honey:[1420,10,'rgba(217,119,6,.55)'],custom:[1260,0,'rgba(167,139,250,.3)']};
+    const rhoS=7800, ppc=7.4, tx=330, tw=70, yLiq=78, yBot=598, markA=12; // cm below surface
+    let y=0, v=0, t=0, sw=0, swOn=false, swDone=false, inside=false, dropped=false, vmax=0;
+    const eta=()=>P.liq==='custom'?P.eta:LQ[P.liq][1], rhoL=()=>LQ[P.liq][0];
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      <rect x="${tx-90}" y="588" width="180" height="18" rx="4" fill="url(#gBase)" stroke="#6b7280"/>
+      <rect x="${tx-tw/2-10}" y="580" width="${tw+20}" height="12" rx="3" fill="#374151"/>
+      <rect id="vs-liq" x="${tx-tw/2+4}" y="${yLiq}" width="${tw-8}" height="${yBot-yLiq}" fill="rgba(226,232,240,.22)"/>
+      <rect x="${tx-tw/2}" y="44" width="${tw}" height="${yBot-40}" rx="6" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".7" stroke-width="2.5"/>
+      <ellipse cx="${tx}" cy="44" rx="${tw/2}" ry="5" fill="none" stroke="#93c5fd" stroke-opacity=".7" stroke-width="2"/>
+      <line x1="${tx-tw/2+4}" x2="${tx+tw/2-4}" y1="${yLiq}" y2="${yLiq}" stroke="#e2e8f0" stroke-opacity=".5"/>
+      <rect x="${tx-tw/2+8}" y="50" width="6" height="${yBot-60}" rx="3" fill="#fff" opacity=".07"/>
+      <g id="vs-mA"></g><g id="vs-mB"></g>
+      ${SV.vRuler(tx-tw/2-12,yLiq,ppc,70,10,'l',1,40)}
+      <circle id="vs-ball" cx="${tx}" cy="${yLiq}" r="6" fill="url(#gBall)" filter="url(#shadow)"/>
+      <g id="vs-tw"><path d="M${tx-14} 20 l10 34 M${tx+14} 20 l-10 34" stroke="#9ca3af" stroke-width="3" fill="none"/></g>
+      <g id="vs-varrow"><line id="vs-va" stroke="#2dd4bf" stroke-width="2.5" marker-end="url(#arr)"/><text id="vs-vt" font-size="12" fill="#5eead4" font-family="JetBrains Mono,monospace"></text></g>
+      ${SV.stopwatch(640,150,'vs-sw',1.15)}
+      <g transform="translate(560,470)"><rect x="0" y="40" width="200" height="56" rx="8" fill="#1f2937" stroke="url(#gMetal)" stroke-width="3"/><rect x="18" y="52" width="98" height="30" rx="4" fill="#022c22" stroke="#065f46"/>
+        <text id="vs-bal" x="108" y="73" text-anchor="end" font-size="15" fill="#4ade80" font-family="JetBrains Mono,monospace">0.000 g</text><circle cx="150" cy="67" r="7" fill="#374151"/><circle cx="176" cy="67" r="7" fill="#374151"/>
+        <rect x="20" y="28" width="160" height="12" rx="3" fill="url(#gMetalV)"/><circle id="vs-ball2" cx="100" cy="22" r="6" fill="url(#gBall)"/></g>
+      <g transform="translate(560,300)"><rect width="230" height="110" rx="10" fill="rgba(10,14,20,.85)" stroke="#2f3b4d"/>
+        <text x="12" y="22" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'v (cm/s) مقابل الزمن',en:'v (cm/s) vs time'})}</text><polyline id="vs-vt-plot" fill="none" stroke="#eab308" stroke-width="2"/><line x1="12" y1="98" x2="220" y2="98" stroke="#3a4757"/><line x1="12" y1="30" x2="12" y2="98" stroke="#3a4757"/><line id="vs-vterm" x1="12" x2="220" stroke="#a78bfa" stroke-dasharray="4 3"/></g>
+      ${SV.label('viscometer',tx+tw/2,300,440,250,'r')}
+      ${SV.label('glassTube',tx+tw/2,110,440,90,'r')}
+      ${SV.label('metalBall',tx+6,yLiq,440,170,'r')}
+      ${SV.label('viscousLiquid',tx+10,480,440,500,'r')}
+      ${SV.label('ruler',tx-tw/2-40,560,40,540,'r')}
+      ${SV.label('stopwatch',600,120,820,40,'l')}
+      ${SV.label('balance',580,535,500,615,'l')}
+    `);
+    let trace=[];
+    function marks(){ const yA=yLiq+markA*ppc, yB=yA+P.dist*ppc;
+      const m=(id,yy,n)=>{document.getElementById(id).innerHTML=`<rect x="${tx-tw/2-4}" y="${yy-3}" width="${tw+8}" height="6" rx="2" fill="#dc2626"/><text x="${tx+tw/2+10}" y="${yy+4}" font-size="13" font-weight="700" fill="#f87171" font-family="JetBrains Mono,monospace">${n}</text>`;};
+      m('vs-mA',yA,'A'); m('vs-mB',yB,'B'); return [yA,yB]; }
+    function stepV(vv,h){ // semi-implicit step: buoyancy-corrected gravity + Stokes drag with Schiller–Naumann correction (stable for any h)
+      const r=P.r/1000, Vb=4/3*Math.PI*r**3, m=rhoS*Vb, e=eta(), rl=rhoL();
+      const Re=rl*Math.abs(vv)*2*r/e; const c=6*Math.PI*e*r*(1+0.15*Math.pow(Re,0.687))/m; const ag=(rhoS-rl)*Vb*g/m;
+      return (vv+h*ag)/(1+h*c);
+    }
+    function vTerm(){ const r=P.r/1000; return 2*r*r*(rhoS-rhoL())*g/(9*eta()); }
+    function simulateRun(){ // fast numeric run for an instant reading
+      let yy=0,vv=0,tt=0,ta=null; const dA=markA/100, dB=(markA+P.dist)/100; const tEst=dB/Math.max(vTerm(),1e-9); const h=tEst/40000;
+      for(let i=0;i<400000;i++){ vv=stepV(vv,h); yy+=vv*h; tt+=h; if(ta===null&&yy>=dA) ta=tt; if(yy>=dB) return tt-ta; } return NaN; }
+    function render(){
+      const [yA,yB]=marks(); const by=yLiq+y*100*ppc; const rd=3+P.r*1.4;
+      SV.at('vs-ball',{cy:dropped?by:yLiq-rd-2,r:rd}); SV.at('vs-ball2',{r:rd}); SV.moveLabel('metalBall',tx+rd,dropped?by:yLiq-rd-2);
+      document.getElementById('vs-tw').style.display=dropped?'none':'';
+      SV.at('vs-liq',{fill:LQ[P.liq][2]});
+      const mass=rhoS*4/3*Math.PI*(P.r/1000)**3*1000; SV.txt('vs-bal',mass.toFixed(3)+' g');
+      SV.setStopwatch('vs-sw',sw);
+      const show=dropped&&v>1e-5; SV.setLine('vs-va',tx+rd+16,by,tx+rd+16,by+Math.min(60,10+v*400),show); SV.at('vs-vt',{x:tx+rd+24,y:by+20}).textContent=show?(v*100).toFixed(2)+' cm/s':'';
+      // v–t mini plot
+      const vt=vTerm(), vm=Math.max(vt*1.15,1e-6), tm=Math.max(trace.length?trace[trace.length-1][0]:1, 1);
+      SV.at('vs-vt-plot',{points:trace.map(p=>`${12+p[0]/tm*208},${98-p[1]/vm*64}`).join(' ')}); SV.at('vs-vterm',{y1:98-vt/vm*64,y2:98-vt/vm*64});
+    }
+    const S={
+      frame(dt,run){
+        if(run){ if(!dropped){dropped=true;}
+          const sim=dt*P.spd, n=Math.max(1,Math.ceil(sim/0.001)), h=sim/n; const dA=markA/100, dB=(markA+P.dist)/100, end=(yBot-yLiq-10)/ppc/100;
+          for(let i=0;i<n;i++){ v=stepV(v,h); y+=v*h; t+=h;
+            if(!swOn&&!swDone&&y>=dA){swOn=true;} if(swOn) sw+=h; if(swOn&&y>=dB){swOn=false;swDone=true;}
+            if(y>=end){y=end;v=0;api.pause();break;} }
+          if(!trace.length||t-trace[trace.length-1][0]>0.02*P.spd) trace.push([t,v]);
+        }
+        render();
+      },
+      start(){ if(y>0.01 && v===0){ S.reset(); } dropped=true; },
+      paramChanged(k){ if(k==='dist'||k==='spd') return; if(!App.running) S.reset(); },
+      reset(){ y=0;v=0;t=0;sw=0;swOn=false;swDone=false;dropped=false;trace=[]; render(); },
+      readings(){ const vt=vTerm(), r=P.r/1000; const Re=rhoL()*v*2*r/eta(); const vm=swDone?(P.dist/100)/sw:null;
+        return [{l:{ar:'زمن ساعة الإيقاف t',en:'Stopwatch t'},v:sw.toFixed(2),u:'s',hl:1},{l:{ar:'السرعة اللحظية',en:'Instant speed'},v:(v*100).toFixed(3),u:'cm/s'},
+          {l:{ar:'السرعة المقاسة v = d/t',en:'Measured v = d/t'},v:vm?(vm*100).toFixed(3):'—',u:'cm/s',hl:1},{l:{ar:'η المحسوبة',en:'Computed η'},v:vm?(2*r*r*(rhoS-rhoL())*g/(9*vm)).toFixed(3):'—',u:'Pa·s',hl:1},
+          {l:{ar:'المسافة المقطوعة',en:'Distance fallen'},v:(y*100).toFixed(1),u:'cm'},{l:{ar:'عدد رينولدز Re',en:'Reynolds Re'},v:Re.toFixed(3),u:'',c:Re>1?'#f87171':'#4ade80'},
+          {l:{ar:'كثافة السائل ρ_l',en:'Liquid density ρ_l'},v:rhoL(),u:'kg/m³'},{l:{ar:'كتلة الكرة',en:'Ball mass'},v:(rhoS*4/3*Math.PI*r**3*1000).toFixed(3),u:'g'}]; },
+      calcs(){ const r=P.r/1000, vm=swDone?(P.dist/100)/sw:null; return [
+        `v = d/t = ${(P.dist/100).toFixed(2)} / ${sw.toFixed(2)} = <em>${vm?vm.toFixed(5):'—'} m/s</em>`,
+        `η = 2r²(ρs−ρl)g / 9v = 2×(${r.toExponential(2)})²×(${rhoS}−${rhoL()})×9.8 / (9×${vm?vm.toFixed(5):'v'})`,
+        `η = <em>${vm?(2*r*r*(rhoS-rhoL())*g/(9*vm)).toFixed(3):'—'} Pa·s</em> <span class="c">(${L({ar:'المرجعية',en:'ref.'})} ${eta()})</span>`,
+        `v_terminal (Stokes) = <em>${(vTerm()*100).toFixed(3)} cm/s</em>`]; },
+      record(instant){ let tt = (!instant && swDone)? sw : simulateRun(); tt=Math.round(tt*100)/100; const v=(P.dist/100)/tt, r=P.r/1000;
+        return {r:P.r,r2:P.r*P.r,t:tt,v:v*100,eta:2*r*r*(rhoS-rhoL())*g/(9*v),Re:rhoL()*v*2*r/eta(),rl:rhoL(),et:eta()}; },
+    };
+    render(); return S;
+  }
+});
+
+</script>
+<script>
+/* 4. Simple Pendulum */
+App.register({
+  id:'pendulum', color:'#f59e0b', view:'0 0 900 640',
+  title:{ar:'البندول البسيط',en:'Simple Pendulum'},
+  desc:{ar:'كرة بندول معلقة بخيط في حامل معدني، مع منقلة لقياس زاوية الإزاحة ومسطرة مترية وساعة إيقاف لقياس الزمن الدوري وحساب g.',en:'A bob on a string from a retort stand, with a protractor for the release angle, a metre rule and a stopwatch to measure the period and find g.'},
+  thumb:`<rect x="20" y="128" width="70" height="7" rx="2" fill="url(#gBase)"/><rect x="36" y="8" width="5" height="122" fill="url(#gMetal)"/><rect x="36" y="12" width="80" height="5" fill="url(#gMetalV)"/>
+    <path d="M78 17a32 32 0 0 0 64 0" fill="rgba(147,197,253,.1)" stroke="#93c5fd" stroke-opacity=".6"/><line x1="110" y1="17" x2="140" y2="100" stroke="#e5e7eb" stroke-width="1.5"/><circle cx="142" cy="106" r="9" fill="url(#gBob)"/><line x1="110" y1="17" x2="110" y2="110" stroke="#64748b" stroke-dasharray="3 3"/><rect x="170" y="14" width="12" height="114" fill="#e8d9a8"/>`,
+  tools:['retortStand','string','bob','meterRule','stopwatch','protractor'],
+  objective:{ar:'<p>دراسة حركة البندول البسيط، وإيجاد العلاقة بين الزمن الدوري T وطول الخيط L، ثم تعيين قيمة تسارع الجاذبية الأرضية g من ميل الخط البياني بين T² و L.</p>',en:'<p>Study the motion of a simple pendulum, find the relationship between the period T and the string length L, and determine the gravitational acceleration g from the slope of the T²–L graph.</p>'},
+  law:{eqs:['T = 2π √(L / g)','g = 4π² L / T²  ,  f = 1/T'],
+    note:{ar:'<p>القانون صحيح للزوايا الصغيرة (أقل من 10° تقريبًا). عند الزوايا الكبيرة يزداد الزمن الدوري قليلًا: T ≈ T₀(1 + θ₀²/16). الزمن الدوري لا يعتمد على كتلة الكرة.</p>',en:'<p>Valid for small angles (below about 10°). At larger angles the period increases slightly: T ≈ T₀(1 + θ₀²/16). The period does not depend on the bob’s mass.</p>'},
+    vars:[['T',{ar:'الزمن الدوري s',en:'Period, s'}],['L',{ar:'طول الخيط حتى مركز الكرة m',en:'Length to bob centre, m'}],['g',{ar:'تسارع الجاذبية m/s²',en:'Gravitational acceleration, m/s²'}],['f',{ar:'التردد Hz',en:'Frequency, Hz'}],['θ₀',{ar:'زاوية الإزاحة الابتدائية',en:'Initial angular displacement'}]]},
+  steps:{ar:['علّقي كرة البندول بالخيط في ماسك الحامل المعدني، وقيسي الطول L من نقطة التعليق حتى مركز الكرة بالمسطرة المترية.','أزيحي الكرة بزاوية صغيرة (مثل 10°) مستعينة بالمنقلة — يمكنك سحب الكرة بالمؤشر.','اضغطي «بدء» لإفلات الكرة؛ تبدأ ساعة الإيقاف وتُعدّ الاهتزازات تلقائيًا.','سجّلي زمن N اهتزازة كاملة (مثلاً 10)، واحسبي T = t/N.','كرري لأطوال مختلفة من الخيط وسجّلي كل قراءة في الجدول.','ارسمي T² مقابل L، واحسبي g = 4π²/الميل.'],
+         en:['Hang the bob from the stand clamp and measure L from the suspension point to the bob centre with the metre rule.','Displace the bob by a small angle (e.g. 10°) using the protractor — you can drag the bob.','Press “Start” to release it; the stopwatch starts and oscillations are counted automatically.','Record the time of N complete oscillations (e.g. 10) and compute T = t/N.','Repeat for several string lengths, recording each reading in the table.','Plot T² against L and compute g = 4π²/slope.']},
+  conclusion:{ar:'<p>الزمن الدوري للبندول البسيط يتناسب طرديًا مع الجذر التربيعي لطول الخيط ولا يعتمد على الكتلة، ولا يعتمد تقريبًا على السعة عند الزوايا الصغيرة. العلاقة بين T² و L خطية، ومن ميلها نحصل على قيمة g قريبة من 9.8 m/s².</p>',en:'<p>The period of a simple pendulum is proportional to the square root of its length, independent of mass and nearly independent of amplitude at small angles. T² is linear in L, and its slope gives g close to 9.8 m/s².</p>'},
+  quiz:[
+    {q:{ar:'إذا زاد طول البندول أربع مرات فإن زمنه الدوري:',en:'If the pendulum length is quadrupled, its period:'},o:{ar:['يتضاعف','يزيد 4 مرات','يقل للنصف','لا يتغير'],en:['doubles','increases 4×','halves','is unchanged']},a:0,e:{ar:'T ∝ √L و √4 = 2.',en:'T ∝ √L and √4 = 2.'}},
+    {q:{ar:'عند مضاعفة كتلة الكرة فإن الزمن الدوري:',en:'If the bob mass is doubled, the period:'},o:{ar:['يتضاعف','يقل','لا يتغير','يزيد قليلًا'],en:['doubles','decreases','is unchanged','increases slightly']},a:2,e:{ar:'لا تظهر الكتلة في القانون T = 2π√(L/g).',en:'Mass does not appear in T = 2π√(L/g).'}},
+    {q:{ar:'لماذا نقيس زمن 10 اهتزازات بدلًا من اهتزازة واحدة؟',en:'Why time 10 oscillations instead of one?'},o:{ar:['لتقليل الخطأ في قياس الزمن','لزيادة الزمن الدوري','لتغيير g','لتقليل الطول'],en:['to reduce timing error','to increase the period','to change g','to reduce length']},a:0,e:{ar:'يتوزع خطأ زمن رد الفعل على عدد أكبر من الاهتزازات.',en:'Reaction-time error is spread over more oscillations.'}},
+    {q:{ar:'ميل الخط البياني بين T² و L يساوي:',en:'The slope of T² vs L equals:'},o:{ar:['g','4π²/g','2π/g','g/4π²'],en:['g','4π²/g','2π/g','g/4π²']},a:1,e:{ar:'T² = (4π²/g)·L.',en:'T² = (4π²/g)·L.'}},
+  ],
+  controls:[
+    {key:'L',type:'range',label:{ar:'طول الخيط L',en:'String length L'},min:20,max:150,step:1,value:80,unit:'cm'},
+    {key:'ang',type:'range',label:{ar:'زاوية الإزاحة θ₀',en:'Release angle θ₀'},min:3,max:60,step:1,value:10,unit:'°'},
+    {key:'N',type:'seg',label:{ar:'عدد الاهتزازات المقاسة N',en:'Oscillations to time N'},value:10,options:[{v:5,l:'5'},{v:10,l:'10'},{v:20,l:'20'}]},
+    {key:'mb',type:'seg',label:{ar:'كتلة الكرة',en:'Bob mass'},value:100,options:[{v:50,l:'50 g'},{v:100,l:'100 g'},{v:200,l:'200 g'}]},
+    {type:'note',text:{ar:'يمكنك سحب كرة البندول بالمؤشر لتحديد زاوية الإزاحة قبل الإفلات.',en:'You can drag the bob to set the release angle before letting go.'}},
+  ],
+  table:[{k:'L',l:{ar:'الطول L',en:'Length L'},u:'cm',d:1},{k:'ang',l:{ar:'الزاوية',en:'Angle'},u:'°',d:0},{k:'N',l:{ar:'N',en:'N'},u:'',d:0},{k:'t',l:{ar:'زمن N اهتزازة',en:'Time for N'},u:'s',d:2},{k:'T',l:{ar:'الزمن الدوري T',en:'Period T'},u:'s',d:3},{k:'T2',l:{ar:'T²',en:'T²'},u:'s²',d:3},{k:'g',l:{ar:'g',en:'g'},u:'m/s²',d:2}],
+  series:()=>[30,50,70,90,110,130,150].map(L=>({L})),
+  chart(rows){ return {xLabel:{ar:'الطول L (m)',en:'Length L (m)'},yLabel:{ar:'T² (s²)',en:'T² (s²)'},sub:{ar:'الميل = 4π²/g',en:'slope = 4π²/g'},
+    series:[{name:{ar:'القراءات',en:'Readings'},color:'#f59e0b',fit:true,points:rows.map(r=>({x:r.L/100,y:r.T2}))}],
+    curve:rows.length?{x0:0,x1:Math.max(...rows.map(r=>r.L/100)),f:x=>4*Math.PI**2*x/9.8,color:'#a78bfa',name:{ar:'النظري (g = 9.8)',en:'Theory (g = 9.8)'}}:null}; },
+  results(rows){ if(rows.length<2) return null; const f=linFit(rows.map(r=>({x:r.L/100,y:r.T2}))); const gs=4*Math.PI**2/f.m; const avg=rows.reduce((s,r)=>s+r.g,0)/rows.length;
+    return [{l:{ar:'الميل',en:'Slope'},v:fx(f.m,4)+' s²/m'},{l:{ar:'g من الميل',en:'g from slope'},v:fx(gs,3)+' m/s²'},{l:{ar:'متوسط g من الجدول',en:'Mean g from table'},v:fx(avg,3)+' m/s²'},{l:UI.error,v:fx(Math.abs(gs-9.8)/9.8*100,2)+' %'},{l:{ar:'معامل الارتباط R²',en:'Linearity R²'},v:fx(f.r2,4)}]; },
+  create(api){
+    const {svg,P}=api; const px=420, py=66, ppc=3.4, rx=760;
+    let th=P.ang*Math.PI/180, om=0, t=0, sw=0, cnt=0, swOn=false, swDone=false, released=false, sign=1, prevOm=0, drag=false;
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      ${SV.stand(150,588,24,px+14)}
+      <rect x="${px-12}" y="${py-14}" width="24" height="14" rx="2" fill="#475569" stroke="#94a3b8"/><path d="M${px-5} ${py-14}v14M${px+5} ${py-14}v14" stroke="#1f2937"/>
+      <path d="M${px-95} ${py}a95 95 0 0 0 190 0z" fill="rgba(147,197,253,.08)" stroke="#93c5fd" stroke-opacity=".7" stroke-width="1.5"/>
+      ${Array.from({length:37},(_,i)=>{const a=(i*5-90)*Math.PI/180;const r1=i%6===0?78:i%2===0?84:88;return `<line x1="${px+r1*Math.sin(a)}" y1="${py+r1*Math.cos(a)}" x2="${px+95*Math.sin(a)}" y2="${py+95*Math.cos(a)}" stroke="#bfdbfe" stroke-width="${i%6===0?1.4:.7}"/>`+(i%6===0?`<text x="${px+68*Math.sin(a)}" y="${py+68*Math.cos(a)+3}" font-size="8.5" text-anchor="middle" fill="#bfdbfe" font-family="JetBrains Mono,monospace">${Math.abs(i*5-90)}</text>`:'');}).join('')}
+      <line x1="${px}" y1="${py}" x2="${px}" y2="600" stroke="#64748b" stroke-dasharray="4 5"/>
+      ${SV.vRuler(rx,py,ppc,150,10,'r',1,40)}
+      <line x1="${px+20}" x2="${rx}" y1="${py}" y2="${py}" stroke="#64748b" stroke-dasharray="2 4"/>
+      <line id="pd-Lline" x1="${px}" x2="${rx}" stroke="#2dd4bf" stroke-dasharray="2 4"/><text id="pd-Lt" x="${rx-6}" font-size="12" text-anchor="end" fill="#5eead4" font-family="JetBrains Mono,monospace"></text>
+      <path id="pd-arc" fill="none" stroke="#f59e0b" stroke-width="2"/><text id="pd-at" font-size="12" fill="#fcd34d" font-family="JetBrains Mono,monospace"></text>
+      <line id="pd-str" x1="${px}" y1="${py}" stroke="#e5e7eb" stroke-width="1.6"/>
+      <path id="pd-trail" fill="none" stroke="#f59e0b" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 4"/>
+      <circle id="pd-bob" r="14" fill="url(#gBob)" filter="url(#shadow)" style="cursor:grab"/><circle id="pd-hit" r="30" fill="transparent" style="cursor:grab"/>
+      ${SV.stopwatch(620,170,'pd-sw',1.1)}
+      <g transform="translate(560,270)"><rect width="150" height="56" rx="10" fill="rgba(10,14,20,.85)" stroke="#2f3b4d"/><text x="75" y="22" text-anchor="middle" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'عدد الاهتزازات',en:'Oscillations'})}</text><text id="pd-cnt" x="75" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#f59e0b" font-family="JetBrains Mono,monospace">0 / 10</text></g>
+      ${SV.label('retortStand',150,300,30,250,'r')}
+      ${SV.label('protractor',px+70,py+60,530,110,'r')}
+      ${SV.label('string',px,250,230,180,'l')}
+      ${SV.label('bob',px,400,230,430,'l')}
+      ${SV.label('meterRule',rx+40,520,690,560,'l')}
+      ${SV.label('stopwatch',580,140,760,40,'r')}
+    `);
+    const bob=document.getElementById('pd-bob'), hit=document.getElementById('pd-hit');
+    const Lm=()=>P.L/100;
+    const acc=(a)=>-(g/Lm())*Math.sin(a);
+    function rk4(h){ const k1t=om,k1o=acc(th), k2t=om+h/2*k1o,k2o=acc(th+h/2*k1t), k3t=om+h/2*k2o,k3o=acc(th+h/2*k2t), k4t=om+h*k3o,k4o=acc(th+h*k3t);
+      th+=h/6*(k1t+2*k2t+2*k3t+k4t); om+=h/6*(k1o+2*k2o+2*k3o+k4o); }
+    function Texact(){ const w=Math.sqrt(g/Lm()), k=Math.cos(P.ang*Math.PI/360); let a=1,b=k; for(let i=0;i<8;i++){const an=(a+b)/2;b=Math.sqrt(a*b);a=an;} return 2*Math.PI/w/a; }
+    function simulateRun(){ let a=P.ang*Math.PI/180, w=0, tt=0, c=0, pw=0; const h=0.0005; const f=(x)=>-(g/Lm())*Math.sin(x);
+      while(c<P.N && tt<400){ const k1t=w,k1o=f(a),k2t=w+h/2*k1o,k2o=f(a+h/2*k1t),k3t=w+h/2*k2o,k3o=f(a+h/2*k2t),k4t=w+h*k3o,k4o=f(a+h*k3t);
+        a+=h/6*(k1t+2*k2t+2*k3t+k4t); const nw=w+h/6*(k1o+2*k2o+2*k3o+k4o); tt+=h; if(w>0&&nw<=0){c++; if(c===P.N){ return tt - h*nw/(nw-w); }} w=nw; } return tt; }
+    function render(){
+      const Lp=P.L*ppc, bx=px+Lp*Math.sin(th), by=py+Lp*Math.cos(th); const rb=10+P.mb/40;
+      SV.at('pd-str',{x2:bx,y2:by}); SV.at('pd-bob',{cx:bx,cy:by,r:rb}); SV.at('pd-hit',{cx:bx,cy:by});
+      SV.setLine('pd-Lline',px,py+Lp,rx,py+Lp); SV.at('pd-Lt',{y:py+Lp-6}).textContent='L = '+P.L+' cm';
+      const ra=60, a=th; SV.at('pd-arc',{d:`M${px} ${py+ra} A${ra} ${ra} 0 0 ${a>0?0:1} ${px+ra*Math.sin(a)} ${py+ra*Math.cos(a)}`});
+      SV.at('pd-at',{x:px+(a>0?1:-1)*20+(a>0?0:-50),y:py+ra+18}).textContent=(Math.abs(a)*180/Math.PI).toFixed(1)+'°';
+      const A=P.ang*Math.PI/180; SV.at('pd-trail',{d:`M${px+Lp*Math.sin(-A)} ${py+Lp*Math.cos(A)} A${Lp} ${Lp} 0 0 0 ${px+Lp*Math.sin(A)} ${py+Lp*Math.cos(A)}`});
+      SV.setStopwatch('pd-sw',sw); SV.txt('pd-cnt',cnt+' / '+P.N);
+      SV.moveLabel('string',px+Lp*0.5*Math.sin(th),py+Lp*0.5*Math.cos(th)); SV.moveLabel('bob',bx-rb,by);
+    }
+    function setRest(){ th=sign*P.ang*Math.PI/180; om=0; t=0; sw=0; cnt=0; swOn=false; swDone=false; released=false; }
+    // drag bob to set angle
+    const down=e=>{ if(App.running) return; drag=true; e.preventDefault(); };
+    const move=e=>{ if(!drag) return; const p=api.pt(e); let a=Math.atan2(p.x-px,p.y-py); let deg=clamp(Math.round(Math.abs(a)*180/Math.PI),3,60); sign=a>=0?1:-1; api.setParam('ang',deg); setRest(); };
+    const up=()=>{drag=false;};
+    hit.addEventListener('pointerdown',down); bob.addEventListener('pointerdown',down); svg.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+    const S={
+      frame(dt,run){
+        if(run&&!drag){ released=true; const n=20,h=dt/n; for(let i=0;i<n;i++){ prevOm=om; rk4(h); t+=h; if(swOn) sw+=h;
+          // a full oscillation ends each time the bob returns to the release side extreme
+          const ext = sign>0 ? (prevOm>0&&om<=0) : (prevOm<0&&om>=0);
+          if(ext && swOn){ cnt++; if(cnt>=P.N){ swOn=false; swDone=true; sw-= h*Math.abs(om)/(Math.abs(om-prevOm)||1); } } } }
+        render();
+      },
+      start(){ if(!released){ setRest(); swOn=true; } else if(swDone){ setRest(); swOn=true; } },
+      paramChanged(k){ if(k==='N'&&released) return; App.running=false; App.syncRun(); setRest(); },
+      reset(){ setRest(); render(); },
+      readings(){ const T0=2*Math.PI*Math.sqrt(Lm()/g), Te=Texact(), Tm=swDone?sw/P.N:null;
+        return [{l:{ar:'ساعة الإيقاف t',en:'Stopwatch t'},v:sw.toFixed(2),u:'s'},{l:{ar:'عدد الاهتزازات',en:'Oscillations'},v:cnt+' / '+P.N,u:''},
+          {l:{ar:'الزمن الدوري المقاس T = t/N',en:'Measured period T = t/N'},v:Tm?Tm.toFixed(3):'—',u:'s',hl:1},{l:{ar:'التردد f = 1/T',en:'Frequency f = 1/T'},v:Tm?(1/Tm).toFixed(3):(1/Te).toFixed(3),u:'Hz'},
+          {l:{ar:'T النظري (زوايا صغيرة)',en:'T theory (small angle)'},v:T0.toFixed(3),u:'s'},{l:{ar:'T الدقيق عند θ₀',en:'T exact at θ₀'},v:Te.toFixed(3),u:'s'},
+          {l:{ar:'g المحسوبة = 4π²L/T²',en:'g = 4π²L/T²'},v:Tm?(4*Math.PI**2*Lm()/Tm**2).toFixed(3):'—',u:'m/s²',hl:1},{l:{ar:'الزاوية اللحظية',en:'Current angle'},v:(th*180/Math.PI).toFixed(1),u:'°'}]; },
+      calcs(){ const Tm=swDone?sw/P.N:null; return [
+        `T = t / N = ${sw.toFixed(2)} / ${P.N} = <em>${Tm?Tm.toFixed(3):'—'} s</em>`,
+        `T₀ = 2π√(L/g) = 2π√(${Lm().toFixed(2)}/9.8) = <em>${(2*Math.PI*Math.sqrt(Lm()/g)).toFixed(3)} s</em>`,
+        `g = 4π²L / T² = 39.48 × ${Lm().toFixed(2)} / ${Tm?(Tm*Tm).toFixed(3):'T²'} = <em>${Tm?(4*Math.PI**2*Lm()/Tm**2).toFixed(3):'—'} m/s²</em>`,
+        `f = 1/T = <em>${Tm?(1/Tm).toFixed(3):'—'} Hz</em>`]; },
+      record(instant){ let tt=(!instant&&swDone)?sw:simulateRun(); tt=Math.round(tt*100)/100; const T=tt/P.N;
+        return {L:P.L,ang:P.ang,N:P.N,t:tt,T,T2:T*T,g:4*Math.PI**2*Lm()/(T*T)}; },
+    };
+    setRest(); render(); return S;
+  }
+});
+
+</script>
+<script>
+/* 5. Moment of Inertia – rotational apparatus driven by a falling mass */
+App.register({
+  id:'inertia', color:'#a78bfa', view:'0 0 900 640',
+  title:{ar:'عزم القصور الذاتي',en:'Moment of Inertia'},
+  desc:{ar:'قرص دوار وقضيب بكتلتين منزلقتين يُدوّر بخيط ملفوف على المحور يمر على بكرة وتسحبه كتلة ساقطة، لقياس عزم القصور الذاتي.',en:'A rotating disk with a rod and two sliding masses, turned by a string wound on the axle over a pulley and pulled by a falling mass, to measure moment of inertia.'},
+  thumb:`<ellipse cx="80" cy="60" rx="60" ry="17" fill="#334155" stroke="#94a3b8"/><line x1="18" y1="56" x2="142" y2="64" stroke="#cbd5e1" stroke-width="4"/><rect x="24" y="46" width="12" height="16" rx="2" fill="url(#gBrass)"/><rect x="124" y="54" width="12" height="16" rx="2" fill="url(#gBrass)"/>
+    <rect x="76" y="62" width="8" height="50" fill="url(#gMetal)"/><rect x="50" y="112" width="60" height="10" rx="2" fill="url(#gBase)"/><line x1="84" y1="90" x2="168" y2="84" stroke="#e5e7eb"/><circle cx="170" cy="92" r="9" fill="#334155" stroke="#9ca3af" stroke-width="2"/><line x1="179" y1="92" x2="179" y2="118" stroke="#e5e7eb"/><rect x="173" y="118" width="12" height="12" fill="url(#gBrass)"/>`,
+  tools:['inertiaApp','disk','axis','slottedMasses','pulley','weightHanger','stopwatch'],
+  objective:{ar:'<p>تعيين عزم القصور الذاتي لجسم دوار عمليًا باستخدام كتلة ساقطة، ودراسة تأثير مقدار الكتلة وبعدها عن محور الدوران (توزيع الكتلة) على عزم القصور الذاتي، والتحقق من العلاقة I = I₀ + Σ m R².</p>',en:'<p>Measure the moment of inertia of a rotating body using a falling mass, study how the amount of mass and its distance from the axis (mass distribution) affect it, and verify I = I₀ + Σ m R².</p>'},
+  law:{eqs:['I = m r² ( g / a − 1 )','a = 2h / t²  ,  I_th = ½ M_d R_d² + I_rod + Σ M Rᵢ²'],
+    note:{ar:'<p>الكتلة الساقطة m تسحب الخيط الملفوف على المحور بنصف قطر r فتولّد عزمًا τ = T·r. من قياس الزمن t اللازم لسقوط الكتلة مسافة h نحسب التسارع a ثم عزم القصور الذاتي. كلما ابتعدت الكتل عن المحور زاد I وقلّ التسارع.</p>',en:'<p>The falling mass m pulls the string wound on the axle of radius r, producing torque τ = T·r. Timing the fall through height h gives the acceleration a and hence I. The farther the masses are from the axis, the larger I and the smaller the acceleration.</p>'},
+    vars:[['I',{ar:'عزم القصور الذاتي kg·m²',en:'Moment of inertia, kg·m²'}],['m',{ar:'الكتلة الساقطة kg',en:'Falling mass, kg'}],['r',{ar:'نصف قطر المحور (البكرة المدرجة) m',en:'Axle (step pulley) radius, m'}],['h , t',{ar:'مسافة السقوط والزمن',en:'Fall height and time'}],['M , R',{ar:'كتلة الأسطوانة المنزلقة وبعدها عن المحور',en:'Sliding mass and its distance from axis'}]]},
+  steps:{ar:['ثبّتي الكتلتين المنزلقتين على القضيب على بعد R من محور الدوران وسجّلي قيمتها.','لفّي الخيط على المحور (نصف قطره r) ومرريه فوق البكرة، وعلّقي حامل الأوزان مع الكتلة m.','ارفعي الكتلة إلى ارتفاع h فوق الأرض، ثم اضغطي «بدء» لإفلاتها؛ تبدأ ساعة الإيقاف تلقائيًا.','تتوقف الساعة لحظة وصول الكتلة إلى الأرض؛ سجّلي الزمن t.','احسبي a = 2h/t² ثم I = m r²(g/a − 1).','كرري بتغيير R (توزيع الكتل) وارسمي I مقابل R²: الميل = 2M والمقطع = I₀.'],
+         en:['Fix the two sliding masses on the rod at distance R from the axis and note it.','Wind the string on the axle (radius r), pass it over the pulley and hang the weight hanger with mass m.','Raise the mass to height h above the floor, then press “Start” to release it; the stopwatch starts automatically.','The stopwatch stops when the mass reaches the floor; record t.','Compute a = 2h/t² and then I = m r²(g/a − 1).','Repeat for different R (mass distribution) and plot I against R²: slope = 2M, intercept = I₀.']},
+  conclusion:{ar:'<p>عزم القصور الذاتي يعتمد على الكتلة وطريقة توزيعها حول محور الدوران، ويتناسب مع مربع بُعد الكتلة عن المحور. الخط البياني بين I و R² مستقيم ميله ضعف كتلة الأسطوانة المنزلقة ومقطعه عزم قصور القرص والقضيب. الجسم الذي تتركز كتلته بعيدًا عن المحور يصعب تدويره.</p>',en:'<p>Moment of inertia depends on the mass and how it is distributed about the axis, growing with the square of the distance. The I–R² graph is a straight line with slope 2M and intercept equal to the inertia of disk and rod. A body whose mass sits far from the axis is harder to spin up.</p>'},
+  quiz:[
+    {q:{ar:'عند إبعاد الكتلتين المنزلقتين عن المحور، فإن زمن سقوط الكتلة:',en:'Moving the sliding masses away from the axis, the fall time:'},o:{ar:['يقل','يزداد','لا يتغير','ينعدم'],en:['decreases','increases','is unchanged','becomes zero']},a:1,e:{ar:'يزيد I فيقل التسارع ويزيد الزمن.',en:'I increases, so acceleration falls and time grows.'}},
+    {q:{ar:'وحدة عزم القصور الذاتي:',en:'Unit of moment of inertia:'},o:{ar:['kg·m','kg·m²','N·m','kg/m²'],en:['kg·m','kg·m²','N·m','kg/m²']},a:1,e:{ar:'I = Σ m R².',en:'I = Σ m R².'}},
+    {q:{ar:'عزم القصور الذاتي لكتلة نقطية 0.2 kg على بعد 0.1 m من المحور:',en:'Inertia of a 0.2 kg point mass 0.1 m from the axis:'},o:{ar:['0.02 kg·m²','0.002 kg·m²','0.2 kg·m²','0.001 kg·m²'],en:['0.02 kg·m²','0.002 kg·m²','0.2 kg·m²','0.001 kg·m²']},a:1,e:{ar:'I = mR² = 0.2 × 0.01 = 0.002.',en:'I = mR² = 0.2 × 0.01 = 0.002.'}},
+    {q:{ar:'عزم القصور الذاتي في الحركة الدورانية يقابل في الحركة الخطية:',en:'In rotation, moment of inertia plays the role of linear:'},o:{ar:['القوة','السرعة','الكتلة','التسارع'],en:['force','velocity','mass','acceleration']},a:2,e:{ar:'τ = Iα تقابل F = ma.',en:'τ = Iα mirrors F = ma.'}},
+  ],
+  controls:[
+    {key:'m',type:'range',label:{ar:'الكتلة الساقطة m (مع الحامل)',en:'Falling mass m (with hanger)'},min:20,max:200,step:10,value:60,unit:'g'},
+    {key:'r',type:'seg',label:{ar:'نصف قطر المحور (البكرة المدرجة) r',en:'Axle step radius r'},value:1.5,options:[{v:1,l:'1.0 cm'},{v:1.5,l:'1.5 cm'},{v:2,l:'2.0 cm'}]},
+    {key:'M',type:'seg',label:{ar:'كتلة كل أسطوانة منزلقة M',en:'Each sliding mass M'},value:100,options:[{v:0,l:{ar:'بدون',en:'none'}},{v:50,l:'50 g'},{v:100,l:'100 g'},{v:200,l:'200 g'}]},
+    {key:'sym',type:'check',label:{ar:'توزيع متماثل (R₁ = R₂)',en:'Symmetric distribution (R₁ = R₂)'},value:true},
+    {key:'R1',type:'range',label:{ar:'بعد الكتلة الأولى R₁',en:'Distance of mass 1, R₁'},min:4,max:20,step:1,value:12,unit:'cm'},
+    {key:'R2',type:'range',label:{ar:'بعد الكتلة الثانية R₂',en:'Distance of mass 2, R₂'},min:4,max:20,step:1,value:12,unit:'cm',dis:P=>P.sym},
+    {key:'h',type:'range',label:{ar:'ارتفاع السقوط h',en:'Fall height h'},min:30,max:70,step:5,value:60,unit:'cm'},
+  ],
+  table:[{k:'R',l:{ar:'R₁ / R₂',en:'R₁ / R₂'},u:'cm'},{k:'R2s',l:{ar:'R² (متوسط)',en:'R² (mean)'},u:'m²',d:4},{k:'t',l:{ar:'الزمن t',en:'Time t'},u:'s',d:2},{k:'a',l:{ar:'التسارع a',en:'Accel. a'},u:'m/s²',d:4},{k:'I',l:{ar:'I التجريبي',en:'I exp.'},u:'kg·m²',d:5},{k:'Ith',l:{ar:'I النظري',en:'I theory'},u:'kg·m²',d:5}],
+  series:()=>[4,8,12,16,20].map(R=>({R1:R,R2:R,sym:true})),
+  chart(rows){ return {xLabel:{ar:'R² (m²)',en:'R² (m²)'},yLabel:{ar:'I (kg·m²)',en:'I (kg·m²)'},sub:{ar:'الميل = 2M ، المقطع = I₀',en:'slope = 2M, intercept = I₀'},
+    series:[{name:{ar:'I التجريبي',en:'I measured'},color:'#a78bfa',fit:true,points:rows.map(r=>({x:r.R2s,y:r.I}))},{name:{ar:'I النظري',en:'I theory'},color:'#4ade80',points:rows.map(r=>({x:r.R2s,y:r.Ith}))}]}; },
+  results(rows){ if(rows.length<2) return null; const f=linFit(rows.map(r=>({x:r.R2s,y:r.I}))); const M=rows[rows.length-1].M/1000;
+    return [{l:{ar:'الميل (= 2M)',en:'Slope (= 2M)'},v:fx(f.m,4)+' kg'},{l:{ar:'2M الفعلية',en:'Actual 2M'},v:fx(2*M,4)+' kg'},{l:{ar:'المقطع I₀ (قرص + قضيب)',en:'Intercept I₀ (disk + rod)'},v:fx(f.b,5)+' kg·m²'},{l:{ar:'I₀ النظري',en:'Theoretical I₀'},v:fx(0.5*1.0*0.1**2+0.1*0.44**2/12,5)+' kg·m²'},{l:{ar:'معامل الارتباط R²',en:'Linearity R²'},v:fx(f.r2,4)}]; },
+  create(api){
+    const {svg,P}=api; const Md=1.0, Rd=0.10, Mrod=0.1, Lrod=0.44; // kg, m
+    const cx=300, cy=230, sc=10 /*px per cm*/, ky=0.3, pX=700, pY=330, pR=18, hp=3; // fall-height scale px/cm
+    let phi=0, w=0, y=0 /*m fallen*/, vv=0, sw=0, swOn=false, done=false;
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      <!-- bench -->
+      <rect x="40" y="420" width="${pX+10-40}" height="16" fill="url(#gWood)"/><rect x="60" y="436" width="14" height="170" fill="#5b3a1a"/><rect x="${pX-40}" y="436" width="14" height="170" fill="#5b3a1a"/>
+      <!-- apparatus base -->
+      <path d="M${cx-110} 420 l30 -40 h160 l30 40z" fill="url(#gBase)" stroke="#6b7280"/>
+      <rect x="${cx-9}" y="${cy}" width="18" height="160" fill="url(#gMetal)"/>
+      <g id="mi-step"></g>
+      <!-- pulley clamp -->
+      <rect x="${pX-14}" y="${pY}" width="14" height="96" fill="#475569"/><rect x="${pX-24}" y="410" width="34" height="12" fill="#374151"/>
+      <line x1="${pX}" y1="${pY}" x2="${pX+pR-2}" y2="${pY}" stroke="#94a3b8" stroke-width="4"/>
+      <g id="mi-pul"><circle cx="${pX+pR-2}" cy="${pY}" r="${pR}" fill="#334155" stroke="url(#gMetal)" stroke-width="4"/><line id="mi-ps" x1="${pX+pR-2}" y1="${pY}" stroke="#cbd5e1" stroke-width="2"/><circle cx="${pX+pR-2}" cy="${pY}" r="3.5" fill="#cbd5e1"/></g>
+      <line id="mi-sh" stroke="#e5e7eb" stroke-width="1.5"/><line id="mi-sv" stroke="#e5e7eb" stroke-width="1.5"/>
+      <g id="mi-hang"></g>
+      <g id="mi-hr"></g>
+      <!-- disk & rod -->
+      <ellipse cx="${cx}" cy="${cy+8}" rx="${Rd*100*sc}" ry="${Rd*100*sc*ky}" fill="#1e293b"/>
+      <ellipse id="mi-disk" cx="${cx}" cy="${cy}" rx="${Rd*100*sc}" ry="${Rd*100*sc*ky}" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+      <g id="mi-rot"></g>
+      ${SV.stopwatch(820,110,'mi-sw',0.95)}
+      <g transform="translate(470,40)"><rect width="200" height="64" rx="10" fill="rgba(10,14,20,.85)" stroke="#2f3b4d"/><text x="100" y="22" text-anchor="middle" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'السرعة الزاوية ω',en:'Angular speed ω'})}</text><text id="mi-w" x="100" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#a78bfa" font-family="JetBrains Mono,monospace">0.00 rad/s</text></g>
+      ${SV.label('inertiaApp',cx-90,395,40,470,'r')}
+      ${SV.label('disk',cx-60,cy+12,30,110,'r')}
+      ${SV.label('axis',cx,cy+90,40,300,'r')}
+      ${SV.label('slottedMasses',cx+80,cy,470,150,'r')}
+      ${SV.label('pulley',pX+pR,pY-10,640,250,'l')}
+      ${SV.label('weightHanger',pX+34,420,580,500,'l')}
+      ${SV.label('stopwatch',790,140,780,200,'l')}
+    `);
+    const rr=()=>P.r/100, R1=()=>P.R1/100, R2=()=>(P.sym?P.R1:P.R2)/100, Mk=()=>P.M/1000, mk=()=>P.m/1000, hm=()=>P.h/100;
+    const I0=()=>0.5*Md*Rd*Rd+Mrod*Lrod*Lrod/12;
+    const Ith=()=>I0()+Mk()*(R1()**2+R2()**2);
+    const accel=()=>mk()*g/(mk()+Ith()/rr()**2); // linear acceleration of falling mass
+    function draw(){
+      // rotating rod + masses (back half drawn first by z-sorting)
+      const half=Lrod/2*100*sc; const c=Math.cos(phi), s=Math.sin(phi); const pt=(d)=>[cx+d*c, cy-2+d*s*ky];
+      const items=[]; const mass=(R,dir,key)=>{ if(Mk()<=0) return; const d=R*100*sc*dir; const [x,yv]=pt(d); const hgt=14+P.M/10, wid=22;
+        items.push({z:dir*s, svg:`<g><rect x="${x-wid/2}" y="${yv-hgt+6}" width="${wid}" height="${hgt}" rx="3" fill="url(#gBrass)" stroke="#78350f"/><ellipse cx="${x}" cy="${yv-hgt+6}" rx="${wid/2}" ry="3" fill="#fcd34d"/></g>`, x, y:yv}); };
+      mass(R1(),1); mass(R2(),-1);
+      const [ax,ay]=pt(half), [bx,by]=pt(-half);
+      let out=`<line x1="${bx}" y1="${by}" x2="${ax}" y2="${ay}" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/><line x1="${bx}" y1="${by-2}" x2="${ax}" y2="${ay-2}" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" opacity=".6"/>`;
+      // disk index mark
+      const mr=Rd*100*sc*0.92; out=`<line x1="${cx}" y1="${cy}" x2="${cx+mr*Math.cos(phi+1.2)}" y2="${cy+mr*Math.sin(phi+1.2)*ky}" stroke="#f87171" stroke-width="3"/>`+out;
+      const back=items.filter(i=>i.z<0).map(i=>i.svg).join(''), front=items.filter(i=>i.z>=0).map(i=>i.svg).join('');
+      out = back + out + front + `<circle cx="${cx}" cy="${cy-2}" r="7" fill="#9ca3af" stroke="#e5e7eb"/>`;
+      // scale ticks on rod (every 2 cm) drawn when nearly face-on
+      document.getElementById('mi-rot').innerHTML=out;
+      if(items.length) SV.moveLabel('slottedMasses',items[0].x+9,items[0].y-6);
+      // step pulley on the axle
+      const yr=cy+110; const rpx=P.r*sc*1.2;
+      document.getElementById('mi-step').innerHTML=[2,1.5,1].map(rv=>`<rect x="${cx-rv*sc*1.2}" y="${yr-6+(2-rv)*14}" width="${rv*sc*2.4}" height="12" fill="${rv===P.r?'#64748b':'#475569'}" stroke="#94a3b8"/>`).join('')+
+        `<path d="M${cx-rpx} ${yr+(2-P.r)*14} h${2*rpx}" stroke="#e5e7eb" stroke-width="3" stroke-dasharray="${2+(1-y/hm())*5} 2"/>`;
+      // string: axle -> pulley -> hanging mass
+      const sy=yr+(2-P.r)*14; const hy=pY+18+y*100*hp + (70-P.h)*hp; // hanging mass top
+      SV.setLine('mi-sh',cx+rpx,sy,pX+pR-2-pR*0.2,pY-pR+1); // approx tangent
+      SV.at('mi-sh',{x2:pX+pR-2,y2:pY-pR});
+      const hxr=pX+pR*2-2; SV.setLine('mi-sv',hxr,pY,hxr,hy);
+      const mpx=8+P.m/8; document.getElementById('mi-hang').innerHTML=`<path d="M${hxr} ${hy} v6" stroke="#9ca3af" stroke-width="2"/><rect x="${hxr-14}" y="${hy+6}" width="28" height="${mpx}" rx="3" fill="url(#gBrass)" stroke="#78350f"/><text x="${hxr-20}" y="${hy+6+mpx/2+4}" text-anchor="end" font-size="11" fill="#fcd34d" font-family="JetBrains Mono,monospace">${P.m} g</text>`;
+      SV.moveLabel('weightHanger',hxr-14,hy+8);
+      const pa=-y/rr()*0.2; SV.at('mi-ps',{x2:pX+pR-2+pR*Math.cos(vv>0?y/0.018:0),y2:pY+pR*Math.sin(vv>0?y/0.018:0)});
+      // height ruler: zero at floor contact level of mass bottom
+      const yTop0=pY+18+(70-P.h)*hp+6+mpx, yEnd=yTop0+P.h*hp;
+      document.getElementById('mi-hr').innerHTML=`<rect x="${pX+60}" y="${yTop0-6}" width="36" height="${P.h*hp+12}" rx="3" fill="#e8d9a8" stroke="#a78b46"/>`+
+        Array.from({length:P.h/5+1},(_,i)=>`<line x1="${pX+60}" x2="${pX+(i%2?68:74)}" y1="${yEnd-i*5*hp}" y2="${yEnd-i*5*hp}" stroke="#2b2616"/>`+(i%2===0?`<text x="${pX+92}" y="${yEnd-i*5*hp+3.5}" text-anchor="end" font-size="9" fill="#2b2616" font-family="JetBrains Mono,monospace">${i*5}</text>`:'')).join('')+
+        `<line x1="${pX+48}" x2="${pX+128}" y1="${yEnd}" y2="${yEnd}" stroke="#f87171" stroke-width="2"/><text x="${pX+104}" y="${yEnd+16}" font-size="10" fill="#f87171" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'الأرض',en:'floor'})}</text>`;
+      SV.setStopwatch('mi-sw',sw); SV.txt('mi-w',w.toFixed(2)+' rad/s');
+    }
+    const S={
+      frame(dt,run){
+        if(run){ const a=accel(); const h=dt;
+          if(!done){ vv+=a*h; y+=vv*h; if(swOn) sw+=h; if(y>=hm()){ const over=y-hm(); const tb=over/Math.max(vv,1e-9); sw-=tb; y=hm(); swOn=false; done=true; vv=0; } w=done?w:(vv/rr()); }
+          phi+=w*h; }
+        draw();
+      },
+      start(){ if(done){ S.reset(); } swOn=true; },
+      paramChanged(k){ if(k==='sym'&&P.sym){ api.setParam('R2',P.R1);} if(k==='R1'&&P.sym) api.setParam('R2',P.R1); App.running=false; App.syncRun(); S.reset(); },
+      reset(){ y=0; vv=0; w=0; sw=0; swOn=false; done=false; draw(); },
+      readings(){ const a=accel(), tm=done?sw:null, am=tm?2*hm()/tm**2:null, Im=am?mk()*rr()**2*(g/am-1):null;
+        return [{l:{ar:'ساعة الإيقاف t',en:'Stopwatch t'},v:sw.toFixed(2),u:'s'},{l:{ar:'المسافة المقطوعة',en:'Distance fallen'},v:(y*100).toFixed(1),u:'cm'},
+          {l:{ar:'التسارع المقاس a = 2h/t²',en:'Measured a = 2h/t²'},v:am?am.toFixed(4):'—',u:'m/s²'},{l:{ar:'I التجريبي',en:'I measured'},v:Im?Im.toExponential(3):'—',u:'kg·m²',hl:1},
+          {l:{ar:'I النظري',en:'I theory'},v:Ith().toExponential(3),u:'kg·m²',hl:1},{l:{ar:'التسارع الزاوي α',en:'Angular accel. α'},v:(a/rr()).toFixed(3),u:'rad/s²'},
+          {l:{ar:'العزم المؤثر τ = T·r',en:'Torque τ = T·r'},v:(mk()*(g-a)*rr()).toExponential(3),u:'N·m'},{l:{ar:'شد الخيط T',en:'String tension T'},v:(mk()*(g-a)).toFixed(4),u:'N'}]; },
+      calcs(){ const tm=done?sw:null, am=tm?2*hm()/tm**2:null; return [
+        `a = 2h/t² = 2×${hm().toFixed(2)} / ${tm?tm.toFixed(2):'t'}² = <em>${am?am.toFixed(4):'—'} m/s²</em>`,
+        `I = m r²(g/a − 1) = ${mk().toFixed(3)}×${rr().toFixed(3)}²×(9.8/${am?am.toFixed(4):'a'} − 1) = <em>${am?(mk()*rr()**2*(g/am-1)).toExponential(3):'—'}</em>`,
+        `I_th = ½M_dR_d² + I_rod + M(R₁²+R₂²) = ${(0.5*Md*Rd*Rd).toFixed(4)} + ${(Mrod*Lrod*Lrod/12).toFixed(5)} + ${(Mk()*(R1()**2+R2()**2)).toFixed(5)}`,
+        `I_th = <em>${Ith().toExponential(3)} kg·m²</em>`]; },
+      record(instant){ let tm=(!instant&&done)?sw:Math.sqrt(2*hm()/accel()); tm=Math.round(tm*100)/100; const a=2*hm()/tm**2;
+        return {R:P.R1+' / '+(P.sym?P.R1:P.R2),R2s:(R1()**2+R2()**2)/2,t:tm,a,I:mk()*rr()**2*(g/a-1),Ith:Ith(),M:P.M}; },
+    };
+    draw(); return S;
+  }
+});
+
+</script>
+<script>
+/* 6. Friction – block on horizontal board pulled by a spring balance */
+App.register({
+  id:'friction', color:'#f97316', view:'0 0 900 640',
+  title:{ar:'الاحتكاك',en:'Friction'},
+  desc:{ar:'كتلة خشبية على سطح أفقي تُسحب بميزان زنبركي؛ شاهدي الفرق بين الاحتكاك السكوني والحركي واحسبي معاملَي الاحتكاك لأسطح مختلفة.',en:'A wooden block on a horizontal surface pulled by a spring balance; see static vs kinetic friction and find both coefficients for different surfaces.'},
+  thumb:`<rect x="10" y="96" width="180" height="10" fill="url(#gWood)"/><rect x="10" y="106" width="180" height="26" fill="#3f2a14"/><rect x="40" y="66" width="56" height="30" rx="2" fill="url(#gWood)" stroke="#fbbf24" stroke-opacity=".5"/><rect x="56" y="54" width="24" height="12" rx="2" fill="url(#gBrass)"/>
+    <line x1="96" y1="81" x2="112" y2="81" stroke="#e5e7eb"/><rect x="112" y="74" width="50" height="14" rx="3" fill="#1f2937" stroke="#9ca3af"/><line x1="162" y1="81" x2="178" y2="81" stroke="#9ca3af" stroke-width="2"/>
+    <line x1="68" y1="100" x2="40" y2="100" stroke="#f97316" stroke-width="3" marker-end="url(#arr)"/><line x1="100" y1="70" x2="128" y2="70" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)" opacity="0"/>`,
+  tools:['frictionApp','surface','woodBlock','springBalance','slottedMasses','surfaces'],
+  objective:{ar:'<p>دراسة قوة الاحتكاك بين سطحين، والتمييز بين الاحتكاك السكوني والاحتكاك الحركي، وتعيين معامل الاحتكاك السكوني μs ومعامل الاحتكاك الحركي μk، ودراسة تأثير القوة العمودية ونوع السطح.</p>',en:'<p>Study the friction force between two surfaces, distinguish static from kinetic friction, determine the coefficients μs and μk, and examine the effect of the normal force and the surface type.</p>'},
+  law:{eqs:['f_s ≤ μs · N   ,   f_k = μk · N','N = m · g   ,   a = (F − f_k) / m'],
+    note:{ar:'<p>عندما تكون القوة المؤثرة أقل من الحد الأقصى للاحتكاك السكوني يبقى الجسم ساكنًا وتساوي قوة الاحتكاك القوة المؤثرة تمامًا. عند تجاوز μsN يبدأ الجسم بالانزلاق وتهبط قوة الاحتكاك إلى قيمة ثابتة أصغر هي الاحتكاك الحركي μkN.</p>',en:'<p>While the applied force is below the maximum static friction the block stays at rest and friction exactly equals the applied force. Once it exceeds μsN the block starts sliding and friction drops to a smaller constant value, the kinetic friction μkN.</p>'},
+    vars:[['f_s , f_k',{ar:'قوة الاحتكاك السكوني والحركي N',en:'Static and kinetic friction, N'}],['μs , μk',{ar:'معاملا الاحتكاك (بدون وحدة)',en:'Coefficients of friction (unitless)'}],['N',{ar:'القوة العمودية N',en:'Normal force, N'}],['F',{ar:'القوة المؤثرة (قراءة الميزان)',en:'Applied force (balance reading)'}]]},
+  steps:{ar:['ضعي الكتلة الخشبية على السطح الأفقي وقيسي كتلتها، واحسبي القوة العمودية N = mg.','اربطي الميزان الزنبركي بخطاف الكتلة وأمسكيه أفقيًا.','اختاري «سحب تدريجي» واضغطي «بدء»: تزداد قوة السحب ببطء — راقبي قراءة الميزان لحظة بدء الانزلاق (الاحتكاك السكوني الأقصى).','بعد الانزلاق تنخفض القراءة وتثبت أثناء الحركة بسرعة ثابتة (الاحتكاك الحركي).','سجّلي القراءتين، ثم أضيفي كتلًا فوق الكتلة الخشبية وكرري.','ارسمي f مقابل N لكل نوع، واحسبي μs و μk من الميل. كرري لأسطح مختلفة.'],
+         en:['Place the wooden block on the horizontal surface, measure its mass and compute N = mg.','Hook the spring balance to the block and hold it horizontally.','Choose “Gradual pull” and press “Start”: the pull grows slowly — note the balance reading at the instant sliding begins (maximum static friction).','After slipping the reading drops and stays steady while the block moves at constant speed (kinetic friction).','Record both readings, then add masses on top of the block and repeat.','Plot f against N, find μs and μk from the slopes, and repeat for different surfaces.']},
+  conclusion:{ar:'<p>قوة الاحتكاك السكوني متغيرة تساوي القوة المؤثرة حتى تبلغ حدها الأقصى μsN، أما الاحتكاك الحركي فثابت تقريبًا ويساوي μkN، ودائمًا μk &lt; μs. تتناسب قوة الاحتكاك طرديًا مع القوة العمودية وتعتمد على طبيعة السطحين، ولا تعتمد على مساحة التلامس.</p>',en:'<p>Static friction varies to match the applied force up to its maximum μsN, whereas kinetic friction is nearly constant at μkN, with μk &lt; μs. Friction is proportional to the normal force and depends on the nature of the surfaces, not on the contact area.</p>'},
+  quiz:[
+    {q:{ar:'جسم ساكن على سطح أفقي، أثّرنا عليه بقوة 2 N ولم يتحرك. قوة الاحتكاك تساوي:',en:'A block at rest is pushed with 2 N and does not move. The friction force is:'},o:{ar:['صفر','2 N','μs·N دائمًا','أكبر من 2 N'],en:['zero','2 N','always μs·N','greater than 2 N']},a:1,e:{ar:'الاحتكاك السكوني يساوي القوة المؤثرة ما دام الجسم ساكنًا.',en:'Static friction equals the applied force while the body is at rest.'}},
+    {q:{ar:'أيّ العبارات صحيحة عادةً؟',en:'Which is usually true?'},o:{ar:['μk > μs','μk = μs','μk < μs','μk = 0'],en:['μk > μs','μk = μs','μk < μs','μk = 0']},a:2,e:{ar:'بدء الحركة يحتاج قوة أكبر من استمرارها.',en:'Starting motion needs more force than keeping it going.'}},
+    {q:{ar:'عند مضاعفة الكتلة فوق الجسم، قوة الاحتكاك الحركي:',en:'Doubling the mass on the block, kinetic friction:'},o:{ar:['تتضاعف','تقل','لا تتغير','تزيد أربع مرات'],en:['doubles','decreases','is unchanged','quadruples']},a:0,e:{ar:'f_k = μk·N و N تتضاعف.',en:'f_k = μk·N and N doubles.'}},
+    {q:{ar:'كتلة 2 kg، μk = 0.3. قوة الاحتكاك الحركي:',en:'Mass 2 kg, μk = 0.3. Kinetic friction:'},o:{ar:['0.6 N','5.88 N','6.67 N','19.6 N'],en:['0.6 N','5.88 N','6.67 N','19.6 N']},a:1,e:{ar:'f = 0.3 × 2 × 9.8 = 5.88 N.',en:'f = 0.3 × 2 × 9.8 = 5.88 N.'}},
+  ],
+  controls:[
+    {key:'mode',type:'seg',label:{ar:'طريقة السحب',en:'Pull mode'},value:'ramp',options:[{v:'ramp',l:{ar:'سحب تدريجي',en:'Gradual pull'}},{v:'manual',l:{ar:'قوة يدوية',en:'Manual force'}}]},
+    {key:'F',type:'range',label:{ar:'القوة المؤثرة F',en:'Applied force F'},min:0,max:15,step:0.1,value:0,unit:'N',dec:1,dis:P=>P.mode==='ramp'},
+    {key:'add',type:'seg',label:{ar:'كتل إضافية فوق الكتلة الخشبية (200 g)',en:'Extra masses on the 200 g block'},value:0,options:[0,200,400,600,800,1000].map(v=>({v,l:v+''})),fmt:v=>v+' g'},
+    {key:'surf',type:'select',label:{ar:'نوع السطح',en:'Surface type'},value:'wood',options:[
+      {v:'wood',l:{ar:'خشب على خشب (μs 0.50 / μk 0.30)',en:'Wood on wood (μs 0.50 / μk 0.30)'}},{v:'glass',l:{ar:'خشب على زجاج (μs 0.25 / μk 0.18)',en:'Wood on glass (μs 0.25 / μk 0.18)'}},{v:'metal',l:{ar:'خشب على ألمنيوم (μs 0.40 / μk 0.25)',en:'Wood on aluminium (μs 0.40 / μk 0.25)'}},{v:'sand',l:{ar:'ورق صنفرة (μs 0.80 / μk 0.60)',en:'Sandpaper (μs 0.80 / μk 0.60)'}},{v:'rubber',l:{ar:'مطاط (μs 0.90 / μk 0.70)',en:'Rubber (μs 0.90 / μk 0.70)'}},{v:'custom',l:{ar:'معاملات مخصصة',en:'Custom coefficients'}}]},
+    {key:'mus',type:'range',label:{ar:'μs المخصص',en:'Custom μs'},min:0.1,max:1.2,step:0.01,value:0.6,dec:2,dis:P=>P.surf!=='custom'},
+    {key:'muk',type:'range',label:{ar:'μk المخصص (≤ μs)',en:'Custom μk (≤ μs)'},min:0.05,max:1.1,step:0.01,value:0.4,dec:2,dis:P=>P.surf!=='custom'},
+  ],
+  table:[{k:'m',l:{ar:'الكتلة m',en:'Mass m'},u:'kg',d:2},{k:'N',l:{ar:'القوة العمودية N',en:'Normal N'},u:'N',d:2},{k:'Fs',l:{ar:'f_s الأقصى',en:'max f_s'},u:'N',d:2},{k:'Fk',l:{ar:'f_k',en:'f_k'},u:'N',d:2},{k:'mus',l:{ar:'μs',en:'μs'},u:'',d:3},{k:'muk',l:{ar:'μk',en:'μk'},u:'',d:3}],
+  series:()=>[0,200,400,600,800,1000].map(add=>({add})),
+  chart(rows){ return {xLabel:{ar:'القوة العمودية N (N)',en:'Normal force N (N)'},yLabel:{ar:'قوة الاحتكاك f (N)',en:'Friction f (N)'},sub:{ar:'الميل = μ',en:'slope = μ'},
+    series:[{name:{ar:'الاحتكاك السكوني الأقصى',en:'Max static friction'},color:'#60a5fa',fit:true,points:rows.map(r=>({x:r.N,y:r.Fs}))},{name:{ar:'الاحتكاك الحركي',en:'Kinetic friction'},color:'#f97316',fit:true,points:rows.map(r=>({x:r.N,y:r.Fk}))}]}; },
+  results(rows){ if(rows.length<2) return null; const fs=linFit(rows.map(r=>({x:r.N,y:r.Fs}))), fk=linFit(rows.map(r=>({x:r.N,y:r.Fk}))); const l=rows[rows.length-1];
+    return [{l:{ar:'μs من الميل',en:'μs from slope'},v:fx(fs.m,3)},{l:{ar:'μk من الميل',en:'μk from slope'},v:fx(fk.m,3)},{l:{ar:'القيم المرجعية للسطح',en:'Surface reference values'},v:`μs ${fx(l.rs,2)} / μk ${fx(l.rk,2)}`},{l:{ar:'النسبة μk / μs',en:'Ratio μk / μs'},v:fx(fk.m/fs.m,3)}]; },
+  create(api){
+    const {svg,P}=api; const SF={wood:[.5,.3,'#a16207'],glass:[.25,.18,'rgba(147,197,253,.55)'],metal:[.4,.25,'#94a3b8'],sand:[.8,.6,'#a8a29e'],rubber:[.9,.7,'#27272a'],custom:[0,0,'#7c3aed']};
+    const yb=430, ppc=3, x0=70, bw=130, bh=60, mB=0.2; // board top y, px per cm
+    let x=0, v=0, F=0, sliding=false, ramp=0, peak=0, fkMeas=null, peakSeen=null, trace=[], tt=0, msg='';
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      <rect x="20" y="${yb+24}" width="860" height="18" fill="url(#gWood)"/><rect x="40" y="${yb+42}" width="16" height="122" fill="#5b3a1a"/><rect x="844" y="${yb+42}" width="16" height="122" fill="#5b3a1a"/>
+      <rect x="30" y="${yb}" width="${x0+540}" height="24" rx="3" fill="#3f2a14" stroke="#7c4a1c"/>
+      <rect id="fr-surf" x="34" y="${yb}" width="${x0+532}" height="7" fill="#a16207"/><g id="fr-tex"></g>
+      ${SV.hRuler(x0+20,yb+8,ppc*1,150,25,14).replace(/height="14"/,'height="14" opacity=".9"')}
+      <rect x="${x0+560}" y="${yb-10}" width="40" height="34" rx="3" fill="#374151"/><text x="${x0+580}" y="${yb+12}" text-anchor="middle" font-size="9" fill="#cbd5e1" font-family="JetBrains Mono,monospace">STOP</text>
+      <g id="fr-block"></g>
+      <line id="fr-str" stroke="#e5e7eb" stroke-width="1.6"/>
+      <g id="fr-bal"></g>
+      <g id="fr-arrows">${SV.arrow('fr-Fa','#60a5fa',4)}${SV.arrow('fr-fa','#f97316',4)}${SV.arrow('fr-Na','#4ade80',3)}${SV.arrow('fr-Wa','#f87171',3)}
+        <text id="fr-Ft" font-size="12" font-weight="600" fill="#93c5fd" font-family="JetBrains Mono,monospace"></text><text id="fr-ft" font-size="12" font-weight="600" fill="#fdba74" font-family="JetBrains Mono,monospace"></text>
+        <text id="fr-Nt" font-size="11" fill="#86efac" font-family="JetBrains Mono,monospace"></text><text id="fr-Wt" font-size="11" fill="#fca5a5" font-family="JetBrains Mono,monospace"></text></g>
+      <rect id="fr-banner" x="250" y="300" width="400" height="34" rx="17"/><text id="fr-bt" x="450" y="322" text-anchor="middle" font-size="14" font-weight="700" font-family="IBM Plex Sans Arabic,system-ui,sans-serif"></text>
+      <!-- micro contact zoom -->
+      <defs><clipPath id="fr-clip"><circle cx="130" cy="150" r="78"/></clipPath></defs>
+      <circle cx="130" cy="150" r="80" fill="#0a0e14" stroke="#2f3b4d" stroke-width="2"/>
+      <g clip-path="url(#fr-clip)"><path id="fr-zb" fill="#57534e"/><path id="fr-zt" fill="#b45309"/><g id="fr-zl"></g></g>
+      <text x="130" y="248" text-anchor="middle" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'تكبير سطح التلامس',en:'Contact surface (zoom)'})}</text>
+      <!-- live f–t graph -->
+      <g transform="translate(560,40)"><rect width="320" height="190" rx="10" fill="rgba(10,14,20,.88)" stroke="#2f3b4d"/>
+        <text x="12" y="20" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'قوة الاحتكاك مع الزمن (قراءة حية)',en:'Friction force vs time (live)'})}</text>
+        <line x1="34" y1="172" x2="310" y2="172" stroke="#3a4757"/><line x1="34" y1="30" x2="34" y2="172" stroke="#3a4757"/>
+        <line id="fr-gs" x1="34" x2="310" stroke="#60a5fa" stroke-dasharray="4 3" opacity=".7"/><text id="fr-gst" x="306" text-anchor="end" font-size="10" fill="#93c5fd" font-family="JetBrains Mono,monospace">μsN</text>
+        <line id="fr-gk" x1="34" x2="310" stroke="#f97316" stroke-dasharray="4 3" opacity=".7"/><text id="fr-gkt" x="306" text-anchor="end" font-size="10" fill="#fdba74" font-family="JetBrains Mono,monospace">μkN</text>
+        <polyline id="fr-gl" fill="none" stroke="#e7edf4" stroke-width="2"/><g id="fr-gy"></g><text x="172" y="186" font-size="9.5" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono,monospace">t (s)</text></g>
+      ${SV.label('frictionApp',300,yb+20,240,560,'l')}
+      ${SV.label('surface',540,yb+3,600,520,'r')}
+      ${SV.label('woodBlock',150,yb-20,40,330,'r')}
+      ${SV.label('springBalance',300,yb-30,390,250,'r')}
+      ${SV.label('slottedMasses',150,yb-70,40,282,'r')}
+      ${SV.label('surfaces',100,yb+4,40,520,'r')}
+    `);
+    const mu=()=>P.surf==='custom'?[P.mus,Math.min(P.muk,P.mus)]:SF[P.surf].slice(0,2);
+    const mT=()=>mB+P.add/1000, Nf=()=>mT()*g;
+    const xMax=()=> (540-bw-20-200)/ppc/100; // m of travel before the stop (balance+hand space)
+    function friction(){ const [ms,mk]=mu(), N=Nf(); if(!sliding){ return Math.min(F, ms*N); } return mk*N; }
+    function texture(){ const c=SF[P.surf][2]; SV.at('fr-surf',{fill:c}); let s='';
+      if(P.surf==='sand') for(let i=0;i<90;i++) s+=`<circle cx="${36+i*6.8}" cy="${yb+2+(i*7)%5}" r="1" fill="#e7e5e4" opacity=".6"/>`;
+      if(P.surf==='glass') s+=`<rect x="34" y="${yb}" width="${x0+532}" height="2" fill="#fff" opacity=".4"/>`;
+      if(P.surf==='wood') for(let i=0;i<12;i++) s+=`<path d="M${40+i*52} ${yb+2}q20 3 40 0" stroke="#78350f" fill="none"/>`;
+      document.getElementById('fr-tex').innerHTML=s; }
+    function render(){
+      const bx=x0+20+x*100*ppc, by=yb-bh, n=P.add/200;
+      let s=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="url(#gWood)" stroke="${sliding?'#f97316':'#60a5fa'}" stroke-width="${sliding?3:2}"/>`;
+      for(let i=0;i<4;i++) s+=`<path d="M${bx+6} ${by+12+i*12}q${bw/2} ${i%2?5:-5} ${bw-12} 0" stroke="#78350f" fill="none" opacity=".7"/>`;
+      s+=`<circle cx="${bx+bw+6}" cy="${by+bh/2}" r="5" fill="none" stroke="#9ca3af" stroke-width="2.5"/>`;
+      for(let i=0;i<n;i++) s+=`<rect x="${bx+25}" y="${by-12-i*12}" width="${bw-50}" height="11" rx="4" fill="url(#gBrass)" stroke="#78350f" stroke-width=".6"/><rect x="${bx+bw/2-3}" y="${by-12-i*12}" width="6" height="6" fill="#0a0e14"/>`;
+      s+=`<text x="${bx+bw/2}" y="${by+bh/2+4}" text-anchor="middle" font-size="11" fill="#fde68a" font-family="JetBrains Mono,monospace">${(mT()*1000).toFixed(0)} g</text>`;
+      if(sliding) for(let i=0;i<3;i++) s+=`<line x1="${bx-14-i*12}" x2="${bx-34-i*12}" y1="${by+14+i*14}" y2="${by+14+i*14}" stroke="#fdba74" stroke-width="2" opacity="${.8-i*.2}"/>`;
+      document.getElementById('fr-block').innerHTML=s;
+      SV.moveLabel('woodBlock',bx+20,by+bh-6); SV.moveLabel('slottedMasses',bx+40,n?by-8:by+4);
+      // spring balance (horizontal), body pulled to the right
+      const sx=bx+bw+30, ext=F*7.5; let b=`<line x1="${bx+bw+11}" y1="${by+bh/2}" x2="${sx}" y2="${by+bh/2}" stroke="#e5e7eb" stroke-width="1.6"/>`;
+      b+=`<rect x="${sx}" y="${by+bh/2-4}" width="${20+ext}" height="8" fill="#9ca3af"/>`;
+      const bx2=sx+16+ext; b+=`<rect x="${bx2}" y="${by+bh/2-17}" width="170" height="34" rx="6" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/><rect x="${bx2+8}" y="${by+bh/2-11}" width="154" height="22" rx="3" fill="#f1f5f9"/>`;
+      for(let i=0;i<=40;i++){ const xx=bx2+12+i*3.6; b+=`<line x1="${xx}" x2="${xx}" y1="${by+bh/2+11}" y2="${by+bh/2+11-(i%10===0?10:i%2?3:6)}" stroke="#111" stroke-width="${i%10?0.6:1.2}"/>`+(i%10===0?`<text x="${xx}" y="${by+bh/2-2}" text-anchor="middle" font-size="7.5" fill="#111" font-family="JetBrains Mono,monospace">${i/2}</text>`:''); }
+      const pxp=bx2+12+(F/20)*144; b+=`<rect x="${pxp-1.5}" y="${by+bh/2-11}" width="3" height="22" fill="#ef4444"/>`;
+      b+=`<line x1="${bx2+170}" y1="${by+bh/2}" x2="${bx2+196}" y2="${by+bh/2}" stroke="#9ca3af" stroke-width="3"/><circle cx="${bx2+204}" cy="${by+bh/2}" r="8" fill="none" stroke="#9ca3af" stroke-width="3"/>`;
+      b+=`<path d="M${bx2+204} ${by+bh/2-14} q26 -6 30 10 q2 18 -24 20 q-14 0 -14 -10" fill="#d6a77a" stroke="#a16207"/>`;
+      b+=`<rect x="${bx2+50}" y="${by+bh/2-44}" width="70" height="20" rx="4" fill="#111827" stroke="#60a5fa"/><text x="${bx2+85}" y="${by+bh/2-30}" text-anchor="middle" font-size="12" fill="#bfdbfe" font-family="JetBrains Mono,monospace">${F.toFixed(2)} N</text>`;
+      document.getElementById('fr-bal').innerHTML=b; SV.moveLabel('springBalance',bx2+40,by+bh/2-17);
+      // arrows
+      const f=friction(), sc=9, cyA=by+bh/2;
+      SV.setLine('fr-Fa',bx+bw/2+10,cyA-16,bx+bw/2+10+Math.max(F*sc,0.1),cyA-16,F>0.01); SV.at('fr-Ft',{x:bx+bw/2+14,y:cyA-24}).textContent=F>0.01?'F':'';
+      SV.setLine('fr-fa',bx+bw/2,yb-4,bx+bw/2-f*sc,yb-4,f>0.01); SV.at('fr-ft',{x:bx+bw/2-f*sc-4,y:yb-10,'text-anchor':'end'}).textContent=f>0.01?(sliding?'f_k=':'f_s=')+f.toFixed(2)+'N':'';
+      SV.at('fr-fa',{stroke:sliding?'#f97316':'#38bdf8'}); SV.at('fr-ft',{fill:sliding?'#fdba74':'#7dd3fc'});
+      SV.setLine('fr-Na',bx+18,by,bx+18,by-20-Nf()*2.4); SV.at('fr-Nt',{x:bx+24,y:by-14-Nf()*2.4}).textContent='N';
+      SV.setLine('fr-Wa',bx+bw-18,by+bh,bx+bw-18,by+bh+18+Nf()*2.4); SV.at('fr-Wt',{x:bx+bw-12,y:by+bh+12+Nf()*2.4}).textContent='W';
+      // banner
+      const [ms,mk]=mu(), N=Nf(); let txt, col, bg;
+      if(msg){txt=msg;col='#fcd34d';bg='rgba(245,181,74,.12)';}
+      else if(sliding){txt=L({ar:'منزلق ← احتكاك حركي ثابت f_k = μk·N',en:'Sliding → constant kinetic friction f_k = μk·N'});col='#fdba74';bg='rgba(249,115,22,.14)';}
+      else if(F>0.01){txt=L({ar:'ساكن ← احتكاك سكوني يساوي القوة المؤثرة ('+(F/(ms*N)*100).toFixed(0)+'% من الحد الأقصى)',en:'At rest → static friction equals applied force ('+(F/(ms*N)*100).toFixed(0)+'% of max)'});col='#93c5fd';bg='rgba(96,165,250,.12)';}
+      else {txt=L({ar:'لا توجد قوة مؤثرة',en:'No applied force'});col='#94a3b8';bg='rgba(148,163,184,.08)';}
+      SV.at('fr-banner',{fill:bg,stroke:col}); const bt=SV.at('fr-bt',{fill:col}); bt.textContent=txt;
+      // zoom: interlocking asperities; top shifts elastically when static, scrolls when sliding
+      const shift = sliding? -(x*100*ppc*4)%40 : -(F/(ms*N))*5; const yc=150;
+      let pb=`M40 ${yc+90} L40 ${yc+4}`, pt=`M40 ${yc-90} L40 ${yc-4}`;
+      for(let i=0;i<=12;i++){ const xx=40+i*16; pb+=` L${xx} ${yc+((i%2)?-6:6)+(i%3)}`; }
+      for(let i=-2;i<=14;i++){ const xx=40+i*16+shift%32; pt+=` L${xx} ${yc+((i%2)?-8:4)-(sliding?6:0)}`; }
+      pb+=` L232 ${yc+90}Z`; pt+=` L232 ${yc-90}Z`;
+      SV.at('fr-zb',{d:pb,fill:SF[P.surf][2]==='rgba(147,197,253,.55)'?'#60a5fa':SF[P.surf][2]}); SV.at('fr-zt',{d:pt});
+      document.getElementById('fr-zl').innerHTML = sliding? [0,1,2].map(i=>`<line x1="${70+i*40}" x2="${100+i*40}" y1="${yc-40}" y2="${yc-40}" stroke="#fdba74" stroke-width="2" marker-end="url(#arr)"/>`).join('') : '';
+      // live graph
+      const fmax=Math.max(ms*N*1.2,1), T=Math.max(10,tt), yv=(f)=>172-f/fmax*140;
+      SV.at('fr-gs',{y1:yv(ms*N),y2:yv(ms*N)}); SV.at('fr-gst',{y:yv(ms*N)-3}); SV.at('fr-gk',{y1:yv(mk*N),y2:yv(mk*N)}); SV.at('fr-gkt',{y:yv(mk*N)+11});
+      SV.at('fr-gl',{points:trace.map(p=>`${34+p[0]/T*276},${yv(p[1])}`).join(' ')});
+      document.getElementById('fr-gy').innerHTML=[0,.5,1].map(k=>`<text x="30" y="${yv(fmax*k/1.2)+3}" text-anchor="end" font-size="9" fill="#64748b" font-family="JetBrains Mono,monospace">${(fmax*k/1.2).toFixed(1)}</text>`).join('');
+    }
+    const S={
+      frame(dt,run){
+        const [ms,mk]=mu(), N=Nf(), m=mT();
+        if(run){
+          if(P.mode==='ramp'){ if(!sliding){ F+=0.9*dt; } else { F = mk*N + m*(0.12-v)*6; F=Math.max(0,F); } }
+          else F=P.F;
+          if(!sliding && F>ms*N){ sliding=true; peakSeen=F; }
+          if(sliding){ const a=(F-mk*N)/m; v+=a*dt; if(v<=0){ v=0; if(F<=ms*N) sliding=false; } x+=v*dt; if(sliding) fkMeas=mk*N; }
+          tt+=dt; if(!trace.length||tt-trace[trace.length-1][0]>0.05) trace.push([tt,friction()]);
+          if(x>=xMax()){ x=xMax(); v=0; sliding=false; msg=L({ar:'وصلت الكتلة لنهاية السطح — اضغطي إعادة ضبط',en:'Block reached the end — press Reset'}); api.pause(); }
+        } else if(P.mode==='manual'){ F=P.F; }
+        if(F>peak&&!sliding) peak=F;
+        render();
+      },
+      start(){ msg=''; if(x>=xMax()-1e-6) S.reset(); if(P.mode==='ramp' && !sliding && tt===0){ F=0; } },
+      paramChanged(k){ texture(); if(k==='F'){ if(P.mode==='manual') api.play(); return; } if(k==='mode'||k==='add'||k==='surf'||k==='mus'||k==='muk'||k==='*'){ App.running=false; App.syncRun(); S.reset(); } },
+      reset(){ x=0; v=0; sliding=false; F=P.mode==='manual'?P.F:0; peak=0; peakSeen=null; fkMeas=null; trace=[]; tt=0; msg=''; texture(); render(); },
+      readings(){ const [ms,mk]=mu(), N=Nf(), f=friction();
+        return [{l:{ar:'قراءة الميزان F',en:'Balance reading F'},v:F.toFixed(2),u:'N',hl:1},{l:{ar:'قوة الاحتكاك f',en:'Friction force f'},v:f.toFixed(2),u:'N',hl:1,c:sliding?'#fdba74':'#93c5fd'},
+          {l:{ar:'نوع الاحتكاك',en:'Friction type'},v:sliding?L({ar:'حركي',en:'Kinetic'}):L({ar:'سكوني',en:'Static'}),c:sliding?'#f97316':'#60a5fa'},{l:{ar:'القوة العمودية N',en:'Normal force N'},v:N.toFixed(2),u:'N'},
+          {l:{ar:'f_s الأقصى المقاس',en:'Measured max f_s'},v:peakSeen?peakSeen.toFixed(2):'—',u:'N'},{l:{ar:'f_k المقاس',en:'Measured f_k'},v:fkMeas?fkMeas.toFixed(2):'—',u:'N'},
+          {l:{ar:'السرعة v',en:'Speed v'},v:(v*100).toFixed(1),u:'cm/s'},{l:{ar:'التسارع a',en:'Acceleration a'},v:(sliding?(F-mk*N)/mT():0).toFixed(2),u:'m/s²'}]; },
+      calcs(){ const [ms,mk]=mu(), N=Nf(); return [
+        `N = m·g = ${mT().toFixed(2)} × 9.8 = <em>${N.toFixed(2)} N</em>`,
+        `f_s,max = μs·N = ${ms.toFixed(2)} × ${N.toFixed(2)} = <em>${(ms*N).toFixed(2)} N</em>`,
+        `f_k = μk·N = ${mk.toFixed(2)} × ${N.toFixed(2)} = <em>${(mk*N).toFixed(2)} N</em>`,
+        peakSeen?`μs = f_s,max/N = ${peakSeen.toFixed(2)}/${N.toFixed(2)} = <em>${(peakSeen/N).toFixed(3)}</em>`:`a = (F − f_k)/m = <em>${sliding?((F-mk*N)/mT()).toFixed(2):'0.00'} m/s²</em>`]; },
+      record(instant){ const [ms,mk]=mu(), N=Nf(); const r=v=>Math.round(v*20)/20; // spring balance resolution 0.05 N
+        const Fs = (!instant&&peakSeen)? r(peakSeen) : r(ms*N), Fk=(!instant&&fkMeas)? r(fkMeas) : r(mk*N);
+        return {m:mT(),N,Fs,Fk,mus:Fs/N,muk:Fk/N,rs:ms,rk:mk}; },
+    };
+    texture(); S.reset(); return S;
+  }
+});
+
+</script>
+<script>
+/* 7. Boyle's Law – cylinder, movable piston and Bourdon pressure gauge */
+App.register({
+  id:'boyle', color:'#2dd4bf', view:'0 0 900 640',
+  title:{ar:'قانون بويل',en:"Boyle's Law"},
+  desc:{ar:'أسطوانة غاز بمكبس متحرك متصلة بمقياس ضغط؛ اسحبي المكبس لتغيير حجم الغاز وراقبي الضغط يتغير عند ثبوت درجة الحرارة.',en:'A gas cylinder with a movable piston connected to a pressure gauge; drag the piston to change the gas volume and watch the pressure change at constant temperature.'},
+  thumb:`<rect x="20" y="78" width="110" height="34" rx="4" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".7"/><rect x="88" y="79" width="8" height="32" fill="#475569"/><rect x="96" y="92" width="80" height="6" fill="url(#gMetalV)"/><rect x="174" y="82" width="8" height="26" rx="2" fill="#9ca3af"/>
+    ${[[30,88],[46,100],[60,86],[74,104],[40,96],[66,94]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#5eead4"/>`).join('')}<path d="M20 95h-8V50h28" stroke="#64748b" stroke-width="4" fill="none"/>
+    <circle cx="66" cy="40" r="26" fill="#f8fafc" stroke="#9ca3af" stroke-width="4"/><line x1="66" y1="40" x2="80" y2="28" stroke="#dc2626" stroke-width="2.5"/><circle cx="66" cy="40" r="3" fill="#111"/>`,
+  tools:['boyleApp','gasCyl','piston','gauge','tube','volScale'],
+  objective:{ar:'<p>التحقق من قانون بويل: عند ثبوت درجة الحرارة وكمية الغاز، يتناسب ضغط الغاز عكسيًا مع حجمه، أي أن حاصل ضرب الضغط في الحجم مقدار ثابت (PV = ثابت).</p>',en:'<p>Verify Boyle’s law: for a fixed amount of gas at constant temperature, pressure is inversely proportional to volume — the product PV stays constant.</p>'},
+  law:{eqs:['P₁ V₁ = P₂ V₂','P = k / V   ,   k = nRT'],
+    note:{ar:'<p>يُحرَّك المكبس ببطء حتى تبقى درجة حرارة الغاز ثابتة. الرسم البياني بين P و V منحنى (قطع زائد)، وبين P و 1/V خط مستقيم يمر بنقطة الأصل ميله k = nRT.</p>',en:'<p>The piston is moved slowly so the gas temperature stays constant. P against V is a curve (hyperbola); P against 1/V is a straight line through the origin with slope k = nRT.</p>'},
+    vars:[['P',{ar:'الضغط المطلق kPa',en:'Absolute pressure, kPa'}],['V',{ar:'حجم الغاز mL',en:'Gas volume, mL'}],['T',{ar:'درجة الحرارة المطلقة K',en:'Absolute temperature, K'}],['n , R',{ar:'عدد المولات وثابت الغازات 8.314 J/mol·K',en:'Moles and gas constant 8.314 J/mol·K'}]]},
+  steps:{ar:['تأكدي من إحكام توصيل الأسطوانة بمقياس الضغط عبر أنبوب التوصيل، وأن المكبس عند 40 mL والضغط ≈ الضغط الجوي.','سجّلي الحجم الابتدائي V₁ والضغط P₁ ودرجة حرارة الغرفة.','اسحبي مقبض المكبس (أو استخدمي المنزلق) لتغيير الحجم ببطء، وانتظري ثبات مؤشر مقياس الضغط.','اقرئي الحجم من التدريج والضغط من المقياس، ثم اضغطي «تسجيل القراءة».','كرري لعدة أحجام بين 12 و 60 mL مع إبقاء درجة الحرارة ثابتة.','احسبي PV لكل قراءة، وارسمي P مقابل V ثم P مقابل 1/V.'],
+         en:['Make sure the cylinder is sealed to the pressure gauge via the connecting tube, with the piston at 40 mL and pressure ≈ atmospheric.','Record the initial volume V₁, pressure P₁ and room temperature.','Drag the piston handle (or use the slider) slowly to change the volume and wait for the gauge needle to settle.','Read the volume from the scale and the pressure from the gauge, then press “Record reading”.','Repeat for several volumes between 12 and 60 mL keeping the temperature constant.','Compute PV for each reading and plot P vs V, then P vs 1/V.']},
+  conclusion:{ar:'<p>عند ثبوت درجة الحرارة يزداد ضغط الغاز عندما يقل حجمه والعكس، ويبقى حاصل الضرب PV ثابتًا تقريبًا لكل القراءات، والخط البياني بين P و 1/V مستقيم يمر بنقطة الأصل، مما يحقق قانون بويل. رفع درجة الحرارة يزيد قيمة الثابت PV.</p>',en:'<p>At constant temperature the gas pressure rises as its volume falls and vice-versa; PV stays practically constant, and P vs 1/V is a straight line through the origin — confirming Boyle’s law. Raising the temperature increases the constant PV.</p>'},
+  quiz:[
+    {q:{ar:'غاز حجمه 40 mL وضغطه 100 kPa. إذا انضغط إلى 20 mL عند نفس درجة الحرارة يصبح ضغطه:',en:'A gas at 40 mL and 100 kPa is compressed to 20 mL at the same temperature. Its pressure becomes:'},o:{ar:['50 kPa','100 kPa','200 kPa','400 kPa'],en:['50 kPa','100 kPa','200 kPa','400 kPa']},a:2,e:{ar:'P₂ = P₁V₁/V₂ = 100×40/20 = 200 kPa.',en:'P₂ = P₁V₁/V₂ = 100×40/20 = 200 kPa.'}},
+    {q:{ar:'شكل العلاقة البيانية بين P و 1/V:',en:'The graph of P against 1/V is:'},o:{ar:['قطع زائد','خط مستقيم يمر بالأصل','خط أفقي','قطع مكافئ'],en:['a hyperbola','a straight line through the origin','a horizontal line','a parabola']},a:1,e:{ar:'P = k·(1/V).',en:'P = k·(1/V).'}},
+    {q:{ar:'لماذا نحرك المكبس ببطء؟',en:'Why move the piston slowly?'},o:{ar:['لزيادة الكتلة','لتبقى درجة حرارة الغاز ثابتة','لتقليل الحجم','لتحطيم المقياس'],en:['to increase mass','to keep the gas temperature constant','to reduce volume','to protect the gauge']},a:1,e:{ar:'الضغط السريع يرفع حرارة الغاز فلا يتحقق شرط ثبوت T.',en:'Fast compression heats the gas, breaking the constant-T condition.'}},
+    {q:{ar:'عند رفع درجة حرارة الغاز مع ثبوت الحجم فإن قراءة مقياس الضغط:',en:'Raising the temperature at fixed volume, the gauge reading:'},o:{ar:['تقل','تزداد','لا تتغير','تصبح صفرًا'],en:['decreases','increases','is unchanged','becomes zero']},a:1,e:{ar:'P = nRT/V تزداد مع T.',en:'P = nRT/V increases with T.'}},
+  ],
+  controls:[
+    {key:'V',type:'range',label:{ar:'حجم الغاز V (اسحبي المكبس)',en:'Gas volume V (drag the piston)'},min:10,max:60,step:0.5,value:40,unit:'mL',dec:1},
+    {key:'T',type:'range',label:{ar:'درجة الحرارة (ثابتة أثناء التجربة)',en:'Temperature (kept constant)'},min:0,max:80,step:1,value:20,unit:'°C'},
+    {key:'plot',type:'seg',label:{ar:'الرسم البياني',en:'Graph'},value:'PV',options:[{v:'PV',l:'P – V'},{v:'Pinv',l:'P – 1/V'}]},
+    {type:'note',text:{ar:'زر «بدء» يحرّك المكبس ببطء ذهابًا وإيابًا تلقائيًا. يمكنك أيضًا سحب مقبض المكبس مباشرة.',en:'“Start” moves the piston slowly back and forth automatically. You can also drag the piston handle directly.'}},
+  ],
+  table:[{k:'V',l:{ar:'الحجم V',en:'Volume V'},u:'mL',d:1},{k:'P',l:{ar:'الضغط P',en:'Pressure P'},u:'kPa',d:1},{k:'iV',l:{ar:'1/V',en:'1/V'},u:'mL⁻¹',d:4},{k:'PV',l:{ar:'P × V',en:'P × V'},u:'kPa·mL',d:0},{k:'T',l:{ar:'T',en:'T'},u:'°C',d:0}],
+  series:()=>[60,50,40,30,25,20,15,12].map(V=>({V})),
+  chart(rows,P){ const T=rows.length?rows[rows.length-1].T:P.T; const k=101.325*40*(T+273.15)/293.15;
+    if(P.plot==='Pinv') return {xLabel:{ar:'1/V (mL⁻¹)',en:'1/V (mL⁻¹)'},yLabel:{ar:'P (kPa)',en:'P (kPa)'},sub:{ar:'الميل = PV = nRT',en:'slope = PV = nRT'},series:[{name:{ar:'القراءات',en:'Readings'},color:'#2dd4bf',fit:true,points:rows.map(r=>({x:r.iV,y:r.P}))}]};
+    return {xLabel:{ar:'الحجم V (mL)',en:'Volume V (mL)'},yLabel:{ar:'الضغط P (kPa)',en:'Pressure P (kPa)'},sub:{ar:'منحنى P = k/V',en:'curve P = k/V'},series:[{name:{ar:'القراءات',en:'Readings'},color:'#2dd4bf',points:rows.map(r=>({x:r.V,y:r.P}))}],
+      curve:{x0:10,x1:60,f:v=>k/v,color:'#a78bfa',name:{ar:'P = k/V (نظري)',en:'P = k/V (theory)'}}}; },
+  results(rows){ if(rows.length<2) return null; const pv=rows.map(r=>r.PV), m=pv.reduce((a,b)=>a+b,0)/pv.length, sd=Math.sqrt(pv.reduce((a,b)=>a+(b-m)**2,0)/pv.length);
+    const f=linFit(rows.map(r=>({x:r.iV,y:r.P}))); const T=rows[rows.length-1].T+273.15;
+    return [{l:{ar:'متوسط PV',en:'Mean PV'},v:fx(m,0)+' kPa·mL'},{l:{ar:'التغير النسبي في PV',en:'Relative spread of PV'},v:fx(sd/m*100,2)+' %'},{l:{ar:'ميل P مقابل 1/V',en:'Slope of P vs 1/V'},v:fx(f.m,0)+' kPa·mL'},{l:{ar:'عدد مولات الهواء n = PV/RT',en:'Moles of air n = PV/RT'},v:fx(m*1e-3/(8.314*T)*1000,3)+' mmol'},{l:{ar:'معامل الارتباط R²',en:'Linearity R²'},v:fx(f.r2,4)}]; },
+  create(api){
+    const {svg,P}=api; const X0=100, ppm=6 /*px per mL*/, yc=420, ih=84, rodL=380, n0=101.325*40/293.15; // PV/T constant (kPa·mL/K)
+    const gx=250, gy=170, gr=102;
+    let Pshow=101.3, dir=-1, ref=null, drag=false;
+    const parts=[]; for(let i=0;i<70;i++) parts.push({x:Math.random(),y:Math.random(),a:Math.random()*6.283});
+    svg.insertAdjacentHTML('beforeend',`
+      <rect x="0" y="606" width="900" height="34" fill="#0f141b"/><line x1="0" x2="900" y1="606" y2="606" stroke="#263241"/>
+      <rect x="40" y="560" width="720" height="18" rx="4" fill="url(#gBase)" stroke="#6b7280"/>
+      <rect x="140" y="${yc+ih/2+8}" width="16" height="${560-yc-ih/2-8}" fill="url(#gMetal)"/><rect x="${X0+60*ppm-60}" y="${yc+ih/2+8}" width="16" height="${560-yc-ih/2-8}" fill="url(#gMetal)"/>
+      <path d="M128 ${yc+ih/2+8}h40M${X0+60*ppm-72} ${yc+ih/2+8}h40" stroke="#6b7280" stroke-width="6"/>
+      <!-- connecting tube cylinder -> gauge -->
+      <path d="M${X0-8} ${yc} H70 V${gy+60} Q70 ${gy+gr+30} ${gx-40} ${gy+gr+30} H${gx} V${gy+gr}" fill="none" stroke="#475569" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M${X0-8} ${yc} H70 V${gy+60} Q70 ${gy+gr+30} ${gx-40} ${gy+gr+30} H${gx} V${gy+gr}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" opacity=".6"/>
+      <!-- gas region -->
+      <rect id="by-gas" x="${X0}" y="${yc-ih/2}" height="${ih}" fill="rgba(45,212,191,.07)"/>
+      <g id="by-parts"></g>
+      <!-- cylinder glass -->
+      <rect x="${X0-10}" y="${yc-ih/2-8}" width="${60*ppm+40}" height="${ih+16}" rx="8" fill="url(#gGlass)" stroke="#93c5fd" stroke-opacity=".8" stroke-width="2.5"/>
+      <rect x="${X0-16}" y="${yc-ih/2-12}" width="14" height="${ih+24}" rx="3" fill="#475569" stroke="#94a3b8"/>
+      <rect x="${X0+60*ppm+26}" y="${yc-ih/2-12}" width="14" height="${ih+24}" rx="3" fill="#475569" stroke="#94a3b8"/>
+      ${Array.from({length:61},(_,i)=>{const xx=X0+i*ppm;const big=i%10===0, mid=i%5===0;return `<line x1="${xx}" x2="${xx}" y1="${yc-ih/2-8}" y2="${yc-ih/2-8+(big?16:mid?11:6)}" stroke="#e2e8f0" stroke-width="${big?1.4:.7}"/>`+(big?`<text x="${xx}" y="${yc-ih/2-14}" text-anchor="middle" font-size="11" fill="#e2e8f0" font-family="JetBrains Mono,monospace">${i}</text>`:'');}).join('')}
+      <text x="${X0+60*ppm+10}" y="${yc-ih/2-14}" font-size="10" fill="#93c5fd" font-family="JetBrains Mono,monospace">mL</text>
+      <!-- piston + rod + handle -->
+      <g id="by-pist" style="cursor:ew-resize"></g>
+      <!-- gauge -->
+      <g id="by-gauge"></g>
+      <!-- thermometer -->
+      <g transform="translate(600,40)"><rect x="-6" y="0" width="64" height="250" rx="10" fill="rgba(10,14,20,.85)" stroke="#2f3b4d"/>
+        <rect x="20" y="16" width="12" height="190" rx="6" fill="#f8fafc" stroke="#94a3b8"/><circle cx="26" cy="220" r="14" fill="#ef4444" stroke="#94a3b8"/>
+        <rect id="by-th" x="23" width="6" fill="#ef4444"/>
+        ${Array.from({length:9},(_,i)=>`<line x1="34" x2="40" y1="${200-i*22}" y2="${200-i*22}" stroke="#cbd5e1"/><text x="42" y="${203-i*22}" font-size="8.5" fill="#cbd5e1" font-family="JetBrains Mono,monospace">${i*10}</text>`).join('')}
+        <text id="by-tt" x="26" y="246" text-anchor="middle" font-size="11" fill="#fca5a5" font-family="JetBrains Mono,monospace"></text></g>
+      <g transform="translate(690,40)"><rect width="190" height="120" rx="10" fill="rgba(10,14,20,.85)" stroke="#2f3b4d"/>
+        <text x="95" y="24" text-anchor="middle" font-size="11" fill="#8b98a8" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">P₁V₁ = P₂V₂</text>
+        <text id="by-p1" x="95" y="54" text-anchor="middle" font-size="12.5" fill="#a78bfa" font-family="JetBrains Mono,monospace"></text>
+        <text id="by-p2" x="95" y="80" text-anchor="middle" font-size="12.5" fill="#5eead4" font-family="JetBrains Mono,monospace"></text>
+        <text id="by-pd" x="95" y="106" text-anchor="middle" font-size="11" fill="#8b98a8" font-family="JetBrains Mono,monospace"></text></g>
+      ${SV.label('gauge',gx+gr*0.7,gy-gr*0.7,420,60,'r')}
+      ${SV.label('tube',70,330,20,280,'r')}
+      ${SV.label('gasCyl',X0+40,yc+ih/2,180,520,'r')}
+      ${SV.label('volScale',X0+300,yc-ih/2-4,420,300,'r')}
+      ${SV.label('piston',500,yc,560,520,'r')}
+      ${SV.label('boyleApp',X0+60*ppm+30,560,720,470,'r')}
+    `);
+    const Pcalc=()=>n0*(P.T+273.15)/P.V;
+    function gauge(){ const max=500, a0=-225, sweep=270; let s=`<circle cx="${gx}" cy="${gy}" r="${gr+10}" fill="url(#gMetal)"/><circle cx="${gx}" cy="${gy}" r="${gr}" fill="#f8fafc"/>`;
+      for(let i=0;i<=100;i++){ const a=(a0+sweep*i/100)*Math.PI/180, big=i%10===0, mid=i%5===0; const r1=gr-(big?16:mid?11:6); s+=`<line x1="${gx+r1*Math.cos(a)}" y1="${gy+r1*Math.sin(a)}" x2="${gx+(gr-3)*Math.cos(a)}" y2="${gy+(gr-3)*Math.sin(a)}" stroke="#111" stroke-width="${big?1.6:.7}"/>`;
+        if(big) s+=`<text x="${gx+(gr-30)*Math.cos(a)}" y="${gy+(gr-30)*Math.sin(a)+4}" text-anchor="middle" font-size="11" fill="#111" font-family="JetBrains Mono,monospace">${i*5}</text>`; }
+      const ap=(101.325/max*sweep+a0)*Math.PI/180; s+=`<path d="M${gx+(gr-4)*Math.cos(ap)} ${gy+(gr-4)*Math.sin(ap)} l0 0" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>`;
+      s+=`<text x="${gx}" y="${gy+38}" text-anchor="middle" font-size="12" fill="#334155" font-family="JetBrains Mono,monospace">kPa</text><text x="${gx}" y="${gy+54}" text-anchor="middle" font-size="9" fill="#64748b" font-family="IBM Plex Sans Arabic,system-ui,sans-serif">${L({ar:'ضغط مطلق',en:'absolute'})}</text>`;
+      s+=`<rect x="${gx-36}" y="${gy+60}" width="72" height="20" rx="4" fill="#0f172a"/><text id="by-gd" x="${gx}" y="${gy+74}" text-anchor="middle" font-size="12" fill="#5eead4" font-family="JetBrains Mono,monospace"></text>`;
+      s+=`<line id="by-needle" x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy-gr+14}" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="${gx}" cy="${gy}" r="7" fill="#111"/>`;
+      document.getElementById('by-gauge').innerHTML=s; }
+    gauge();
+    const pist=document.getElementById('by-pist');
+    function render(dt){
+      const px=X0+P.V*ppm; const top=yc-ih/2, bot=yc+ih/2;
+      pist.innerHTML=`<rect x="${px}" y="${yc-5}" width="${rodL}" height="10" fill="url(#gMetalV)"/><rect x="${px}" y="${top+1}" width="16" height="${ih-2}" rx="2" fill="#475569" stroke="#cbd5e1"/><rect x="${px+3}" y="${top+1}" width="3" height="${ih-2}" fill="#111827"/><rect x="${px+10}" y="${top+1}" width="3" height="${ih-2}" fill="#111827"/>
+        <rect x="${px+rodL}" y="${yc-36}" width="18" height="72" rx="6" fill="#9ca3af" stroke="#e5e7eb"/><rect x="${px+rodL-20}" y="${yc-50}" width="80" height="100" fill="transparent"/>`;
+      SV.at('by-gas',{width:P.V*ppm}); SV.moveLabel('piston',px+8,yc+ih/2-6);
+      // particles
+      const sp=Math.sqrt((P.T+273.15)/293.15)*0.6*(dt||0);
+      let s=''; for(const p of parts){ p.x+=Math.cos(p.a)*sp*60/(P.V*ppm)*4; p.y+=Math.sin(p.a)*sp*60/ih*4;
+        if(p.x<0){p.x=-p.x;p.a=Math.PI-p.a;} if(p.x>1){p.x=2-p.x;p.a=Math.PI-p.a;} if(p.y<0){p.y=-p.y;p.a=-p.a;} if(p.y>1){p.y=2-p.y;p.a=-p.a;}
+        s+=`<circle cx="${X0+4+p.x*(P.V*ppm-8)}" cy="${top+4+p.y*(ih-8)}" r="3" fill="#5eead4" opacity=".85"/>`; }
+      document.getElementById('by-parts').innerHTML=s;
+      const a=(-225+270*Math.min(Pshow,520)/500)*Math.PI/180; SV.at('by-needle',{x2:gx+(gr-14)*Math.cos(a),y2:gy+(gr-14)*Math.sin(a)}); SV.txt('by-gd',Pshow.toFixed(1));
+      const fr=P.T/80; SV.at('by-th',{y:200-fr*176,height:fr*176+20}); SV.txt('by-tt',P.T+' °C');
+      const r=ref||{V:40,P:n0*(P.T+273.15)/40}; SV.txt('by-p1',`P₁V₁ = ${r.P.toFixed(1)}×${r.V.toFixed(1)}`); SV.txt('by-p2',`P₂V₂ = ${Pshow.toFixed(1)}×${P.V.toFixed(1)}`);
+      SV.txt('by-pd',`${(r.P*r.V).toFixed(0)} ≈ ${(Pshow*P.V).toFixed(0)} kPa·mL`);
+    }
+    const down=e=>{ drag=true; api.pause(); e.preventDefault(); };
+    const move=e=>{ if(!drag) return; const p=api.pt(e); const V=clamp(Math.round(((p.x-rodL-9)-X0)/ppm*2)/2,10,60); api.setParam('V',V); };
+    pist.addEventListener('pointerdown',down); svg.addEventListener('pointermove',move); window.addEventListener('pointerup',()=>drag=false);
+    const S={
+      frame(dt,run){ if(run){ let V=P.V+dir*5*dt; if(V<=12){V=12;dir=1;} if(V>=60){V=60;dir=-1;} api.setParam('V',+V.toFixed(2)); }
+        Pshow+=(Pcalc()-Pshow)*Math.min(1,dt*14); render(dt); },
+      start(){ if(P.V<=12.5) dir=1; else if(P.V>=59.5) dir=-1; },
+      paramChanged(k){ if(k==='T'){ ref={V:P.V,P:Pcalc()}; } if(k==='plot') App.refreshData(); },
+      reset(){ api.setParam('V',40); Pshow=Pcalc(); ref={V:40,P:Pcalc()}; dir=-1; render(0); },
+      readings(){ const Pv=Pcalc(); return [{l:{ar:'الحجم V',en:'Volume V'},v:P.V.toFixed(1),u:'mL',hl:1},{l:{ar:'الضغط P (المقياس)',en:'Pressure P (gauge)'},v:Pshow.toFixed(1),u:'kPa',hl:1},
+        {l:{ar:'درجة الحرارة',en:'Temperature'},v:P.T+' °C / '+(P.T+273.15).toFixed(2),u:'K'},{l:{ar:'حاصل الضرب P × V',en:'Product P × V'},v:(Pshow*P.V).toFixed(0),u:'kPa·mL'},
+        {l:{ar:'1/V',en:'1/V'},v:(1/P.V).toFixed(4),u:'mL⁻¹'},{l:{ar:'الضغط بوحدة atm',en:'Pressure in atm'},v:(Pshow/101.325).toFixed(3),u:'atm'},
+        {l:{ar:'عدد المولات n',en:'Moles n'},v:(n0*1e-3/8.314*1000).toFixed(3),u:'mmol'},{l:{ar:'الحالة',en:'State'},v:Math.abs(Pshow-Pv)<0.3?L({ar:'مستقر',en:'Steady'}):L({ar:'المؤشر يتحرك…',en:'Needle moving…'}),c:Math.abs(Pshow-Pv)<0.3?'#4ade80':'#f5b54a'}]; },
+      calcs(){ const r=ref||{V:40,P:Pcalc()}; const P2=r.P*r.V/P.V; return [
+        `P₂ = P₁V₁ / V₂ = ${r.P.toFixed(1)} × ${r.V.toFixed(1)} / ${P.V.toFixed(1)} = <em>${P2.toFixed(1)} kPa</em>`,
+        `PV = ${Pshow.toFixed(1)} × ${P.V.toFixed(1)} = <em>${(Pshow*P.V).toFixed(0)} kPa·mL</em>`,
+        `k = nRT = ${(n0*1e-3/8.314).toExponential(3)} × 8.314 × ${(P.T+273.15).toFixed(1)} = <em>${(n0*(P.T+273.15)).toFixed(0)} kPa·mL</em>`,
+        `1/V = <em>${(1/P.V).toFixed(4)} mL⁻¹</em>`]; },
+      record(){ const Pr=Math.round(Pcalc()*2)/2; // gauge read to 0.5 kPa
+        return {V:P.V,P:Pr,iV:1/P.V,PV:Pr*P.V,T:P.T}; },
+    };
+    ref={V:40,P:Pcalc()}; Pshow=Pcalc(); render(0); return S;
+  }
+});
+
+</script>
+<script>App.boot();</script>
+</body>
+</html>
